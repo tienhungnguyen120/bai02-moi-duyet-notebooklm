@@ -74,10 +74,10 @@ window.LESSON_DATA = {
     { id: "buoc-1", shortTitle: "Clip 1 & Công tắc" },
     { id: "buoc-2", shortTitle: "Hiểu rõ NotebookLM" },
     { id: "buoc-3", shortTitle: "Clip 2 · Hộp Studio" },
-    { id: "buoc-4", shortTitle: "Chuẩn bị nguồn" },
+    { id: "buoc-4", shortTitle: "Chọn nguồn & Thử chức năng" },
     { id: "buoc-5", shortTitle: "Hỏi chỗ vướng & Kiểm nguồn" },
-    { id: "buoc-6", shortTitle: "Suy ngẫm 4F" },
-    { id: "buoc-7", shortTitle: "Thẻ Đồ án cuối khóa" }
+    { id: "buoc-6", shortTitle: "Đúc kết từ NotebookLM" },
+    { id: "buoc-7", shortTitle: "Dán sản phẩm hoàn thành" }
   ],
 
   signalToggle: {
@@ -206,9 +206,10 @@ window.LESSON_DATA = {
   ],
 
   suggestedTopicsAdult: [
-    "Nắm chắc quy định đổi trả & bảo hành cho ca trực quầy",
-    "Tự học quy trình bàn giao công việc mới nhiều điều kiện ngoại lệ",
-    "Đọc kỹ hợp đồng dịch vụ & phụ lục biểu phí trước khi ký"
+    "Tự học một kỹ năng mới (ngoại ngữ, Excel, giao tiếp, quản lý thời gian...)",
+    "Tìm hiểu quy trình công việc, hợp đồng hoặc quy định mới cần nắm chắc",
+    "Sổ tay chăm sóc sức khỏe, dinh dưỡng, nấu ăn hoặc kế hoạch chuyến đi",
+    "Tóm tắt & tự ôn một cuốn sách hay hoặc chuỗi video bài giảng YouTube"
   ],
 
   defaultQuestionQ:
