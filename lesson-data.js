@@ -52,8 +52,8 @@ window.LESSON_DATA = {
     id: "b02m-clip2-studio",
     durationLabel: "2:03",
     bridgeNote:
-      "Xử lý xong ca đầu tiên, Mai mở hộp Studio bên phải để tự kiểm tra thêm các ca khách khó khác và ôn chắc toàn bộ quy trình.",
-    title: "Clip 2 · Tùy chỉnh Quiz tự khảo & Khám phá trọn hộp Studio của NotebookLM",
+      "Dựa vào bộ tài liệu trong trường hợp của Mai, chúng ta cùng khám phá từng công cụ chuyển đổi tài liệu trong hộp Studio ở khung bên phải của NotebookLM.",
+    title: "Clip 2 · Cùng khám phá trọn bộ đồ nghề chuyển đổi tài liệu trong hộp Studio",
     src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4",
     poster: "media/poster-clip2-adult.jpg",
     vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt",
@@ -185,7 +185,7 @@ window.LESSON_DATA = {
             "Tổng hợp lại, từ bộ tài liệu bạn đưa vào sổ, tất cả các nhóm chức năng chính mà NotebookLM làm được cho bạn là gì?",
           image: "assets/q4-tat-ca-chuc-nang-notebooklm.png",
           imageAlt: "Toàn cảnh sổ NotebookLM kèm hình phóng to 6 công cụ chính trong hộp Studio bên phải",
-          imageCaption: "Toàn cảnh sổ làm việc và các công cụ trong hộp Studio mà Mai sắp mở ở Clip 2.",
+          imageCaption: "Toàn cảnh sổ làm việc và 6 công cụ chuyển đổi tài liệu trong hộp Studio chúng ta sắp khám phá ở Clip 2.",
           options: [
             "Chỉ tóm tắt ngắn văn bản ở khung giữa, còn muốn tạo câu hỏi ôn thì qua app khác.",
             "Tự động sửa lại nội dung tệp gốc trong máy bạn và gửi tin nhắn trả lời khách hàng.",
@@ -196,7 +196,7 @@ window.LESSON_DATA = {
           explanations: [
             "Ngoài tóm tắt và hỏi đáp ở khung giữa, NotebookLM còn có nguyên hộp Studio bên phải để tạo câu hỏi tự khảo, thẻ nhớ, sơ đồ và bản nghe ngay trên cùng bộ nguồn.",
             "NotebookLM không tự ý chỉnh sửa tệp gốc trong máy bạn hay gửi tin nhắn thay bạn; công cụ giúp bạn hiểu chắc tài liệu và xuất bản nháp học tập.",
-            "Bạn đã nắm trọn bản đồ công dụng của NotebookLM! Bấm Tiếp tục sang Trang 3 để xem Mai dùng trọn hộp Studio (Quiz, Flashcards, Mind Map, Audio Overview, Reports, Slide Deck) ở Clip 2 nhé.",
+            "Bạn đã nắm trọn bản đồ công dụng của NotebookLM! Bấm Tiếp tục sang Trang 3 để chúng ta cùng khám phá từng công cụ trong hộp Studio (Quiz, Flashcards, Mind Map, Audio Overview, Reports, Slide Deck) ở Clip 2 nhé.",
             "NotebookLM được thiết kế để bám chặt vào bộ nguồn bạn nạp vào sổ, không dùng để hỏi chuyện phiếm hay tin tức nằm ngoài phạm vi tài liệu."
           ]
         }
