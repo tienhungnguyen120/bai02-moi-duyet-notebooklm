@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi" data-palette="anthropic">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BÀI 02 · Tự học chắc quy trình &amp; bài khó cùng NotebookLM</title>
+  <meta name="description" content="BÀI 02 · Tự học chắc quy trình & bài khó cùng NotebookLM — Đọc thấy xuôi tai chưa phải đã hiểu: hỏi chỗ vướng, kiểm tận nguồn, tự nói lại được mới là của mình." />
+  <script>
+    try {
+      const valid = ["anthropic", "minerva", "brilliant", "sutd"];
+      const savedPalette = localStorage.getItem("bai02m-palette");
+      const showThemes = location.search.includes("themes=1");
+      document.documentElement.dataset.palette = (showThemes && valid.includes(savedPalette)) ? savedPalette : "anthropic";
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css?v=20261208-b02m" />
+  <script defer src="lesson-data.js?v=20261208-b02m"></script>
+  <script defer src="app.js?v=20261208-b02m"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage-main">Chuyển tới nội dung chính</a>
+
+  <header class="player-header">
+    <div class="player-header-inner">
+      <div class="header-left">
+        <button type="button" id="home-chip-btn" class="lesson-chip" title="Về màn chọn hành trình · BÀI 02">BÀI 02<span class="chip-sub-hide"> · HỌC CHẮC CÙNG NOTEBOOKLM</span></button>
+        <span id="track-badge" class="track-pill-btn" hidden>Người lớn</span>
+      </div>
+
+      <div id="header-progress-wrap" class="step-progress-wrap" hidden>
+        <div id="step-segments" class="step-segments" role="navigation" aria-label="Tiến độ các trang trong bài"></div>
+        <div class="step-progress-caption">
+          <span id="step-caption-left">Trang 1 / 7</span>
+          <span id="step-caption-right">Tình huống &amp; Công tắc</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="export-btn" class="icon-tool-btn" title="Tải tệp lưu bài làm (.json)">Sao lưu</button>
+        <button type="button" id="import-btn" class="icon-tool-btn" title="Nạp lại tệp bài làm (.json) đã sao lưu">Khôi phục</button>
+        <input type="file" id="import-file-input" accept=".json,application/json" hidden />
+        <button type="button" id="reset-btn" class="icon-tool-btn" title="Xóa bài làm trên máy này để làm lại">Xóa bài</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage-main" class="stage-viewport" tabindex="-1"></main>
+
+  <footer id="step-dock" class="step-dock" hidden>
+    <div class="step-dock-inner">
+      <button type="button" id="dock-prev-btn" class="btn-secondary">← Quay lại</button>
+      <span id="dock-status" class="dock-status"></span>
+      <button type="button" id="dock-next-btn" class="btn-tactile">Tiếp tục →</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

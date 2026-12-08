@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Dữ liệu Bài 02 Mới — Tự học chắc quy trình & bài khó cùng NotebookLM
+   depends_on: B02M-B0-v1.2, B02M-B1-v1.2, B02M-B2-ADULT-v1.6
+   Factory: Hung-Course-Factory v1.8 (Practice Testing with Explanatory Feedback · Butler 2010)
+   ========================================================================== */
+
+window.LESSON_DATA = {
+  lessonId: "bai-02-notebooklm-moi",
+  lessonBadge: "BÀI 02 · NOTEBOOKLM",
+  title: "Tự học chắc quy trình & bài khó cùng NotebookLM",
+  storageKeyAdult: "hung_bai02m_adult_v1",
+  storageKeyStudent: "hung_bai02m_student_v1",
+
+  welcome: {
+    badge: "BÀI 02",
+    title: "Tự học chắc quy trình & bài khó cùng NotebookLM",
+    tracks: [
+      {
+        id: "adult",
+        badge: "NGƯỜI LỚN",
+        title: "Hỏi chỗ vướng, kiểm tận nguồn",
+        meta: "🎬 2 video · 7 bước",
+        enabled: true
+      },
+      {
+        id: "student",
+        badge: "HỌC SINH",
+        title: "Lớp 7–11",
+        meta: "Sắp mở",
+        enabled: false
+      }
+    ]
+  },
+
+  videoAdult: {
+    src: "media/Bai-02M-Adult-Clip1-720p.mp4",
+    poster: "media/poster-clip1-adult.jpg",
+    vtt: "media/Bai-02M-Adult-Clip1.vtt",
+    durationLabel: "2:10",
+    chapters: [
+      { label: "0:00 · Ca hộp tai nghe bóc tem", sec: 0 },
+      { label: "0:23 · Mở Gemini Notebook & Các cửa nguồn", sec: 22.7 },
+      { label: "0:47 · Dán đủ 3 quy định cửa hàng", sec: 47.0 },
+      { label: "0:53 · Gõ cách đang hiểu trước khi hỏi", sec: 53.1 },
+      { label: "1:09 · Đọc 2 trường hợp & Bước 1", sec: 69.5 },
+      { label: "1:28 · Giải thích số [2] & Kiểm đoạn gốc", sec: 88.3 },
+      { label: "1:46 · Tự viết ghi chú & Xử lý tại quầy", sec: 105.7 }
+    ]
+  },
+
+  studioVideoAdult: {
+    id: "b02m-clip2-studio",
+    durationLabel: "2:03",
+    bridgeNote:
+      "Xử lý xong ca đầu tiên, Mai mở hộp Studio bên phải để tự kiểm tra thêm các ca khách khó khác và ôn chắc toàn bộ quy trình.",
+    title: "Clip 2 · Tùy chỉnh Quiz tự khảo & Khám phá trọn hộp Studio của NotebookLM",
+    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4",
+    poster: "media/poster-clip2-adult.jpg",
+    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt",
+    chapters: [
+      { label: "0:00 · Định vị hộp Studio & Đặt Tiếng Việt ⚙️", sec: 0 },
+      { label: "0:10 · 1. Tùy chỉnh Quiz ca khó", sec: 9.5 },
+      { label: "0:35 · Bấm Explain & Kiểm số [2]", sec: 35.0 },
+      { label: "0:54 · 2. Lật 3 thẻ Flashcards", sec: 54.4 },
+      { label: "1:07 · 3. Cây Mind Map 3 nhánh", sec: 66.8 },
+      { label: "1:22 · 4. Audio Overview 2 giọng", sec: 81.9 },
+      { label: "1:31 · 5. Reports & Slide Deck", sec: 91.0 },
+      { label: "1:51 · Bài học từ trường hợp của Mai", sec: 111.3 }
+    ]
+  },
+
+  steps: [
+    { id: "buoc-1", shortTitle: "Clip 1 & Công tắc" },
+    { id: "buoc-2", shortTitle: "Hiểu rõ NotebookLM" },
+    { id: "buoc-3", shortTitle: "Clip 2 · Hộp Studio" },
+    { id: "buoc-4", shortTitle: "Chuẩn bị nguồn" },
+    { id: "buoc-5", shortTitle: "Hỏi chỗ vướng & Kiểm nguồn" },
+    { id: "buoc-6", shortTitle: "Suy ngẫm 4F" },
+    { id: "buoc-7", shortTitle: "Thẻ Đồ án cuối khóa" }
+  ],
+
+  signalToggle: {
+    title: "Công tắc đối chiếu hai cách đọc quy định của Mai",
+    modeALabel: "Chỉ đọc lướt thấy xuôi tai",
+    modeBLabel: "Gõ cách hiểu trước + Bấm số [2] kiểm nguồn + Tự khảo Studio",
+    caption:
+      "Đối chiếu kết quả xử lý của Mai tại quầy Minh Phát Audio khi chỉ đọc lướt 3 văn bản so với khi dùng NotebookLM để tự thử và kiểm tận đoạn gốc.",
+    metrics: [
+      {
+        label: "1. Gặp hộp tai nghe mua hôm qua nhưng đã bóc tem đòi trả tiền",
+        modeAValue: "✕ Suýt nhận hoàn tiền sai",
+        modeANote: "Chỉ nhớ mang máng mốc “chưa quá 7 ngày” mà quên điều kiện hộp còn nguyên tem.",
+        modeBValue: "✓ Hỏi rõ lý do theo Bước 1",
+        modeBNote: "Tách rõ khách chỉ đổi ý hay báo lỗi kỹ thuật; phát hiện tai trái bị rè nên lập phiếu kiểm tra 24h."
+      },
+      {
+        label: "2. Khả năng chỉ ra căn cứ gốc khi cần giải thích",
+        modeAValue: "✕ Nhớ mơ hồ, không trỏ được nguồn",
+        modeANote: "Không biết điều kiện nằm ở tệp Chính sách hay Quy trình nên dễ lúng túng trước khách.",
+        modeBValue: "✓ Bấm số [2] mở đúng dòng gốc",
+        modeBNote: "Mở ngay Điều 2.1 Chính sách và Bước 1 Quy trình trực quầy để đối chiếu nguyên văn."
+      },
+      {
+        label: "3. Khi gặp ca khách mua 10 ngày báo lỗi sạc nhưng giục đổi ngay",
+        modeAValue: "✕ Dễ mềm lòng hứa đổi mới ngay",
+        modeANote: "Thấy khách đang vội nên dễ sập bẫy đổi hộp mới khi kỹ thuật chưa kiểm máy.",
+        modeBValue: "✓ Vững vàng lập phiếu hẹn tối đa 24h",
+        modeBNote: "Nhờ tự khảo trước bằng Quiz tùy chỉnh và đọc Explain nên nhớ chắc quy tắc không hứa đổi ngay."
+      }
+    ]
+  },
+
+  activities: [
+    {
+      id: "hinge-quiz-bai-02-moi",
+      kind: "quiz",
+      /* Phân bố đáp án đúng đều 4 vị trí: [0, 1, 3, 2] (A, B, D, C) · Độ dài word ratio <= 1.15x */
+      questionsAdult: [
+        {
+          id: "q1",
+          prompt:
+            "Bạn đã quen hỏi Gemini ở Bài 01. Điểm khác nhau cốt lõi nhất khi làm việc trong NotebookLM (Gemini Notebook) là gì?",
+          image: "assets/q1-gemini-vs-notebooklm.png",
+          imageAlt: "So sánh khung trò chuyện đa năng Gemini ở Bài 01 và sổ làm việc theo nguồn NotebookLM ở Bài 02",
+          imageCaption: "Đối chiếu vai trò của Gemini (Bài 01) và cuốn sổ NotebookLM / Gemini Notebook (Bài 02).",
+          options: [
+            "Bám sát bộ tài liệu bạn nạp vào sổ, gắn số dẫn đoạn gốc và tạo bộ bài tự ôn.",
+            "Biết nhiều tin tức thời sự mới hơn vì tự động tìm khắp mạng mỗi lần bạn hỏi.",
+            "Chỉ là Gemini đổi tên và màu giao diện, còn cách trả lời thì giống hệt nhau.",
+            "Tự động quét hết mọi tệp lưu trong máy tính của bạn mà không cần bấm nạp vô."
+          ],
+          answer: 0,
+          explanations: [
+            "NotebookLM đóng vai cuốn sổ làm việc xoay quanh chính bộ tài liệu bạn chọn đưa vào, luôn kèm con số nhỏ dẫn về đoạn gốc và bộ công cụ tự học từ nguồn đó.",
+            "NotebookLM không phải công cụ lướt tin thời sự tự do; khi trả lời trong sổ, máy chỉ bám vào những nguồn tài liệu bạn đã nạp và tích chọn.",
+            "Dù giao diện hiển thị tên mới Gemini Notebook, công cụ này được thiết kế riêng để quản lý sổ tài liệu cố định, tra dẫn đoạn gốc và tạo học liệu trong hộp Studio.",
+            "Công cụ chỉ đọc đúng những tệp, đường link hoặc văn bản mà chính tay bạn chủ động chọn nạp vào từng cuốn sổ riêng."
+          ]
+        },
+        {
+          id: "q2",
+          prompt:
+            "Nhìn tấm hình giao diện 3 khung của NotebookLM bên dưới, ba khung [1] Trái – [2] Giữa – [3] Phải lần lượt có chức năng gì?",
+          image: "assets/q2-ba-khung-notebooklm.png",
+          imageAlt: "Giao diện NotebookLM đánh dấu 3 khu vực: 1 Khung Trái, 2 Khung Giữa, 3 Khung Phải",
+          imageCaption: "Giao diện thật của NotebookLM luôn chia thành 3 khung rõ ràng từ trái sang phải.",
+          options: [
+            "1 Hỏi đáp trên nguồn · 2 Nạp tài liệu riêng · 3 Tạo bộ đồ nghề tự ôn.",
+            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Tạo bộ đồ nghề tự ôn.",
+            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Lưu lịch sử chat cũ.",
+            "1 Lưu lịch sử chat cũ · 2 Hỏi đáp tự do · 3 Nạp tài liệu riêng vào sổ."
+          ],
+          answer: 1,
+          explanations: [
+            "Bạn bị đảo vị trí hai khung đầu: Khung [1] bên trái là nơi chứa nguồn tài liệu (Sources), còn Khung [2] ở giữa mới là nơi đặt câu hỏi (Chat).",
+            "Khung [1] Trái quản lý kho nguồn bạn đưa vào, Khung [2] Giữa để hỏi chỗ vướng kèm số dẫn gốc, còn Khung [3] Phải (Studio) biến nguồn đó thành đồ nghề ôn tập.",
+            "Khung [3] bên phải không phải nơi lưu lịch sử chat, mà là hộp Studio để tạo câu hỏi Quiz, thẻ Flashcards, sơ đồ Mind Map, bản nghe và báo cáo.",
+            "Khác với giao diện chat thông thường đặt lịch sử hội thoại ở cột trái, Khung [1] bên trái của NotebookLM là kho chứa các tài liệu nguồn của cuốn sổ."
+          ]
+        },
+        {
+          id: "q3",
+          prompt:
+            "Khi đọc câu trả lời ở khung giữa, con số nhỏ như [2] nằm ở cuối câu có chức năng gì?",
+          image: "assets/q3-con-so-nho-cuoi-cau.png",
+          imageAlt: "Ảnh chụp cận con số nhỏ [2] nằm ở cuối câu trả lời trong NotebookLM",
+          imageCaption: "Con số nhỏ nằm trong vòng tròn xám ở cuối từng ý trả lời của NotebookLM.",
+          options: [
+            "Chấm điểm mức độ tin cậy của câu đó, số càng lớn thì câu trả lời càng đúng.",
+            "Đánh số thứ tự gạch đầu dòng để bạn đếm xem câu trả lời có bao nhiêu ý nhỏ.",
+            "Báo hiệu máy đã kiểm tra xong xuôi nên bạn cứ yên tâm dùng, khỏi cần đọc lại.",
+            "Dẫn thẳng về đoạn gốc trong tài liệu đã nạp để bạn bấm vào kiểm tra đối chiếu."
+          ],
+          answer: 3,
+          explanations: [
+            "Con số nhỏ không phải điểm số tin cậy, mà là nút dẫn tới đoạn trích cụ thể trong bộ tài liệu nguồn của bạn.",
+            "Đây không phải số thứ tự đếm ý trả lời; mỗi con số là một đường dẫn trỏ thẳng về đoạn văn gốc mà máy vừa dựa vào.",
+            "Thấy con số nhỏ chưa có nghĩa là bạn nên tin ngay 100%; bạn vẫn cần tự bấm vào số đó để xem tài liệu gốc có nói đúng như vậy không.",
+            "Bấm vào con số nhỏ sẽ mở ngay đoạn văn tương ứng trong tài liệu gốc bên cạnh, giúp bạn tự mắt kiểm chứng trước khi áp dụng."
+          ]
+        },
+        {
+          id: "q4",
+          prompt:
+            "Tổng hợp lại, từ bộ tài liệu bạn đưa vào sổ, tất cả các nhóm chức năng chính mà NotebookLM làm được cho bạn là gì?",
+          image: "assets/q4-tat-ca-chuc-nang-notebooklm.png",
+          imageAlt: "Toàn cảnh sổ NotebookLM kèm hình phóng to 6 công cụ chính trong hộp Studio bên phải",
+          imageCaption: "Toàn cảnh sổ làm việc và các công cụ trong hộp Studio mà Mai sắp mở ở Clip 2.",
+          options: [
+            "Chỉ tóm tắt ngắn văn bản ở khung giữa, còn muốn tạo câu hỏi ôn thì qua app khác.",
+            "Tự động sửa lại nội dung tệp gốc trong máy bạn và gửi tin nhắn trả lời khách hàng.",
+            "Giữ nguồn riêng, hỏi đáp có số dẫn gốc, tạo Quiz, thẻ nhớ, sơ đồ, bản nghe, báo cáo, slide.",
+            "Trả lời mọi câu hỏi ngoài mạng xã hội kể cả chuyện không hề có trong tài liệu nạp."
+          ],
+          answer: 2,
+          explanations: [
+            "Ngoài tóm tắt và hỏi đáp ở khung giữa, NotebookLM còn có nguyên hộp Studio bên phải để tạo câu hỏi tự khảo, thẻ nhớ, sơ đồ và bản nghe ngay trên cùng bộ nguồn.",
+            "NotebookLM không tự ý chỉnh sửa tệp gốc trong máy bạn hay gửi tin nhắn thay bạn; công cụ giúp bạn hiểu chắc tài liệu và xuất bản nháp học tập.",
+            "Bạn đã nắm trọn bản đồ công dụng của NotebookLM! Bấm Tiếp tục sang Trang 3 để xem Mai dùng trọn hộp Studio (Quiz, Flashcards, Mind Map, Audio Overview, Reports, Slide Deck) ở Clip 2 nhé.",
+            "NotebookLM được thiết kế để bám chặt vào bộ nguồn bạn nạp vào sổ, không dùng để hỏi chuyện phiếm hay tin tức nằm ngoài phạm vi tài liệu."
+          ]
+        }
+      ]
+    }
+  ],
+
+  suggestedTopicsAdult: [
+    "Nắm chắc quy định đổi trả & bảo hành cho ca trực quầy",
+    "Tự học quy trình bàn giao công việc mới nhiều điều kiện ngoại lệ",
+    "Đọc kỹ hợp đồng dịch vụ & phụ lục biểu phí trước khi ký"
+  ],
+
+  defaultQuestionQ:
+    "Theo các tài liệu trong sổ, cách mình đang hiểu như trên đã đúng chưa, có điều kiện hay ngoại lệ nào mình dễ nhầm không, và bước đầu tiên mình cần làm là gì? Chỉ rõ kèm con số nhỏ dẫn đoạn gốc.",
+
+  backupDocs: [
+    {
+      title: "Tài liệu mẫu 01 · Chính sách đổi trả Minh Phát Audio (.pdf)",
+      file: "tai-lieu/01-Chinh-sach-doi-tra-Minh-Phat-Audio.pdf"
+    },
+    {
+      title: "Tài liệu mẫu 02 · Quy trình 4 bước tiếp nhận tại quầy (.pdf)",
+      file: "tai-lieu/02-Quy-trinh-4-buoc-tiep-nhan-tai-quay.pdf"
+    },
+    {
+      title: "Tài liệu mẫu 03 · Mẫu phiếu tiếp nhận kiểm tra BM-TN-01 (.txt)",
+      file: "tai-lieu/03-Mau-phieu-tiep-nhan-kiem-tra-BM-TN-01.txt"
+    }
+  ]
+};

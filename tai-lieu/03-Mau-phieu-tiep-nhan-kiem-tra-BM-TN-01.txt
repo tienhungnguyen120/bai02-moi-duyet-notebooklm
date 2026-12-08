@@ -1,0 +1,17 @@
+# BIỂU MẪU PHIẾU TIẾP NHẬN KIỂM TRA THIẾT BỊ (`BM-TN-01`)
+**Đơn vị:** Minh Phát Audio — Quầy Dịch vụ Khách hàng
+
+---
+
+### 5 Mục Thông Tin Bắt Buộc Phải Điền Đủ Trước Khi Khách Ký Tên
+
+1. **Thông tin khách hàng & đơn mua:** Họ tên, Số điện thoại mua hàng (dùng tra cứu POS nếu thiếu hóa đơn giấy), Ngày mua hàng.
+2. **Định danh thiết bị:** Tên model, **Số Serial (S/N)** đối chiếu khớp giữa thân máy và vỏ hộp.
+3. **Tình trạng hộp & phụ kiện bàn giao:**
+   - `[ ]` Nguyên tem niêm phong chưa mở hộp
+   - `[ ]` Đã mở hộp — Đủ hộp & phụ kiện gốc *(ghi rõ: hộp sạc, cáp sạc, bộ đệm tai)*
+   - `[ ]` Đã mở hộp — Thiếu phụ kiện / Có vết trầy móp ngoại quan *(ghi chi tiết vị trí trước mặt khách)*
+4. **Lý do khách yêu cầu & Mô tả biểu hiện cụ thể:**
+   - Không ghi chung chung *"máy lỗi"*; phải ghi rõ biểu hiện khách gặp để kỹ thuật tái hiện đúng lỗi *(ví dụ: "Tai bên phải nghe rè khi mở âm lượng trên 60%, bắt đầu bị từ tối hôm qua")*.
+5. **Xác nhận hướng xử lý tại quầy (Đọc rõ cho khách trước khi ký):**
+   > *"Cửa hàng tiếp nhận thiết bị để bộ phận kỹ thuật kiểm tra xác nhận lỗi nhà sản xuất và thông báo kết quả đổi mới / hoàn tiền cho quý khách trong vòng tối đa 24 giờ làm việc."*
