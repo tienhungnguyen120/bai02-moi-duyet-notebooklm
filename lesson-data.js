@@ -50,23 +50,23 @@ window.LESSON_DATA = {
 
   studioVideoAdult: {
     id: "b02m-clip2-studio",
-    durationLabel: "3:28",
+    durationLabel: "3:43",
     bridgeNote:
       "Dựa vào bộ tài liệu trong trường hợp của Mai, chúng ta cùng khám phá từng công cụ chuyển đổi tài liệu trong hộp Studio ở khung bên phải của NotebookLM.",
     title: "Clip 2 · Cùng khám phá trọn bộ đồ nghề chuyển đổi tài liệu trong hộp Studio",
-    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4?v=18",
-    poster: "media/poster-clip2-adult.jpg?v=18",
-    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt?v=18",
+    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4?v=19",
+    poster: "media/poster-clip2-adult.jpg?v=19",
+    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt?v=19",
     chapters: [
       { label: "0:00 · Hộp Studio là gì & Đặt Tiếng Việt ⚙️", sec: 0 },
       { label: "0:27 · 1. Quiz trắc nghiệm tự kiểm tra", sec: 26.6 },
       { label: "1:06 · Bấm Explain & Kiểm số [2]", sec: 66.5 },
       { label: "1:29 · 2. Flashcards thẻ ghi nhớ 2 mặt", sec: 89.3 },
       { label: "1:56 · 3. Mind Map cây sơ đồ tư duy", sec: 115.5 },
-      { label: "2:17 · 4. Audio Overview bản nghe 2 giọng", sec: 136.5 },
-      { label: "2:36 · 5. Reports báo cáo & cẩm nang", sec: 155.8 },
-      { label: "2:51 · 6. Slide Deck bộ trang chiếu", sec: 171.3 },
-      { label: "3:16 · Bài học từ trường hợp của Mai", sec: 196.4 }
+      { label: "2:17 · 4. Audio Overview & Nghe thử 2 giọng", sec: 136.5 },
+      { label: "2:51 · 5. Reports báo cáo & cẩm nang", sec: 170.7 },
+      { label: "3:06 · 6. Slide Deck bộ trang chiếu", sec: 186.1 },
+      { label: "3:31 · Bài học từ trường hợp của Mai", sec: 211.2 }
     ]
   },
 
