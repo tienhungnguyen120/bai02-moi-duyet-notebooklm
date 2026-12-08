@@ -50,13 +50,13 @@ window.LESSON_DATA = {
 
   studioVideoAdult: {
     id: "b02m-clip2-studio",
-    durationLabel: "3:43",
+    durationLabel: "3:47",
     bridgeNote:
       "Dựa vào bộ tài liệu trong trường hợp của Mai, chúng ta cùng khám phá từng công cụ chuyển đổi tài liệu trong hộp Studio ở khung bên phải của NotebookLM.",
     title: "Clip 2 · Cùng khám phá trọn bộ đồ nghề chuyển đổi tài liệu trong hộp Studio",
-    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4?v=19",
-    poster: "media/poster-clip2-adult.jpg?v=19",
-    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt?v=19",
+    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4?v=20",
+    poster: "media/poster-clip2-adult.jpg?v=20",
+    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt?v=20",
     chapters: [
       { label: "0:00 · Hộp Studio là gì & Đặt Tiếng Việt ⚙️", sec: 0 },
       { label: "0:27 · 1. Quiz trắc nghiệm tự kiểm tra", sec: 26.6 },
