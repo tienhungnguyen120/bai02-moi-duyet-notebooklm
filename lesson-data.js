@@ -145,16 +145,16 @@ window.LESSON_DATA = {
           imageAlt: "Giao diện NotebookLM đánh dấu 3 khu vực: 1 Khung Trái, 2 Khung Giữa, 3 Khung Phải",
           imageCaption: "Giao diện thật của NotebookLM luôn chia thành 3 khung rõ ràng từ trái sang phải.",
           options: [
-            "1 Hỏi đáp trên nguồn · 2 Nạp tài liệu riêng · 3 Tạo bộ đồ nghề tự ôn.",
-            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Tạo bộ đồ nghề tự ôn.",
-            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Lưu lịch sử chat cũ.",
-            "1 Lưu lịch sử chat cũ · 2 Hỏi đáp tự do · 3 Nạp tài liệu riêng vào sổ."
+            "1 Hỏi đáp trên nguồn · 2 Nạp tài liệu riêng · 3 Bộ đồ nghề chuyển đổi tài liệu.",
+            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Bộ đồ nghề chuyển đổi tài liệu.",
+            "1 Nạp tài liệu riêng · 2 Hỏi đáp kèm số dẫn · 3 Lưu giữ lịch sử các đoạn chat cũ.",
+            "1 Lưu lịch sử chat cũ · 2 Hỏi đáp tự do ngoài mạng · 3 Nạp tài liệu riêng vào sổ."
           ],
           answer: 1,
           explanations: [
             "Bạn bị đảo vị trí hai khung đầu: Khung [1] bên trái là nơi chứa nguồn tài liệu (Sources), còn Khung [2] ở giữa mới là nơi đặt câu hỏi (Chat).",
-            "Khung [1] Trái quản lý kho nguồn bạn đưa vào, Khung [2] Giữa để hỏi chỗ vướng kèm số dẫn gốc, còn Khung [3] Phải (Studio) biến nguồn đó thành đồ nghề ôn tập.",
-            "Khung [3] bên phải không phải nơi lưu lịch sử chat, mà là hộp Studio để tạo câu hỏi Quiz, thẻ Flashcards, sơ đồ Mind Map, bản nghe và báo cáo.",
+            "Khung [1] Trái quản lý các nguồn tài liệu đã thêm vào, Khung [2] Giữa để hỏi đáp chi tiết kèm số dẫn gốc, còn Khung [3] Phải (Studio) là bộ đồ nghề chuyển đổi tài liệu sang Quiz, thẻ nhớ, sơ đồ, bản nghe, báo cáo và slide.",
+            "Khung [3] bên phải không phải nơi lưu lịch sử chat, mà là bộ đồ nghề Studio giúp chuyển đổi tài liệu thành câu hỏi Quiz, thẻ Flashcards, sơ đồ Mind Map, bản nghe, báo cáo và trang chiếu.",
             "Khác với giao diện chat thông thường đặt lịch sử hội thoại ở cột trái, Khung [1] bên trái của NotebookLM là kho chứa các tài liệu nguồn của cuốn sổ."
           ]
         },
