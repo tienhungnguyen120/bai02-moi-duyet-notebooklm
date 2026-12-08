@@ -33,39 +33,40 @@ window.LESSON_DATA = {
   },
 
   videoAdult: {
-    src: "media/Bai-02M-Adult-Clip1-720p.mp4",
-    poster: "media/poster-clip1-adult.jpg",
-    vtt: "media/Bai-02M-Adult-Clip1.vtt",
-    durationLabel: "2:10",
+    src: "media/Bai-02M-Adult-Clip1-720p.mp4?v=18",
+    poster: "media/poster-clip1-adult.jpg?v=18",
+    vtt: "media/Bai-02M-Adult-Clip1.vtt?v=18",
+    durationLabel: "2:18",
     chapters: [
       { label: "0:00 · Ca hộp tai nghe bóc tem", sec: 0 },
       { label: "0:23 · Mở Gemini Notebook & Các cửa nguồn", sec: 22.7 },
       { label: "0:47 · Dán đủ 3 quy định cửa hàng", sec: 47.0 },
-      { label: "0:53 · Gõ cách đang hiểu trước khi hỏi", sec: 53.1 },
-      { label: "1:09 · Đọc 2 trường hợp & Bước 1", sec: 69.5 },
-      { label: "1:28 · Giải thích số [2] & Kiểm đoạn gốc", sec: 88.3 },
-      { label: "1:46 · Tự viết ghi chú & Xử lý tại quầy", sec: 105.7 }
+      { label: "0:53 · Hỏi chi tiết trường hợp của khách", sec: 53.1 },
+      { label: "1:17 · NotebookLM trả lời chi tiết 2 nhánh", sec: 76.7 },
+      { label: "1:36 · Giải thích số [2] & Kiểm đoạn gốc", sec: 96.0 },
+      { label: "1:53 · Tự viết ghi chú & Xử lý tại quầy", sec: 113.4 }
     ]
   },
 
   studioVideoAdult: {
     id: "b02m-clip2-studio",
-    durationLabel: "2:03",
+    durationLabel: "3:28",
     bridgeNote:
       "Dựa vào bộ tài liệu trong trường hợp của Mai, chúng ta cùng khám phá từng công cụ chuyển đổi tài liệu trong hộp Studio ở khung bên phải của NotebookLM.",
     title: "Clip 2 · Cùng khám phá trọn bộ đồ nghề chuyển đổi tài liệu trong hộp Studio",
-    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4",
-    poster: "media/poster-clip2-adult.jpg",
-    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt",
+    src: "media/Bai-02M-Adult-Clip2-Studio-720p.mp4?v=18",
+    poster: "media/poster-clip2-adult.jpg?v=18",
+    vtt: "media/Bai-02M-Adult-Clip2-Studio.vtt?v=18",
     chapters: [
-      { label: "0:00 · Định vị hộp Studio & Đặt Tiếng Việt ⚙️", sec: 0 },
-      { label: "0:10 · 1. Tùy chỉnh Quiz ca khó", sec: 9.5 },
-      { label: "0:35 · Bấm Explain & Kiểm số [2]", sec: 35.0 },
-      { label: "0:54 · 2. Lật 3 thẻ Flashcards", sec: 54.4 },
-      { label: "1:07 · 3. Cây Mind Map 3 nhánh", sec: 66.8 },
-      { label: "1:22 · 4. Audio Overview 2 giọng", sec: 81.9 },
-      { label: "1:31 · 5. Reports & Slide Deck", sec: 91.0 },
-      { label: "1:51 · Bài học từ trường hợp của Mai", sec: 111.3 }
+      { label: "0:00 · Hộp Studio là gì & Đặt Tiếng Việt ⚙️", sec: 0 },
+      { label: "0:27 · 1. Quiz trắc nghiệm tự kiểm tra", sec: 26.6 },
+      { label: "1:06 · Bấm Explain & Kiểm số [2]", sec: 66.5 },
+      { label: "1:29 · 2. Flashcards thẻ ghi nhớ 2 mặt", sec: 89.3 },
+      { label: "1:56 · 3. Mind Map cây sơ đồ tư duy", sec: 115.5 },
+      { label: "2:17 · 4. Audio Overview bản nghe 2 giọng", sec: 136.5 },
+      { label: "2:36 · 5. Reports báo cáo & cẩm nang", sec: 155.8 },
+      { label: "2:51 · 6. Slide Deck bộ trang chiếu", sec: 171.3 },
+      { label: "3:16 · Bài học từ trường hợp của Mai", sec: 196.4 }
     ]
   },
 

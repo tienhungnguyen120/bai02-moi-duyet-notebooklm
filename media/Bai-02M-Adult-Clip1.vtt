@@ -84,79 +84,89 @@ quy trình và mẫu phiếu
 rồi bấm Insert.
 
 20
-00:00:53.570 --> 00:00:56.330
-Sổ chỉ bám đúng ba tài liệu
-vừa nạp ở cột trái.
+00:00:53.570 --> 00:00:57.435
+NotebookLM sẽ trả kết quả dựa vào
+ba nguồn tài liệu đã được thêm vào.
 
 21
-00:00:57.680 --> 00:01:00.020
-Mai tự thử ca khó ở ô hỏi dưới đáy.
+00:00:58.585 --> 00:01:02.695
+Ở ô hỏi dưới đáy, Mai hỏi chi tiết
+về trường hợp khách đang muốn đổi hàng.
 
 22
-00:01:01.340 --> 00:01:04.820
-Mai gõ luôn điều mình đang nghĩ
-là chưa quá bảy ngày thì nhận,
+00:01:03.545 --> 00:01:06.815
+Khách mua tai nghe hôm qua,
+đã bóc hộp, muốn trả lấy tiền.
 
 23
-00:01:06.120 --> 00:01:08.550
-rồi nhờ sổ đối chiếu quy định
-kèm số đoạn gốc.
+00:01:07.265 --> 00:01:09.585
+Mình đang hiểu
+chưa quá 7 ngày là nhận được.
 
 24
-00:01:10.000 --> 00:01:13.000
-Sổ ghép cả chính sách lẫn quy trình
-để chỉ rõ chỗ nhầm.
+00:01:10.035 --> 00:01:13.755
+Theo quy định cửa hàng, mình hiểu vậy
+đúng chưa và mình cần làm gì trước?
 
 25
-00:01:14.300 --> 00:01:17.210
+00:01:14.205 --> 00:01:15.575
+Chỉ rõ kèm số đoạn gốc.
+
+26
+00:01:17.075 --> 00:01:20.765
+NotebookLM trả lời chi tiết,
+giúp cho Mai biết mình cần làm gì.
+
+27
+00:01:22.015 --> 00:01:24.925
 Nếu khách chỉ đổi ý
 thì hộp đã bóc không được hoàn tiền.
 
-26
-00:01:18.560 --> 00:01:19.680
+28
+00:01:26.275 --> 00:01:27.395
 Nếu khách báo lỗi kỹ thuật
 
-27
-00:01:20.040 --> 00:01:22.600
+29
+00:01:27.755 --> 00:01:30.315
 thì nhận máy kiểm tra tối đa
 hai mươi bốn giờ làm việc.
 
-28
-00:01:23.950 --> 00:01:27.710
+30
+00:01:31.665 --> 00:01:35.425
 Vì vậy bước đầu tiên tại quầy
-là hỏi rõ lý do khách muốn trả!
+là hỏi rõ lý do khách muốn trả.
 
-29
-00:01:29.090 --> 00:01:33.960
+31
+00:01:36.805 --> 00:01:41.675
 Con số nhỏ ở cuối câu có chức năng đưa thẳng
 về đoạn gốc trong tài liệu mình đã nạp vô.
 
-30
-00:01:35.320 --> 00:01:39.370
+32
+00:01:43.035 --> 00:01:47.085
 Mai bấm vào đó để kiểm tra lại xem
 tài liệu gốc có nói đúng như vậy không.
 
-31
-00:01:45.820 --> 00:01:49.540
+33
+00:01:53.535 --> 00:01:57.255
 Mai mở ghi chú bên phải,
 tự viết gọn lại quy tắc theo lời mình:
 
-32
-00:01:50.840 --> 00:01:53.890
+34
+00:01:58.555 --> 00:02:01.605
 gặp hộp đã bóc
 phải hỏi ngay đổi ý hay máy lỗi;
 
-33
-00:01:55.190 --> 00:01:58.310
+35
+00:02:02.905 --> 00:02:06.025
 báo lỗi thì lập phiếu kiểm tra
 tối đa hai mươi bốn giờ làm việc.
 
-34
-00:01:59.670 --> 00:02:03.990
+36
+00:02:07.385 --> 00:02:11.705
 Quay lại quầy, Mai hỏi rõ lý do
 thì khách báo tai nghe bên trái bị rè.
 
-35
-00:02:04.430 --> 00:02:08.430
+37
+00:02:12.145 --> 00:02:16.145
 Mai tự tin lập phiếu hẹn hai mươi bốn giờ
 làm việc, khách vui vẻ ký ngay.

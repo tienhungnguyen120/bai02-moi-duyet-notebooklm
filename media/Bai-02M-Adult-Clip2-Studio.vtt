@@ -1,123 +1,259 @@
 WEBVTT
 
 1
-00:00:03.250 --> 00:00:05.640
-Đầu tiên, Mai bấm hình bánh răng góc trên,
+00:00:00.450 --> 00:00:04.070
+Dựa vào trường hợp của Mai, chúng ta sẽ
+cùng khám phá các chức năng
 
 2
-00:00:06.420 --> 00:00:09.070
-Mai chọn ngôn ngữ đầu ra là Tiếng Việt
-rồi bấm lưu.
+00:00:04.370 --> 00:00:06.645
+trong hộp Studio ở khung bên phải
+của NotebookLM.
 
 3
-00:00:09.930 --> 00:00:13.290
-Tiếp theo, Mai mở tùy chỉnh của ô Quiz
-trong hộp Studio.
+00:00:07.295 --> 00:00:11.105
+Đây là bộ đồ nghề giúp chuyển đổi các
+tài liệu đã nạp thành câu hỏi trắc nghiệm,
 
 4
-00:00:14.840 --> 00:00:19.270
-Mai gõ yêu cầu tạo câu hỏi đúng ca khách
-báo lỗi sạc nhưng giục đổi ngay tại quầy.
+00:00:11.455 --> 00:00:16.105
+thẻ ghi nhớ, sơ đồ tư duy,
+bản âm thanh, báo cáo hoặc trang chiếu.
 
 5
-00:00:20.920 --> 00:00:23.450
-Bộ câu hỏi trắc nghiệm tiếng Việt
-hiện ra ngay bên phải!
+00:00:17.005 --> 00:00:19.985
+Trước tiên, chúng ta bấm vào
+hình bánh răng cài đặt ở góc trên,
 
 6
-00:00:25.130 --> 00:00:29.090
-Phương án đổi ngay hộp mới tại quầy
-cho khách đang vội chỉ là bẫy dễ nhầm!
+00:00:20.635 --> 00:00:23.165
+chọn ngôn ngữ đầu ra là Tiếng Việt
+rồi bấm lưu,
 
 7
-00:00:30.740 --> 00:00:34.680
-Đáp án đúng là phải lập phiếu tiếp nhận
-và hẹn tối đa hai mươi bốn giờ làm việc.
+00:00:23.715 --> 00:00:26.055
+để mọi nội dung tạo ra
+đều hiển thị bằng tiếng Việt.
 
 8
-00:00:36.330 --> 00:00:40.980
-Đối chiếu ở cột giữa, nguyên tắc trực quầy
-cấm hứa đổi ngay khi chưa kiểm máy.
+00:00:27.105 --> 00:00:31.205
+Đầu tiên là Quiz, chức năng biến tài liệu
+chữ thành bộ câu hỏi trắc nghiệm,
 
 9
-00:00:42.530 --> 00:00:44.710
-Mai bấm tiếp vào con số nhỏ cuối câu,
+00:00:31.655 --> 00:00:34.995
+giúp mình tự kiểm tra xem đã hiểu đúng
+nội dung chưa trước khi làm thật.
 
 10
-00:00:44.870 --> 00:00:48.050
-để kiểm tra lại xem quy trình gốc
-có nói đúng như vậy không.
+00:00:36.045 --> 00:00:37.895
+Nếu muốn ôn riêng một tình huống cụ thể,
 
 11
-00:00:54.500 --> 00:00:56.960
-Với các mốc ngắn
-như bảy ngày hay mười lăm ngày,
+00:00:38.275 --> 00:00:41.895
+chúng ta bấm biểu tượng cây bút trên ô Quiz
+rồi gõ yêu cầu vào khung,
 
 12
-00:00:58.760 --> 00:01:02.060
-Mai mở Flashcards tự nhẩm trước
-rồi lật thẻ kiểm lại.
+00:00:42.645 --> 00:00:46.145
+Tạo câu hỏi tình huống khách mua tai nghe
+10 ngày trước đã mở hộp,
 
 13
-00:01:07.010 --> 00:01:09.680
-Muốn nhìn toàn cảnh cả ba tài liệu
-nối với nhau ra sao,
+00:00:46.565 --> 00:00:51.235
+báo lỗi sạc không vào nhưng giục nhân viên
+đổi luôn hộp mới ngay tại quầy vì đang vội.
 
 14
-00:01:10.200 --> 00:01:12.960
-Mai bấm Mind Map
-để mở cây sơ đồ tư duy tiếng Việt.
+00:00:51.985 --> 00:00:54.265
+Gõ xong, chúng ta bấm Generate now.
 
 15
-00:01:15.160 --> 00:01:19.560
-Ba nhánh chính sách, quy trình bốn bước
-và mẫu phiếu hiện ra thật gọn gàng!
+00:00:55.415 --> 00:00:57.815
+Bộ câu hỏi trắc nghiệm
+hiện ra ngay ở khung bên phải.
 
 16
-00:01:22.160 --> 00:01:24.660
-Còn lúc đi đường trước ca làm
-muốn nghe lại cho thấm,
+00:00:59.115 --> 00:01:00.855
+Khi mình chọn thử một phương án chưa đúng,
 
 17
-00:01:25.180 --> 00:01:28.490
-Mai bấm Audio Overview
-để tạo bản trò chuyện hai giọng.
+00:01:01.405 --> 00:01:03.875
+ô đó sẽ báo màu đỏ kèm nút Explain.
 
 18
-00:01:31.290 --> 00:01:33.180
-Khi cần bản nháp cẩm nang đặt tại quầy,
+00:01:05.125 --> 00:01:06.085
+Bấm vào Explain,
 
 19
-00:01:33.700 --> 00:01:36.910
-Mai bấm Reports tạo bản tổng hợp
-tiếng Việt rõ từng mục.
+00:01:06.735 --> 00:01:10.415
+NotebookLM giải thích chi tiết ở khung giữa
+vì sao phương án đó sai,
 
 20
-00:01:39.610 --> 00:01:41.030
-Còn lúc hướng dẫn nhân viên mới,
+00:01:10.965 --> 00:01:15.485
+đồng thời đối chiếu với đáp án đúng là phải
+lập phiếu hẹn tối đa 24 giờ làm việc.
 
 21
-00:01:41.550 --> 00:01:44.240
-Mai bấm Slide Deck
-tạo bộ trang chiếu trực quan.
+00:01:16.685 --> 00:01:18.785
+Ở cuối câu giải thích vẫn có con số nhỏ,
 
 22
-00:01:46.840 --> 00:01:50.830
-Trước khi dùng thật, bạn luôn kiểm lại các
-mốc ngày và điều kiện trong nguồn gốc nhé!
+00:01:19.265 --> 00:01:22.925
+chúng ta bấm vào đó để kiểm tra lại xem
+tài liệu gốc có nói đúng như vậy không.
 
 23
-00:01:52.310 --> 00:01:53.930
-Hãy học từ trường hợp của Mai,
+00:01:29.375 --> 00:01:33.135
+Thứ hai là Flashcards, chức năng tạo
+bộ thẻ ghi nhớ hai mặt
 
 24
-00:01:54.370 --> 00:01:56.710
-đọc thấy xuôi tai chưa phải đã hiểu,
+00:01:33.585 --> 00:01:36.665
+để mình ôn nhanh các mốc thời gian
+hoặc điều kiện ngắn dễ quên.
 
 25
-00:01:57.190 --> 00:01:59.350
-hỏi chỗ vướng, kiểm tận nguồn,
+00:01:37.715 --> 00:01:42.195
+Khi bấm vào ô Flashcards, mặt trước sẽ hiện
+câu hỏi để mình tự nhẩm câu trả lời,
 
 26
-00:01:59.810 --> 00:02:01.790
+00:01:43.145 --> 00:01:47.245
+bấm See answer thẻ sẽ lật ra mặt sau
+chứa đáp án chuẩn từ tài liệu,
+
+27
+00:01:48.195 --> 00:01:51.085
+rồi mình bấm mũi tên
+để chuyển từ từ qua các thẻ tiếp theo.
+
+28
+00:01:55.735 --> 00:01:56.985
+Thứ ba là Mind Map,
+
+29
+00:01:57.435 --> 00:02:00.885
+chức năng chuyển nhiều trang chữ dài
+thành cây sơ đồ tư duy trực quan,
+
+30
+00:02:01.285 --> 00:02:04.100
+giúp mình nhìn ngay bức tranh tổng thể
+và mối liên hệ giữa các tài liệu
+
+31
+00:02:04.280 --> 00:02:05.615
+mà không bị rối.
+
+32
+00:02:06.665 --> 00:02:09.685
+Chúng ta bấm vào ô Mind Map
+rồi mở sơ đồ vừa tạo,
+
+33
+00:02:10.585 --> 00:02:14.385
+toàn bộ ba văn bản đã được gom gọn
+thành ba nhánh lớn rất dễ theo dõi.
+
+34
+00:02:16.785 --> 00:02:18.715
+Thứ tư là Audio Overview,
+
+35
+00:02:19.165 --> 00:02:23.005
+chức năng chuyển tài liệu chữ thành một cuộc
+trò chuyện âm thanh hai giọng đọc tự nhiên,
+
+36
+00:02:23.455 --> 00:02:26.135
+rất tiện để mở nghe lại
+lúc đi đường hoặc khi mỏi mắt.
+
+37
+00:02:27.185 --> 00:02:29.265
+Chúng ta bấm vào ô Audio Overview,
+
+38
+00:02:29.815 --> 00:02:33.765
+chờ máy tạo xong là có ngay thanh phát
+tiếng Việt ở góc dưới để bấm nghe trực tiếp.
+
+39
+00:02:36.065 --> 00:02:37.365
+Thứ năm là Reports,
+
+40
+00:02:37.815 --> 00:02:41.565
+chức năng gom các tài liệu rời thành một
+bản báo cáo hoặc cẩm nang tổng hợp
+
+41
+00:02:41.865 --> 00:02:43.125
+được chia đề mục rõ ràng.
+
+42
+00:02:44.125 --> 00:02:45.595
+Chỉ cần bấm vào ô Reports
+
+43
+00:02:45.945 --> 00:02:49.355
+là chúng ta có ngay bản tổng thuật đầy đủ
+để làm tài liệu tra cứu nhanh.
+
+44
+00:02:51.505 --> 00:02:53.185
+Và thứ sáu là Slide Deck,
+
+45
+00:02:53.735 --> 00:02:56.380
+chức năng chuyển tài liệu
+thành bộ trang chiếu
+
+46
+00:02:56.600 --> 00:02:57.440
+có bố cục và biểu đồ tóm tắt,
+
+47
+00:02:57.890 --> 00:03:00.430
+dùng khi cần thuyết trình
+hoặc hướng dẫn lại cho người khác.
+
+48
+00:03:01.480 --> 00:03:02.800
+Khi bấm vào ô Slide Deck,
+
+49
+00:03:03.350 --> 00:03:06.465
+máy tự dàn thành từng trang chiếu
+tóm tắt các mốc 7 ngày,
+
+50
+00:03:06.715 --> 00:03:09.145
+15 ngày và 24 giờ rất rõ ràng.
+
+51
+00:03:10.545 --> 00:03:11.545
+Trước khi mang đi dùng thật,
+
+52
+00:03:11.995 --> 00:03:15.810
+chúng ta nhớ dò lại các con số quan trọng
+với tài liệu gốc cho thật chuẩn nhé.
+
+53
+00:03:17.360 --> 00:03:18.980
+Hãy học từ trường hợp của Mai,
+
+54
+00:03:19.420 --> 00:03:21.760
+đọc thấy xuôi tai chưa phải đã hiểu,
+
+55
+00:03:22.240 --> 00:03:24.400
+hỏi chỗ vướng, kiểm tận nguồn,
+
+56
+00:03:24.860 --> 00:03:26.840
 tự nói lại được mới là của mình.
