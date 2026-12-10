@@ -1,0 +1,16 @@
+# BẢN GHI BÀI GIẢNG THẦY KHOA: THÍ NGHIỆM TUNG ĐỒNG XU TRÊN XE BUÝT
+*(Tài liệu tóm tắt bài giảng lớp học giả lập dùng cho thực hành tự học Vật lý 10)*
+
+---
+
+## Câu Hỏi Bẫy Nhiều Bạn Đoán Sai Lần Đầu
+- **Đề bài:** Bạn ngồi yên trên một chiếc xe buýt kín gió đang chạy **thẳng đều** trên đường bằng với vận tốc `40 km/h`. Giữ yên bàn tay, bạn tung nhẹ một đồng xu thẳng đứng lên cao khoảng `30 cm` so với tay. Bỏ qua sức cản không khí trong khoang xe kín, khi rơi xuống, đồng xu rơi trúng lại lòng bàn tay bạn, rơi tụt ra phía sau tay, hay rơi vọt về phía trước tay?
+
+## Giải Mã Bản Chất Theo Quán Tính (Xét Từ Mặt Đường)
+1. **Lầm tưởng phổ biến:** Nhiều bạn nghĩ *"lúc đồng xu bay lơ lửng trên không thì xe buýt đã chạy tới trước mất rồi, nên đồng xu phải rơi tụt lại phía sau tay!"*.
+2. **Sự thật vật lý (Khi xe chạy thẳng đều, đường bằng, khoang xe kín gió):**
+   - Trước lúc rời tay, đồng xu đang chuyển động về phía trước cùng vận tốc ngang `40 km/h` với bàn tay bạn và chiếc xe.
+   - Khi tung thẳng đứng lên, trọng lực chỉ kéo đồng xu theo phương thẳng đứng xuống dưới; còn theo phương nằm ngang không có lực cản đáng kể nào làm thay đổi vận tốc ngang của đồng xu.
+   - Suốt lúc bay lên rồi rơi xuống, đồng xu vẫn giữ nguyên vận tốc ngang cùng chiếc xe. Vì vậy đồng xu tiến về phía trước đúng bằng quãng đường bàn tay bạn đi tới và **rơi gọn ngay trở lại lòng bàn tay!**
+3. **Khi nào đồng xu rơi lệch khỏi tay trong mô hình này?**
+   - Trong mô hình này, nếu đúng lúc đồng xu đang lơ lửng trên không mà tài xế **đạp phanh chậm lại** (xe đi chậm hơn `40 km/h` còn đồng xu vẫn bay tới `40 km/h` → rơi vọt về phía trước tay), hoặc tài xế **đạp ga tăng tốc** (xe vọt nhanh hơn `40 km/h` → đồng xu rơi tụt về phía sau tay), hoặc xe đánh lái ôm cua đổi hướng thì đồng xu mới rơi lệch khỏi tay.

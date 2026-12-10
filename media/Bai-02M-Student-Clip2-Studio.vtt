@@ -1,0 +1,259 @@
+WEBVTT
+
+1
+00:00:00.420 --> 00:00:02.400
+Dựa vào bộ bài ôn Vật lý của An,
+
+2
+00:00:03.020 --> 00:00:05.305
+chúng ta sẽ cùng khám phá các chức năng
+
+3
+00:00:05.365 --> 00:00:07.630
+trong hộp Studio ở khung bên phải
+của NotebookLM.
+
+4
+00:00:08.350 --> 00:00:12.540
+Đây là bộ đồ nghề giúp chuyển đổi bài học
+và vở ghi thành câu hỏi trắc nghiệm,
+
+5
+00:00:13.160 --> 00:00:17.680
+thẻ ghi nhớ, sơ đồ tư duy,
+bản âm thanh hoặc đề cương ôn tập.
+
+6
+00:00:18.560 --> 00:00:22.020
+Trước tiên, chúng ta bấm vào
+hình bánh răng cài đặt ở góc trên,
+
+7
+00:00:22.670 --> 00:00:25.470
+chọn ngôn ngữ đầu ra là Tiếng Việt
+rồi bấm lưu,
+
+8
+00:00:25.950 --> 00:00:28.730
+để mọi nội dung tạo ra
+đều hiển thị bằng tiếng Việt.
+
+9
+00:00:29.780 --> 00:00:34.120
+Đầu tiên là Quiz, chức năng biến bài học chữ
+thành bộ câu hỏi trắc nghiệm,
+
+10
+00:00:35.080 --> 00:00:39.420
+giúp mình tự kiểm tra xem đã hiểu thật
+bản chất chưa trước khi làm bài kiểm tra.
+
+11
+00:00:40.470 --> 00:00:42.630
+Nếu muốn ôn riêng một dạng bài dễ nhầm,
+
+12
+00:00:43.550 --> 00:00:47.310
+chúng ta bấm biểu tượng cây bút trên ô Quiz
+rồi gõ yêu cầu vào khung,
+
+13
+00:00:48.270 --> 00:00:50.130
+Tạo câu hỏi trắc nghiệm về
+
+14
+00:00:50.430 --> 00:00:54.300
+thí nghiệm tung đồng xu thẳng đứng
+khi ngồi trên xe buýt đang chạy thẳng đều.
+
+15
+00:00:55.260 --> 00:00:57.505
+Gõ xong, chúng ta bấm Generate.
+
+16
+00:00:58.655 --> 00:01:01.515
+Bộ câu hỏi trắc nghiệm
+hiện ra ngay ở khung bên phải.
+
+17
+00:01:02.695 --> 00:01:05.915
+Nhiều bạn hay đoán đồng xu
+sẽ rơi tụt ra phía sau tay,
+
+18
+00:01:06.875 --> 00:01:08.815
+nhưng khi mình chọn thử phương án đó,
+
+19
+00:01:09.135 --> 00:01:11.635
+ô sẽ báo màu đỏ kèm nút Explain.
+
+20
+00:01:12.815 --> 00:01:13.775
+Bấm vào Explain,
+
+21
+00:01:14.675 --> 00:01:18.355
+NotebookLM giải thích chi tiết ở khung giữa
+vì sao phương án đó sai,
+
+22
+00:01:19.315 --> 00:01:23.695
+đồng thời chỉ rõ đáp án đúng là đồng xu
+rơi gọn ngay trở lại lòng bàn tay.
+
+23
+00:01:24.845 --> 00:01:27.285
+Ở cuối câu giải thích vẫn có con số nhỏ,
+
+24
+00:01:28.225 --> 00:01:32.665
+chúng ta bấm vào đó để kiểm tra lại xem
+bản ghi bài giảng gốc có nói đúng vậy không.
+
+25
+00:01:39.115 --> 00:01:43.005
+Thứ hai là Flashcards, chức năng tạo
+bộ thẻ ghi nhớ hai mặt
+
+26
+00:01:43.365 --> 00:01:46.915
+để mình tự nhẩm nhanh các định nghĩa
+hoặc khái niệm ngắn dễ quên.
+
+27
+00:01:47.965 --> 00:01:53.185
+Khi bấm vào ô Flashcards, mặt trước hiện
+câu hỏi để mình tự nhẩm câu trả lời,
+
+28
+00:01:54.135 --> 00:01:58.605
+bấm See answer thẻ sẽ lật ra mặt sau
+chứa đáp án chuẩn từ tài liệu,
+
+29
+00:01:59.555 --> 00:02:02.925
+rồi mình bấm mũi tên
+để chuyển từ từ qua các thẻ tiếp theo.
+
+30
+00:02:06.175 --> 00:02:07.655
+Thứ ba là Mind Map,
+
+31
+00:02:08.035 --> 00:02:11.610
+chức năng chuyển nhiều trang bài học
+thành cây sơ đồ tư duy trực quan,
+
+32
+00:02:12.230 --> 00:02:15.990
+giúp mình nhìn ngay bức tranh tổng thể
+của cả bài mà không bị rối chữ.
+
+33
+00:02:17.010 --> 00:02:20.340
+Chúng ta bấm vào ô Mind Map
+rồi mở sơ đồ vừa tạo,
+
+34
+00:02:21.290 --> 00:02:26.780
+toàn bộ định luật, chỗ dễ nhầm và ví dụ
+xe buýt đã được gom gọn thành từng nhánh.
+
+35
+00:02:29.130 --> 00:02:31.510
+Thứ tư là Audio Overview,
+
+36
+00:02:32.130 --> 00:02:36.280
+chức năng chuyển bài đọc chữ thành một cuộc
+trò chuyện âm thanh hai giọng đọc tự nhiên,
+
+37
+00:02:36.900 --> 00:02:40.570
+rất tiện để mở nghe ôn bài
+lúc ngồi trên xe buýt hoặc khi mỏi mắt.
+
+38
+00:02:41.590 --> 00:02:43.870
+Chúng ta bấm vào ô Audio Overview,
+
+39
+00:02:44.390 --> 00:02:48.775
+chờ máy tạo xong là có ngay thanh phát
+tiếng Việt ở góc dưới để bấm nghe trực tiếp.
+
+40
+00:02:49.825 --> 00:02:53.905
+Giọng Nữ AI: Khi chúng ta ngồi trên xe buýt,
+và bác tài đột ngột dẫm mạnh chân phanh.
+
+41
+00:02:54.125 --> 00:02:58.315
+Giọng Nam AI: Ừ, là cơ thể mình lập tức
+chồm hết về phía trước đúng không?
+
+42
+00:02:58.535 --> 00:03:04.115
+Giọng Nữ AI: Đúng rồi, phản xạ vô điều kiện,
+cảm giác chân thực không thể chối cãi được,
+
+43
+00:03:04.295 --> 00:03:08.665
+kiểu như có một bàn tay khổng lồ vô hình
+vừa xô cực mạnh vào lưng mình vậy.
+
+44
+00:03:10.315 --> 00:03:12.245
+Và thứ năm là Reports,
+
+45
+00:03:12.625 --> 00:03:18.065
+chức năng gom bài đọc và vở ghi rời rạc
+thành bản đề cương chia đề mục rõ ràng.
+
+46
+00:03:19.045 --> 00:03:22.325
+Chỉ cần bấm vào ô Reports
+là chúng ta có ngay tờ tổng thuật
+
+47
+00:03:22.665 --> 00:03:26.315
+các ý chính và những lỗi hay mất điểm
+để ôn trước ngày kiểm tra.
+
+48
+00:03:27.665 --> 00:03:29.225
+Trước khi dùng để ôn thi,
+
+49
+00:03:29.585 --> 00:03:33.085
+chúng ta nhớ dò lại các định nghĩa
+và điều kiện quan trọng
+
+50
+00:03:33.365 --> 00:03:35.365
+với sách và vở ghi gốc
+cho thật chuẩn nhé.
+
+51
+00:03:36.915 --> 00:03:40.455
+Qua bài ôn Vật lý của An,
+bạn hãy nhớ ba điều này nhé,
+
+52
+00:03:41.105 --> 00:03:43.765
+đọc thấy xuôi tai chưa phải đã hiểu,
+
+53
+00:03:44.265 --> 00:03:46.565
+hỏi chỗ vướng, kiểm tận nguồn,
+
+54
+00:03:47.065 --> 00:03:49.185
+tự nói lại được mới là của mình.
+
+55
+00:03:49.905 --> 00:03:53.445
+Bạn hãy tự khám phá những chức năng
+tuyệt vời của NotebookLM nhé.

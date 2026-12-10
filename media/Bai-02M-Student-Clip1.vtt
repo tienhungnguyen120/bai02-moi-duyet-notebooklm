@@ -1,0 +1,174 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:03.995
+Trước ngày kiểm tra Vật lý,
+An đọc lướt lại vở ghi bài quán tính,
+
+2
+00:00:04.295 --> 00:00:07.535
+thấy câu nào cũng xuôi tai
+nên tưởng mình thuộc bài rồi.
+
+3
+00:00:08.085 --> 00:00:12.370
+Nhưng khi gặp câu hỏi xe buýt phanh gấp
+làm người chúi về phía trước,
+
+4
+00:00:12.690 --> 00:00:17.350
+An vẫn buột miệng đoán chắc lúc phanh
+có một lực đẩy sau lưng người lao tới.
+
+5
+00:00:17.900 --> 00:00:21.510
+Nhìn kỹ mô hình thí nghiệm trên bàn,
+phía sau lưng trống không,
+
+6
+00:00:21.810 --> 00:00:24.830
+chẳng có vật nào chạm vào
+để đẩy về phía trước cả.
+
+7
+00:00:25.280 --> 00:00:30.180
+An khựng lại, mở NotebookLM để tự kiểm tra
+xem mình đang hiểu nhầm ở đâu.
+
+8
+00:00:30.900 --> 00:00:34.280
+An mở notebooklm.google.com,
+
+9
+00:00:34.900 --> 00:00:37.690
+giao diện hiện tên mới là Gemini Notebook,
+
+10
+00:00:38.210 --> 00:00:40.970
+rồi bấm New notebook
+để tạo sổ ôn bài riêng.
+
+11
+00:00:41.920 --> 00:00:44.065
+Bảng thêm nguồn hiện đủ các cửa,
+
+12
+00:00:44.485 --> 00:00:47.595
+có file bài học trong máy
+hay Drive thì tải lên,
+
+13
+00:00:48.275 --> 00:00:51.145
+có link trang web hay YouTube
+thì bỏ vô ô kế bên,
+
+14
+00:00:51.505 --> 00:00:52.795
+hoặc dán chữ trực tiếp.
+
+15
+00:00:53.515 --> 00:00:55.460
+Sẵn bộ bài ôn Vật lý lớp 10,
+
+16
+00:00:55.800 --> 00:00:57.440
+An chọn Copied text,
+
+17
+00:00:58.240 --> 00:01:01.705
+dán lần lượt tài liệu định luật một,
+trang vở ghi trên lớp
+
+18
+00:01:03.055 --> 00:01:05.905
+và bản ghi bài giảng xe buýt
+rồi bấm Insert.
+
+19
+00:01:06.885 --> 00:01:12.270
+Khi nạp xong, NotebookLM sẽ trả kết quả
+dựa vào ba nguồn tài liệu đã được thêm vào.
+
+20
+00:01:13.390 --> 00:01:18.440
+Ở ô hỏi dưới đáy, An hỏi chi tiết về
+hiện tượng xe buýt phanh gấp đang phân vân.
+
+21
+00:01:19.420 --> 00:01:22.985
+Xe buýt đang chạy mà phanh gấp
+thì người chúi về phía trước.
+
+22
+00:01:23.945 --> 00:01:27.425
+Mình đang đoán lúc phanh
+có một lực đẩy người về phía trước.
+
+23
+00:01:28.385 --> 00:01:31.265
+Theo tài liệu và vở ghi,
+mình hiểu vậy đúng chưa
+
+24
+00:01:31.585 --> 00:01:33.905
+và giải thích kèm số đoạn gốc giúp mình.
+
+25
+00:01:35.355 --> 00:01:40.430
+Sau vài giây, NotebookLM trả lời chi tiết,
+giúp An hiểu rõ bản chất hiện tượng.
+
+26
+00:01:41.510 --> 00:01:44.070
+Không có lực nào đẩy người
+về phía trước cả.
+
+27
+00:01:45.150 --> 00:01:49.110
+Trước khi phanh, cả xe và người
+đều đang cùng tiến về phía trước.
+
+28
+00:01:50.260 --> 00:01:54.100
+Khi xe phanh chậm lại,
+sàn xe giữ bàn chân chậm theo xe,
+
+29
+00:01:55.120 --> 00:01:59.100
+còn thân trên vẫn giữ đà chuyển động cũ
+nên chúi về phía trước.
+
+30
+00:02:00.380 --> 00:02:04.690
+Con số nhỏ ở cuối câu có chức năng đưa thẳng
+về đoạn gốc trong tài liệu mình đã nạp vô.
+
+31
+00:02:05.910 --> 00:02:09.945
+An bấm vào đó để kiểm tra lại xem
+vở ghi trên lớp có nói đúng như vậy không.
+
+32
+00:02:16.395 --> 00:02:20.610
+An mở ghi chú bên phải,
+tự viết gọn lại quy tắc theo lời của mình:
+
+33
+00:02:21.730 --> 00:02:25.100
+xe phanh chậm lại
+thì sàn xe giữ chân chậm theo,
+
+34
+00:02:26.180 --> 00:02:30.795
+còn thân trên giữ đà tiến cũ theo quán tính,
+không có lực đẩy về trước.
+
+35
+00:02:32.095 --> 00:02:36.195
+Nhờ tự gõ điều mình đang nghĩ ra,
+hỏi và kiểm tận dòng vở ghi gốc,
+
+36
+00:02:36.555 --> 00:02:39.045
+An gỡ sạch chỗ nhầm
+ngay trước ngày kiểm tra.

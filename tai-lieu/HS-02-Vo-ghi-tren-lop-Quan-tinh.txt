@@ -1,0 +1,16 @@
+# VỞ GHI TRÊN LỚP VẬT LÝ 10 — CÁC LỖI HIỂU NHẦM HAY MẤT ĐIỂM VỀ QUÁN TÍNH
+*(Bản ghi chép học tập giả lập của học sinh Nguyễn Hoàng An — Lớp 10A2)*
+
+---
+
+## ⚠️ Lỗi Sai Số 1 Cần Tránh Tuyệt Đối Trong Bài Kiểm Tra
+> Quán tính là tính chất giữ đà chuyển động cũ của vật, không phải là một lực.
+> Khi đứng dưới mặt đường nhìn vào chiếc xe (hệ quy chiếu gắn với mặt đất), tuyệt đối không được viết "có một lực đẩy sau lưng người lao về phía trước".
+
+## Giải Thích Chuẩn 2 Tình Huống Đi Xe Buýt (Xét Từ Mặt Đường)
+1. **Tình huống 1 — Xe đang chạy bỗng phanh gấp (người chúi về phía trước):**
+   - *Trước khi phanh:* Cả xe và cơ thể người trên xe đều đang chuyển động về phía trước với cùng vận tốc.
+   - *Khi xe phanh chậm lại:* Sàn xe và ghế tác dụng lực ma sát giữ phần bàn chân và thân dưới chậm lại cùng xe; trong khi đó **phần thân trên của người theo quán tính vẫn giữ xu hướng chuyển động về phía trước với vận tốc cũ**, nên thân trên chúi về phía trước so với xe (dây an toàn trên ô tô chính là vật tác dụng lực giữ người giảm tốc an toàn cùng xe).
+2. **Tình huống 2 — Xe đang đứng yên bỗng tăng ga vọt tới (người ngả về phía sau):**
+   - *Trước khi tăng ga:* Cả xe và người đều đang đứng yên.
+   - *Khi xe vọt tới:* Ghế và sàn xe kéo phần thân dưới tiến về phía trước cùng xe; còn **phần thân trên theo quán tính có xu hướng giữ trạng thái đứng yên ban đầu**, nên so với chiếc xe đang lao tới, thân trên ngả về phía sau ép vào lưng ghế.

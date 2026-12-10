@@ -1,0 +1,13 @@
+# TÀI LIỆU ÔN TẬP VẬT LÝ 10: ĐỊNH LUẬT I NEWTON VÀ QUÁN TÍNH
+*(Tài liệu học tập biên soạn bám sát chương trình Vật lý 10 — Chương Động lực học)*
+
+---
+
+## 1. Định Luật I Newton
+- **Nội dung định luật:** Nếu một vật không chịu tác dụng của lực nào hoặc chịu tác dụng của các lực có hợp lực bằng không ($\vec{F}_{\text{hl}} = \vec{0}$), thì vật đang đứng yên sẽ tiếp tục đứng yên, đang chuyển động sẽ tiếp tục **chuyển động thẳng đều** (giữ nguyên cả độ lớn lẫn hướng của vận tốc).
+- **Ý nghĩa vật lý:** Lực **không phải** là nguyên nhân duy trì chuyển động của vật; lực là nguyên nhân làm **thay đổi vận tốc** của vật.
+
+## 2. Quán Tính Và Mức Quán Tính
+- **Định nghĩa:** Quán tính là tính chất của mọi vật có xu hướng bảo toàn vận tốc cả về hướng và độ lớn.
+- **Mức quán tính:** Khối lượng của vật càng lớn thì mức quán tính càng lớn. Cùng một lực cản tác dụng, xe đẩy hàng chất đầy thùng nặng sẽ thay đổi vận tốc chậm hơn nhiều so với chiếc xe đẩy trống.
+- Do có quán tính nên không vật nào có thể thay đổi vận tốc ngay tức thì; mọi sự tăng tốc, giảm tốc hay đổi hướng đều cần thời gian.
