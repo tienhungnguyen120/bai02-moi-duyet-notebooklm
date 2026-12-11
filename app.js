@@ -1207,7 +1207,7 @@
     const tabDefs = [
       { id: "web-search", label: isStu ? "🔍 Tìm môn học / chủ đề bất kỳ" : "🔍 Tìm chủ đề bất kỳ" },
       { id: "own-files", label: isStu ? "📎 Bài học / vở ghi riêng" : "📎 Tệp / link riêng" },
-      { id: "sample-docs", label: isStu ? "📄 3 bài ôn Vật lý 10 mẫu" : "📄 3 tài liệu mẫu sẵn" }
+      { id: "sample-docs", label: "📄 3 tài liệu trong bài học" }
     ];
 
     let tabBody = null;
@@ -1244,28 +1244,6 @@
           " → gõ chủ đề bất kỳ vào ô ",
           h("strong", null, "Search the web for new sources"),
           " → tích chọn 2–3 trang ưng ý để nạp vào sổ rồi bấm thử các chức năng."
-        ),
-        h("span", { style: "font-size:12.5px;font-weight:700;color:var(--ink-muted);" }, "Gợi ý hướng chủ đề để bạn bấm chọn hoặc tự nghĩ chủ đề riêng:"),
-        h(
-          "div",
-          { className: "b02-chip-row" },
-          ...topics.map((tp) =>
-            h(
-              "button",
-              {
-                type: "button",
-                className: "b02-topic-chip",
-                onClick: async () => {
-                  state.scqS = tp;
-                  if (!state.productTopicOrLink) state.productTopicOrLink = tp;
-                  saveState();
-                  await copyTextWithFallback(tp);
-                  showToast("Đã chép gợi ý chủ đề: “" + tp + "”");
-                }
-              },
-              "+ " + tp
-            )
-          )
         ),
         h(
           "a",
@@ -1315,10 +1293,12 @@
         { className: "b02-source-panel" },
         h(
           "p",
-          { style: "font-size:14.5px;color:var(--ink);line-height:1.52;margin:0;" },
-          "Nếu muốn có sẵn tệp để bấm thử ngay lập tức, bạn tải bộ ",
-          h("strong", null, "3 tài liệu mẫu"),
-          " dưới đây rồi thả vào sổ NotebookLM để trải nghiệm:"
+          { style: "font-size:14.5px;color:var(--ink);line-height:1.56;margin:0 0 4px;" },
+          "Đây chính là ",
+          h("strong", null, "3 tài liệu đã được dùng trong phần bài học"),
+          isStu
+            ? " ở hai video vừa xem (tài liệu ôn tập Định luật I, vở ghi trên lớp và bản ghi bài giảng xe buýt của An). Nếu chưa sẵn tài liệu riêng, bạn có thể tải 3 tệp này về thả vào NotebookLM để bấm thử lại các chức năng y như trong bài:"
+            : " ở hai video vừa xem (chính sách đổi trả, quy trình 4 bước trực quầy và mẫu phiếu tiếp nhận của cửa hàng Minh Phát Audio). Nếu chưa sẵn tài liệu riêng, bạn có thể tải 3 tệp này về thả vào NotebookLM để bấm thử lại các chức năng y như trong bài:"
         ),
         ...docs.map((d) =>
           h(
@@ -1707,28 +1687,7 @@
           "div",
           { className: "b02-field-group" },
           h("label", { className: "b02-label" }, "1. Tình huống / câu hỏi khó bạn đang gặp trong bộ tài liệu:"),
-          inputS,
-          h(
-            "div",
-            { className: "b02-chip-row" },
-            ...topics.map((tp) =>
-              h(
-                "button",
-                {
-                  type: "button",
-                  className: "b02-topic-chip",
-                  onClick: () => {
-                    state.scqS = tp;
-                    inputS.value = tp;
-                    syncPreviewAndDirty();
-                    saveState();
-                    updateCopyButtonState();
-                  }
-                },
-                tp
-              )
-            )
-          )
+          inputS
         ),
         h(
           "div",

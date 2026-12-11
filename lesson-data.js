@@ -33,9 +33,9 @@ window.LESSON_DATA = {
   },
 
   videoStudent: {
-    src: "media/Bai-02M-Student-Clip1-720p.mp4?v=22",
-    poster: "media/poster-clip1-student.jpg?v=22",
-    vtt: "media/Bai-02M-Student-Clip1.vtt?v=22",
+    src: "media/Bai-02M-Student-Clip1-720p.mp4?v=23",
+    poster: "media/poster-clip1-student.jpg?v=23",
+    vtt: "media/Bai-02M-Student-Clip1.vtt?v=23",
     durationLabel: "2:40",
     headline: "Đọc vở thấy xuôi tai — gặp câu hỏi xe buýt phanh gấp An kiểm lại trên NotebookLM ra sao?",
     chapters: [
