@@ -159,11 +159,9 @@
     return st.quizAnswers && Object.keys(st.quizAnswers).length > 0;
   }
 
-  function sanitizeLocalStorageState(raw, fallbackTrack) {
-    const trHint = (raw && (raw.track === "student" || raw.track === "adult")) ? raw.track : (fallbackTrack || "");
-    const clean = defaultState(trHint);
+  function sanitizeLocalStorageState(raw, trackId) {
+    const clean = defaultState(trackId);
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
-    if (raw.track === "" || raw.track === "adult" || raw.track === "student") clean.track = raw.track;
     const maxStep = Math.max(0, STEPS.length - 1);
     const qArr = clean.track === "student" ? (DATA.activities?.[0]?.questionsStudent || []) : (DATA.activities?.[0]?.questionsAdult || []);
     const maxQuiz = Math.max(0, qArr.length - 1);
@@ -210,7 +208,11 @@
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
       throw new Error("Thiếu dữ liệu state trong tệp sao lưu.");
     }
-    const next = sanitizeLocalStorageState(raw);
+    if (raw.track != null && !["", "adult", "student"].includes(raw.track)) {
+      throw new Error("Nhánh học trong tệp sao lưu không hợp lệ.");
+    }
+    // Backups from the single-track version did not identify the adult track.
+    const next = sanitizeLocalStorageState(raw, raw.track === "student" ? "student" : "adult");
     next.copiedTutorPrompt = false;
     return next;
   }
@@ -231,14 +233,9 @@
   }
 
   function loadStateForTrack(trackId) {
-    const key = storageKeyForTrack(trackId);
     try {
-      const raw = localStorage.getItem(key);
-      if (raw) {
-        const st = sanitizeLocalStorageState(JSON.parse(raw), trackId);
-        st.track = trackId;
-        return st;
-      }
+      const raw = localStorage.getItem(storageKeyForTrack(trackId));
+      if (raw) return sanitizeLocalStorageState(JSON.parse(raw), trackId);
     } catch (e) {
       storageHealthy = false;
     }
@@ -272,12 +269,10 @@
   }
 
   function saveState() {
+    if (state.track !== "adult" && state.track !== "student") return false;
     try {
-      const activeTr = state.track === "student" ? "student" : "adult";
-      if (state.track === "student" || state.track === "adult") {
-        localStorage.setItem(ACTIVE_TRACK_KEY, state.track);
-      }
-      localStorage.setItem(storageKeyForTrack(activeTr), JSON.stringify(state));
+      localStorage.setItem(ACTIVE_TRACK_KEY, state.track);
+      localStorage.setItem(storageKeyForTrack(state.track), JSON.stringify(state));
       storageHealthy = true;
       updateDockStorageStatus();
       return true;
@@ -343,7 +338,7 @@
     }, 3000);
   }
 
-  async function copyTextWithFallback(text, onFallbackNeeded) {
+  async function copyTextWithFallback(text) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -363,7 +358,6 @@
       document.body.removeChild(ta);
       if (ok) return true;
     } catch (e) {}
-    if (typeof onFallbackNeeded === "function") onFallbackNeeded();
     return false;
   }
 
@@ -443,7 +437,7 @@
   function syncRouteFromHash() {
     const hash = (location.hash || "").replace(/^#\/?/, "");
     if (!hash || hash === "chon-hanh-trinh") {
-      state.track = "";
+      if (state.track) state = defaultState("");
       return;
     }
     let routeStep = hash;
@@ -467,8 +461,7 @@
   }
 
   function goWelcome() {
-    state.track = "";
-    saveState();
+    state = defaultState("");
     location.hash = "#/chon-hanh-trinh";
     render();
   }
@@ -505,6 +498,10 @@
     const dock = document.getElementById("step-dock");
     const badge = document.getElementById("track-badge");
     const segWrap = document.getElementById("step-segments");
+    const exportBtn = document.getElementById("export-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    if (exportBtn) exportBtn.hidden = !state.track;
+    if (resetBtn) resetBtn.hidden = !state.track;
 
     if (!state.track) {
       if (progressWrap) progressWrap.hidden = true;
@@ -1558,9 +1555,9 @@
             return;
           }
           const promptText = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
-          const ok = await copyTextWithFallback(promptText, () => {
-            state.showManualPromptBox = true;
-          });
+          const practiceState = state;
+          const ok = await copyTextWithFallback(promptText);
+          if (state !== practiceState) return;
           state.copiedTutorPrompt = Boolean(ok);
           if (!ok) state.showManualPromptBox = true;
           state.unlockedPart2 = true;
@@ -1926,7 +1923,9 @@
       onChange: (e) => {
         const f = e.target.files && e.target.files[0];
         if (f) {
+          const productState = state;
           compressImageFileToDataUrl(f, (dataUrl) => {
+            if (state !== productState) return;
             state.productImageData = dataUrl;
             saveState();
             render();
@@ -2121,10 +2120,11 @@
             onClick: async () => {
               const latestText = buildCapstoneText();
               manualTextarea.value = latestText;
-              const ok = await copyTextWithFallback(latestText, () => {
-                state.showManualCapstoneBox = true;
-              });
+              const productState = state;
+              const ok = await copyTextWithFallback(latestText);
+              if (state !== productState) return;
               if (!ok) {
+                state.showManualCapstoneBox = true;
                 manualBox.style.display = "block";
                 setTimeout(() => selectAllInTextarea(manualTextarea), 30);
               }
@@ -2150,6 +2150,7 @@
   }
 
   function exportJsonBackup() {
+    if (!state.track) return;
     const payload = {
       schema: BACKUP_SCHEMA,
       exportedAt: new Date().toISOString(),
@@ -2178,18 +2179,22 @@
       try {
         const parsed = JSON.parse(String(reader.result || ""));
         const validatedNext = validateStrictBackupPayload(parsed);
-        if (hasAnyUserWork(state)) {
-          const proceed = confirm("Bài đang làm hiện tại sẽ bị thay thế bằng bản sao lưu. Bạn có chắc muốn tiếp tục?");
+        const trackName = validatedNext.track === "student" ? "Học sinh" : "Người lớn";
+        const targetState = state.track === validatedNext.track ? state : loadStateForTrack(validatedNext.track);
+        if (hasAnyUserWork(targetState)) {
+          const proceed = confirm(`Bài làm của nhánh ${trackName} sẽ bị thay thế bằng bản sao lưu. Bạn có chắc muốn tiếp tục?`);
           if (!proceed) return;
         }
+        const previousState = state;
         state = validatedNext;
-        saveState();
-        if (state.track) {
-          const prefix = state.track === "student" ? "hoc-sinh/" : "nguoi-lon/";
-          location.hash = "#/" + prefix + STEPS[state.stepIndex].id;
-        } else {
-          location.hash = "#/chon-hanh-trinh";
+        if (!saveState()) {
+          state = previousState;
+          updateDockStorageStatus();
+          showToast("Không thể lưu bản khôi phục trên trình duyệt này.");
+          return;
         }
+        const prefix = state.track === "student" ? "hoc-sinh/" : "nguoi-lon/";
+        location.hash = "#/" + prefix + STEPS[state.stepIndex].id;
         render();
         showToast("Đã khôi phục bài làm từ tệp sao lưu Bài 02!");
       } catch (err) {
@@ -2273,11 +2278,14 @@
     const rstBtn = document.getElementById("reset-btn");
     if (rstBtn) {
       rstBtn.addEventListener("click", () => {
+        if (!state.track) return;
         if (confirm("Xóa toàn bộ nội dung nhánh hiện tại đang lưu trên trình duyệt này để làm lại từ đầu?")) {
-          const curTr = state.track === "student" ? "student" : "adult";
           try {
-            localStorage.removeItem(storageKeyForTrack(curTr));
-          } catch (e) {}
+            localStorage.removeItem(storageKeyForTrack(state.track));
+          } catch (e) {
+            showToast("Không thể xóa bài làm đang lưu trên trình duyệt này.");
+            return;
+          }
           state = defaultState("");
           location.hash = "#/chon-hanh-trinh";
           render();
