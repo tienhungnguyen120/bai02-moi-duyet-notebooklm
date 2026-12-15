@@ -1,0 +1,130 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:04.070
+Dựa vào trường hợp của Mai, chúng ta sẽ
+cùng khám phá các chức năng
+
+2
+00:00:04.520 --> 00:00:06.795
+trong hộp Studio ở khung bên phải
+của NotebookLM.
+
+3
+00:00:07.745 --> 00:00:11.555
+Đây là bộ đồ nghề giúp chuyển đổi các
+tài liệu đã nạp thành câu hỏi trắc nghiệm,
+
+4
+00:00:12.235 --> 00:00:16.950
+thẻ ghi nhớ, sơ đồ tư duy,
+bản âm thanh, báo cáo hoặc trang chiếu.
+
+5
+00:00:18.200 --> 00:00:21.180
+Trước tiên, chúng ta bấm vào
+hình bánh răng cài đặt ở góc trên,
+
+6
+00:00:22.230 --> 00:00:24.760
+chọn ngôn ngữ đầu ra là Tiếng Việt
+rồi bấm lưu,
+
+7
+00:00:25.710 --> 00:00:28.050
+để mọi nội dung tạo ra
+đều hiển thị bằng tiếng Việt.
+
+8
+00:00:29.500 --> 00:00:33.600
+Đầu tiên là Quiz, chức năng biến tài liệu
+chữ thành bộ câu hỏi trắc nghiệm,
+
+9
+00:00:34.750 --> 00:00:38.090
+giúp mình tự kiểm tra xem đã hiểu đúng
+nội dung chưa trước khi làm thật.
+
+10
+00:00:39.540 --> 00:00:41.455
+Nếu muốn ôn riêng một tình huống cụ thể,
+
+11
+00:00:42.575 --> 00:00:46.195
+chúng ta bấm biểu tượng cây bút trên ô Quiz
+rồi gõ yêu cầu vào khung,
+
+12
+00:00:47.545 --> 00:00:51.045
+Tạo câu hỏi tình huống khách mua tai nghe
+10 ngày trước đã mở hộp,
+
+13
+00:00:52.165 --> 00:00:56.835
+báo lỗi sạc không vào nhưng giục nhân viên
+đổi luôn hộp mới ngay tại quầy vì đang vội.
+
+14
+00:00:58.185 --> 00:01:00.530
+Gõ xong, chúng ta bấm Generate now.
+
+15
+00:01:02.080 --> 00:01:04.480
+Bộ câu hỏi trắc nghiệm
+hiện ra ngay ở khung bên phải.
+
+16
+00:01:06.030 --> 00:01:07.835
+Khi mình chọn thử một phương án chưa đúng,
+
+17
+00:01:08.955 --> 00:01:11.490
+ô đó sẽ báo màu đỏ kèm nút Explain.
+
+18
+00:01:13.040 --> 00:01:14.000
+Bấm vào Explain,
+
+19
+00:01:15.120 --> 00:01:18.800
+NotebookLM giải thích chi tiết ở khung giữa
+vì sao phương án đó sai,
+
+20
+00:01:19.950 --> 00:01:24.470
+đồng thời đối chiếu với đáp án đúng là phải
+lập phiếu hẹn tối đa 24 giờ làm việc.
+
+21
+00:01:25.970 --> 00:01:28.070
+Ở cuối câu giải thích vẫn có con số nhỏ,
+
+22
+00:01:29.220 --> 00:01:32.945
+chúng ta bấm vào đó để kiểm tra lại xem
+tài liệu gốc có nói đúng như vậy không.
+
+23
+00:01:39.495 --> 00:01:43.320
+Thứ hai là Flashcards, chức năng tạo
+bộ thẻ ghi nhớ hai mặt
+
+24
+00:01:43.820 --> 00:01:46.900
+để mình ôn nhanh các mốc thời gian
+hoặc điều kiện ngắn dễ quên.
+
+25
+00:01:48.350 --> 00:01:52.895
+Khi bấm vào ô Flashcards, mặt trước sẽ hiện
+câu hỏi để mình tự nhẩm câu trả lời,
+
+26
+00:01:54.545 --> 00:01:58.690
+bấm See answer thẻ sẽ lật ra mặt sau
+chứa đáp án chuẩn từ tài liệu,
+
+27
+00:02:00.540 --> 00:02:03.495
+rồi mình bấm mũi tên
+để chuyển từ từ qua các thẻ tiếp theo.

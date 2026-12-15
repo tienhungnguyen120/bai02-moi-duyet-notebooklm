@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.430
+Dựa vào bộ bài ôn Vật lý của An,
+
+2
+00:00:03.080 --> 00:00:05.365
+chúng ta sẽ cùng khám phá các chức năng
+
+3
+00:00:05.445 --> 00:00:07.710
+trong hộp Studio ở khung bên phải
+của NotebookLM.
+
+4
+00:00:08.660 --> 00:00:12.850
+Đây là bộ đồ nghề giúp chuyển đổi bài học
+và vở ghi thành câu hỏi trắc nghiệm,
+
+5
+00:00:13.500 --> 00:00:18.020
+thẻ ghi nhớ, sơ đồ tư duy,
+bản âm thanh hoặc đề cương ôn tập.
+
+6
+00:00:19.170 --> 00:00:22.630
+Trước tiên, chúng ta bấm vào
+hình bánh răng cài đặt ở góc trên,
+
+7
+00:00:23.580 --> 00:00:26.380
+chọn ngôn ngữ đầu ra là Tiếng Việt
+rồi bấm lưu,
+
+8
+00:00:27.230 --> 00:00:30.010
+để mọi nội dung tạo ra
+đều hiển thị bằng tiếng Việt.
+
+9
+00:00:31.410 --> 00:00:35.750
+Đầu tiên là Quiz, chức năng biến bài học chữ
+thành bộ câu hỏi trắc nghiệm,
+
+10
+00:00:36.800 --> 00:00:41.140
+giúp mình tự kiểm tra xem đã hiểu thật
+bản chất chưa trước khi làm bài kiểm tra.
+
+11
+00:00:42.440 --> 00:00:44.600
+Nếu muốn ôn riêng một dạng bài dễ nhầm,
+
+12
+00:00:45.560 --> 00:00:49.320
+chúng ta bấm biểu tượng cây bút trên ô Quiz
+rồi gõ yêu cầu vào khung,
+
+13
+00:00:50.420 --> 00:00:52.280
+Tạo câu hỏi trắc nghiệm về
+
+14
+00:00:52.640 --> 00:00:56.510
+thí nghiệm tung đồng xu thẳng đứng
+khi ngồi trên xe buýt đang chạy thẳng đều.
+
+15
+00:00:57.610 --> 00:00:59.855
+Gõ xong, chúng ta bấm Generate.
+
+16
+00:01:01.255 --> 00:01:04.115
+Bộ câu hỏi trắc nghiệm
+hiện ra ngay ở khung bên phải.
+
+17
+00:01:05.515 --> 00:01:08.735
+Nhiều bạn hay đoán đồng xu
+sẽ rơi tụt ra phía sau tay,
+
+18
+00:01:09.715 --> 00:01:11.655
+nhưng khi mình chọn thử phương án đó,
+
+19
+00:01:12.015 --> 00:01:14.515
+ô sẽ báo màu đỏ kèm nút Explain.
+
+20
+00:01:15.915 --> 00:01:16.875
+Bấm vào Explain,
+
+21
+00:01:17.825 --> 00:01:21.505
+NotebookLM giải thích chi tiết ở khung giữa
+vì sao phương án đó sai,
+
+22
+00:01:22.505 --> 00:01:26.885
+đồng thời chỉ rõ đáp án đúng là đồng xu
+rơi gọn ngay trở lại lòng bàn tay.
+
+23
+00:01:28.235 --> 00:01:30.675
+Ở cuối câu giải thích vẫn có con số nhỏ,
+
+24
+00:01:31.655 --> 00:01:36.095
+chúng ta bấm vào đó để kiểm tra lại xem
+bản ghi bài giảng gốc có nói đúng vậy không.
+
+25
+00:01:42.595 --> 00:01:46.485
+Thứ hai là Flashcards, chức năng tạo
+bộ thẻ ghi nhớ hai mặt
+
+26
+00:01:46.965 --> 00:01:50.515
+để mình tự nhẩm nhanh các định nghĩa
+hoặc khái niệm ngắn dễ quên.
+
+27
+00:01:51.915 --> 00:01:57.135
+Khi bấm vào ô Flashcards, mặt trước hiện
+câu hỏi để mình tự nhẩm câu trả lời,
+
+28
+00:01:58.785 --> 00:02:03.255
+bấm See answer thẻ sẽ lật ra mặt sau
+chứa đáp án chuẩn từ tài liệu,
+
+29
+00:02:05.105 --> 00:02:08.475
+rồi mình bấm mũi tên
+để chuyển từ từ qua các thẻ tiếp theo.
