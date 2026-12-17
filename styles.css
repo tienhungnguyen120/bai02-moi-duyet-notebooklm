@@ -2723,6 +2723,7 @@ button:disabled {
 }
 
 .b02-video-frame {
+  position: relative;
   width: 100%;
   background: #0f1012;
   line-height: 0;
@@ -2733,32 +2734,39 @@ button:disabled {
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: calc(100vh - 250px);
+  max-height: calc(100dvh - 265px);
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #0f1012;
 }
 
-/* Trang 2/7 Single Centered Video Stage (100% Zero-scroll above the fold on laptop!) */
-#stage-main:has(.b02-studio-fit) {
-  padding-top: 6px !important;
-  padding-bottom: 72px !important;
-  min-height: calc(100vh - 58px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* Centered Zero-Scroll Cinema Video Stage for ALL 4 Clips on Laptop (M-28 / RV-19) */
+@media (min-width: 860px) {
+  #stage-main:has(.b02-studio-fit) {
+    padding: 10px 0 !important;
+    margin-bottom: 71px;
+    min-height: calc(100dvh - 128px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .b02-studio-card .b02-mobile-zoom-bar {
+    display: none;
+  }
 }
 
 .b02-container.b02-studio-fit {
   width: 100%;
-  max-width: min(850px, calc((100vh - 236px) * 16 / 9 + 64px));
+  max-width: min(850px, 95vw);
   min-height: 0;
-  padding: 0 18px;
+  padding: 0 16px;
   margin: 0 auto;
 }
 
 .b02-card.b02-studio-card {
-  padding: 12px 16px 13px;
+  padding: 9px 15px 10px;
   margin-bottom: 0;
 }
 
@@ -2767,13 +2775,13 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .b02-studio-headbar h1 {
-  font-size: clamp(16px, 1.75vw, 18.5px);
+  font-size: clamp(14.5px, 1.42vw, 17px);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.24;
   margin: 0;
   color: var(--ink);
 }
@@ -2783,18 +2791,30 @@ button:disabled {
 }
 
 .b02-studio-card .b02-video-player {
-  max-height: calc(100vh - 236px);
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 406px);
+  margin: 0 auto;
 }
 
 .b02-studio-card .b02-scene-Rail {
-  padding: 7px 10px 8px;
-  gap: 5px;
+  padding: 5px 8px 6px;
+  gap: 4px;
   justify-content: center;
 }
 
 .b02-studio-card .b02-scene-dot {
-  padding: 4px 8px;
-  font-size: 11.5px;
+  padding: 2.5px 7.5px;
+  font-size: 11px;
+}
+
+.b02-compact-drawer {
+  margin-top: 7px !important;
+}
+
+.b02-compact-drawer > summary {
+  font-size: 12.5px !important;
+  padding: 4px 8px !important;
 }
 
 @media (max-width: 720px) {
@@ -2813,9 +2833,14 @@ button:disabled {
     max-width: 100%;
     min-width: 0;
   }
-  .b02-container {
+  .b02-container,
+  .b02-container.b02-studio-fit {
     padding: 14px 12px 92px;
     max-width: 100%;
+  }
+  .b02-studio-headbar {
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .b02-track-grid,
   .b02-metrics-grid,

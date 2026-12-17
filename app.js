@@ -980,6 +980,31 @@
       "Trình duyệt của bạn không hỗ trợ thẻ video HTML5."
     );
 
+    const playOverlay = h(
+      "button",
+      {
+        type: "button",
+        className: "center-play-overlay",
+        "aria-label": "Phát video bài học",
+        onClick: () => {
+          videoEl.play().catch(() => {});
+        }
+      },
+      h("span", { className: "center-play-circle", "aria-hidden": "true" }, "▶")
+    );
+
+    videoEl.addEventListener("play", () => {
+      playOverlay.classList.add("hidden-overlay");
+    });
+    videoEl.addEventListener("pause", () => {
+      if (videoEl.currentTime === 0 || videoEl.ended) {
+        playOverlay.classList.remove("hidden-overlay");
+      }
+    });
+    videoEl.addEventListener("ended", () => {
+      playOverlay.classList.remove("hidden-overlay");
+    });
+
     return h(
       "div",
       { className: "b02-video-stage" },
@@ -987,6 +1012,7 @@
         "div",
         { className: "b02-video-frame" },
         videoEl,
+        playOverlay,
         h(
           "button",
           {
@@ -1050,33 +1076,42 @@
   function renderStep1() {
     const isStu = isStudentTrack();
     const vidCfg = (isStu ? DATA.videoStudent : DATA.videoAdult) || {};
-    const step1Headline =
-      vidCfg.headline || "Đọc lướt quy định thấy xuôi tai — gặp hộp tai nghe bóc tem Mai kiểm lại trên NotebookLM ra sao?";
+    const step1Headline = isStu
+      ? "Clip 1 · Đọc vở xuôi tai & Kiểm câu xe buýt phanh gấp trên NotebookLM"
+      : "Clip 1 · Đọc quy định xuôi tai & Kiểm ca hộp tai nghe bóc tem trên NotebookLM";
 
     return h(
       "div",
-      { className: "b02-container" },
+      { className: "b02-container b02-studio-fit" },
       renderStorageWarningBanner(),
       h(
         "div",
-        { className: "b02-card" },
-        h("span", { className: "b02-eyebrow" }, vidCfg.eyebrow || "Chặng 1 / 6 · Clip 1/4: Tình huống thực chiến"),
-        h("h1", { style: "font-size:21px;font-weight:800;margin:4px 0 8px;" }, step1Headline),
-        vidCfg.bridgeTip ? h("div", { className: "b02-bridge-banner" }, vidCfg.bridgeTip) : null,
+        { className: "b02-card b02-studio-card" },
+        h(
+          "div",
+          { className: "b02-studio-headbar" },
+          h("h1", null, step1Headline),
+          h("span", { className: "b02-eyebrow", style: "margin:0;white-space:nowrap;" }, "Clip 1/4 · " + (vidCfg.durationLabel || "2:35"))
+        ),
         renderVideoStageBlock(
           "b02-main-video",
           vidCfg,
           "📱 Xem trên điện thoại: Xoay ngang máy hoặc mở toàn màn hình để đọc rõ từng dòng chữ trên NotebookLM.",
           "Tua nhanh các nhịp trong Clip 1"
         ),
-        renderSignalToggleCard(),
         h(
           "details",
-          { className: "b02-science-details" },
-          h("summary", null, "🔬 Vì sao “Tự thử câu trả lời trước & đối chiếu nguồn” giúp nhớ chắc hơn đọc lại nhiều lần? (Nguồn khoa học gốc ▾)"),
+          { className: "b02-science-details b02-compact-drawer" },
+          h(
+            "summary",
+            null,
+            "💡 Mở xem lưu ý từ vựng (+ New notebook = cuốn sổ NotebookLM mới), ví dụ đối chiếu & nguồn khoa học ▾"
+          ),
+          vidCfg.bridgeTip ? h("div", { className: "b02-bridge-banner", style: "margin:8px 0 10px;" }, vidCfg.bridgeTip) : null,
+          renderSignalToggleCard(),
           h(
             "ul",
-            null,
+            { style: "margin-top:10px;" },
             h(
               "li",
               null,
@@ -1217,23 +1252,38 @@
     const clipMap = isStudentTrack() ? DATA.studioClipsStudent : DATA.studioClipsAdult;
     const stVid = (clipMap && clipMap[stepDef.clipKey]) || {};
     const vidId = stVid.id || ("b02m-studio-" + (stepDef.clipKey || "clip2"));
+    const clipBadge =
+      (stepDef.clipKey === "clip2" ? "Clip 2/4" : stepDef.clipKey === "clip3" ? "Clip 3/4" : "Clip 4/4") +
+      " · " +
+      (stVid.durationLabel || "1:35");
 
     return h(
       "div",
-      { className: "b02-container" },
+      { className: "b02-container b02-studio-fit" },
       renderStorageWarningBanner(),
       h(
         "div",
-        { className: "b02-card" },
-        h("span", { className: "b02-eyebrow" }, stVid.eyebrow || stepDef.shortTitle),
-        h("h1", { style: "font-size:21px;font-weight:800;margin:4px 0 6px;" }, stVid.title || stepDef.shortTitle),
-        stVid.bridgeNote ? h("div", { className: "b02-bridge-banner" }, "🎯 " + stVid.bridgeNote) : null,
+        { className: "b02-card b02-studio-card" },
+        h(
+          "div",
+          { className: "b02-studio-headbar" },
+          h("h1", null, stVid.title || stepDef.shortTitle),
+          h("span", { className: "b02-eyebrow", style: "margin:0;white-space:nowrap;" }, clipBadge)
+        ),
         renderVideoStageBlock(
           vidId,
           stVid,
           stVid.mobileHint || "📱 Bấm phóng ngang để đọc rõ từng thao tác trong hộp Studio của NotebookLM.",
           "Tua nhanh các thao tác trong clip này"
-        )
+        ),
+        stVid.bridgeNote
+          ? h(
+              "details",
+              { className: "b02-science-details b02-compact-drawer" },
+              h("summary", null, "🎯 Tóm tắt nhanh 2 công cụ & tình huống ứng dụng trong clip này ▾"),
+              h("div", { className: "b02-bridge-banner", style: "margin:8px 0 2px;" }, stVid.bridgeNote)
+            )
+          : null
       )
     );
   }
