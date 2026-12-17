@@ -6,137 +6,140 @@ WEBVTT
 
 2
 00:00:02.080 --> 00:00:05.640
-chúng ta khám phá hai công cụ giúp đóng
-gói tài liệu để mang đi làm việc ngay.
+chúng ta khám phá hai công cụ
+giúp đóng gói tài liệu
+để mang đi làm việc ngay.
 
 3
-00:00:06.540 --> 00:00:09.680
-Đó là ô Reports và ô Slide
-Deck trong hộp Studio.
+00:00:07.060 --> 00:00:10.200
+Đó là ô Reports và ô Slide Deck
+trong hộp Studio.
 
 4
-00:00:10.580 --> 00:00:11.970
+00:00:11.120 --> 00:00:12.510
 Đầu tiên là ô Reports,
 
 5
-00:00:12.330 --> 00:00:14.030
+00:00:12.870 --> 00:00:14.570
 giúp tổng hợp báo cáo và cẩm nang.
 
 6
-00:00:14.930 --> 00:00:18.130
+00:00:15.990 --> 00:00:19.190
 Hình dung quản lý nhắn bạn gửi gấp
 bản tóm tắt quy trình trong 10 phút,
 
 7
-00:00:18.490 --> 00:00:20.150
+00:00:19.550 --> 00:00:21.210
 thay vì gõ lại từ ba tệp rời,
 
 8
-00:00:20.930 --> 00:00:22.250
+00:00:22.630 --> 00:00:23.950
 bạn bấm vào ô Reports.
 
 9
-00:00:23.150 --> 00:00:27.720
-Ngay lập tức NotebookLM gom thành một bản
-cẩm nang chia sẵn từng đề mục rất sáng sủa.
+00:00:24.870 --> 00:00:29.440
+Ngay lập tức NotebookLM gom
+thành một bản cẩm nang chia
+sẵn từng đề mục rất sáng sủa.
 
 10
-00:00:28.620 --> 00:00:30.360
+00:00:30.860 --> 00:00:32.600
 Để lấy bản nháp này ra chỉnh sửa thêm,
 
 11
-00:00:30.720 --> 00:00:32.860
-bạn nhìn lên góc trên bên
-phải của bản báo cáo.
+00:00:32.960 --> 00:00:35.100
+bạn nhìn lên góc trên
+bên phải của bản báo cáo.
 
 12
-00:00:33.760 --> 00:00:35.570
+00:00:36.520 --> 00:00:38.330
 Bạn bấm biểu tượng hai tờ giấy sao chép,
 
 13
-00:00:35.930 --> 00:00:37.710
+00:00:38.690 --> 00:00:40.470
 rồi dán thẳng sang Google Docs là xong.
 
 14
-00:00:38.660 --> 00:00:40.430
+00:00:41.390 --> 00:00:43.160
 Công cụ thứ sáu là ô Slide Deck,
 
 15
-00:00:40.790 --> 00:00:42.740
-chuyển tài liệu thành bộ
-trang chiếu thuyết trình.
+00:00:43.520 --> 00:00:45.470
+chuyển tài liệu thành
+bộ trang chiếu thuyết trình.
 
 16
-00:00:43.640 --> 00:00:47.800
-Nếu sáng mai phải hướng dẫn lại quy định mới
-cho cả nhóm mà tối nay chưa kịp dàn bài,
+00:00:46.890 --> 00:00:51.050
+Nếu sáng mai phải hướng dẫn
+lại quy định mới cho cả nhóm
+mà tối nay chưa kịp dàn bài,
 
 17
-00:00:48.160 --> 00:00:49.500
+00:00:51.410 --> 00:00:52.750
 bạn hãy bấm vào ô Slide Deck.
 
 18
-00:00:50.400 --> 00:00:53.290
+00:00:54.170 --> 00:00:57.060
 Lúc đó NotebookLM tự dàn
 thành từng trang chiếu,
 
 19
-00:00:53.650 --> 00:00:55.570
+00:00:57.420 --> 00:00:59.340
 có cả sơ đồ trục thời gian 7 ngày,
 
 20
-00:00:56.350 --> 00:00:58.900
+00:01:00.760 --> 00:01:03.310
 15 ngày và 24 giờ rất trực quan.
 
 21
-00:00:59.800 --> 00:01:02.040
-Bạn có thể bấm nút phát ở
-góc trên để chiếu ngay,
+00:01:04.230 --> 00:01:06.470
+Bạn có thể bấm nút phát
+ở góc trên để chiếu ngay,
 
 22
-00:01:02.820 --> 00:01:06.460
-hoặc bấm dấu ba chấm chọn mục
-Download để tải tệp tài liệu về máy.
+00:01:06.830 --> 00:01:10.470
+hoặc bấm dấu ba chấm chọn mục Download
+để tải tệp tài liệu về máy.
 
 23
-00:01:07.360 --> 00:01:10.830
+00:01:11.890 --> 00:01:15.360
 Chỉ cần nhớ một nguyên tắc vàng trước khi
 mang báo cáo hay trang chiếu đi dùng thật.
 
 24
-00:01:11.730 --> 00:01:15.550
-Bạn luôn dò lại các con số quan trọng với
-tài liệu gốc trong cuốn sổ NotebookLM,
+00:01:16.780 --> 00:01:20.600
+Bạn luôn dò lại các con số quan trọng
+với tài liệu gốc trong cuốn sổ NotebookLM,
 
 25
-00:01:16.330 --> 00:01:18.160
+00:01:22.020 --> 00:01:23.850
 để yên tâm không sót chi tiết nào nhé.
 
 26
-00:01:19.610 --> 00:01:21.540
+00:01:25.300 --> 00:01:27.230
 Khép lại bốn clip từ trường hợp của Mai,
 
 27
-00:01:21.900 --> 00:01:23.630
+00:01:27.590 --> 00:01:29.320
 bạn hãy nhớ ba điều cốt lõi này nhé.
 
 28
-00:01:24.530 --> 00:01:26.450
+00:01:30.740 --> 00:01:32.660
 Đọc thấy xuôi tai chưa phải đã hiểu,
 
 29
-00:01:26.900 --> 00:01:27.800
+00:01:33.100 --> 00:01:34.000
 hỏi chỗ vướng,
 
 30
-00:01:28.250 --> 00:01:29.100
+00:01:34.440 --> 00:01:35.290
 kiểm tận nguồn,
 
 31
-00:01:29.550 --> 00:01:31.220
+00:01:35.730 --> 00:01:37.400
 tự nói lại được mới là của mình.
 
 32
-00:01:32.070 --> 00:01:35.130
-Bạn hãy tự khám phá những chức
-năng tuyệt vời của NotebookLM nhé.
+00:01:38.820 --> 00:01:41.880
+Bạn hãy tự khám phá những chức năng
+tuyệt vời của NotebookLM nhé.
