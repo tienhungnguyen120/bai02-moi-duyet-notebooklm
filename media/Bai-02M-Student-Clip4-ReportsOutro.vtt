@@ -1,56 +1,136 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.380
-Và thứ năm là Reports,
+00:00:00.420 --> 00:00:01.660
+Ở clip bốn cuối cùng này,
 
 2
-00:00:02.930 --> 00:00:08.370
-chức năng gom bài đọc và vở ghi rời rạc
-thành bản đề cương chia đề mục rõ ràng.
+00:00:02.020 --> 00:00:06.440
+chúng ta khám phá công cụ thứ năm dành cho
+học sinh trong hộp Studio là ô Reports.
 
 3
-00:00:09.620 --> 00:00:12.900
-Chỉ cần bấm vào ô Reports
-là chúng ta có ngay tờ tổng thuật
+00:00:07.340 --> 00:00:12.060
+Kèm theo đó là mẹo tự đóng gói tờ bí kíp ôn
+thi một trang ngay trong cuốn sổ NotebookLM.
 
 4
-00:00:13.550 --> 00:00:17.200
-các ý chính và những lỗi hay mất điểm
-để ôn trước ngày kiểm tra.
+00:00:12.960 --> 00:00:14.260
+Trước mỗi đợt kiểm tra học kỳ,
 
 5
-00:00:21.800 --> 00:00:23.360
-Trước khi dùng để ôn thi,
+00:00:14.620 --> 00:00:18.000
+bài đọc nằm một nơi còn vở
+ghi nằm một nẻo rất khó ôn.
 
 6
-00:00:24.010 --> 00:00:27.510
-chúng ta nhớ dò lại các định nghĩa
-và điều kiện quan trọng
+00:00:18.900 --> 00:00:20.510
+Bạn chỉ cần bấm vào ô Reports,
 
 7
-00:00:28.060 --> 00:00:30.060
-với sách và vở ghi gốc
-cho thật chuẩn nhé.
+00:00:20.870 --> 00:00:24.370
+NotebookLM sẽ gom các nguồn
+trong cuốn sổ NotebookLM này,
 
 8
-00:00:32.860 --> 00:00:36.400
-Qua bài ôn Vật lý của An,
-bạn hãy nhớ ba điều này nhé,
+00:00:25.150 --> 00:00:27.210
+thành một tờ đề cương
+chia sẵn đề mục gọn gàng.
 
 9
-00:00:37.050 --> 00:00:39.710
-đọc thấy xuôi tai chưa phải đã hiểu,
+00:00:28.110 --> 00:00:30.100
+Bạn nhìn lên góc trên bên
+phải của tờ đề cương,
 
 10
-00:00:40.260 --> 00:00:42.560
-hỏi chỗ vướng, kiểm tận nguồn,
+00:00:30.880 --> 00:00:35.090
+bấm biểu tượng hai tờ giấy sao chép để
+dán sang Google Docs rồi in ra gạch chân.
 
 11
-00:00:43.110 --> 00:00:45.230
-tự nói lại được mới là của mình.
+00:00:35.990 --> 00:00:36.680
+Trước khi học thuộc,
 
 12
-00:00:46.080 --> 00:00:49.620
-Bạn hãy tự khám phá những chức năng
-tuyệt vời của NotebookLM nhé.
+00:00:37.040 --> 00:00:40.440
+bạn nhớ dò lại các công thức quan trọng
+với sách giáo khoa và vở ghi gốc nhé.
+
+13
+00:00:41.390 --> 00:00:45.410
+Thêm một mẹo nhỏ rất hay để kiến thức thật
+sự thành của riêng bạn trước ngày kiểm tra.
+
+14
+00:00:46.310 --> 00:00:48.210
+Sau khi đọc tờ đề cương ở ô Reports,
+
+15
+00:00:48.570 --> 00:00:49.570
+bạn đừng chỉ đọc suông,
+
+16
+00:00:50.350 --> 00:00:53.390
+hãy bấm nút + Note ở cột
+trái của cuốn sổ NotebookLM.
+
+17
+00:00:54.290 --> 00:00:55.610
+Tại tờ ghi chú mới mở ra,
+
+18
+00:00:55.970 --> 00:01:00.250
+bạn tự gõ lại ba gạch đầu dòng ngắn gọn
+thành tờ bí kíp một trang của riêng mình.
+
+19
+00:01:01.150 --> 00:01:03.090
+Gạch thứ nhất là chỗ dễ bị gài bẫy nhất,
+
+20
+00:01:03.450 --> 00:01:05.950
+gạch thứ hai là quy tắc
+đúng đã kiểm trong vở ghi,
+
+21
+00:01:06.730 --> 00:01:08.870
+và gạch thứ ba là một ví dụ thực tế.
+
+22
+00:01:09.770 --> 00:01:12.610
+Tự tay viết lại như vậy giúp
+bạn nhớ bài sâu hơn hẳn,
+
+23
+00:01:13.390 --> 00:01:17.880
+và sáng trước giờ kiểm tra mở tờ bí kíp
+ra xem lại 2 phút là vững tâm làm bài.
+
+24
+00:01:19.330 --> 00:01:21.260
+Qua bốn clip từ bài ôn Vật lý của An,
+
+25
+00:01:21.620 --> 00:01:23.310
+bạn hãy nhớ ba điều cốt lõi này nhé.
+
+26
+00:01:24.210 --> 00:01:26.130
+Đọc thấy xuôi tai chưa phải đã hiểu,
+
+27
+00:01:26.580 --> 00:01:27.430
+hỏi chỗ vướng,
+
+28
+00:01:27.880 --> 00:01:28.770
+kiểm tận nguồn,
+
+29
+00:01:29.220 --> 00:01:30.920
+tự nói lại được mới là của mình.
+
+30
+00:01:31.770 --> 00:01:34.780
+Bạn hãy tự khám phá những chức
+năng tuyệt vời của NotebookLM nhé.

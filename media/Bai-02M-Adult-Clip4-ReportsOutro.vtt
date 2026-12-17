@@ -1,84 +1,142 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.865
-Thứ năm là Reports,
+00:00:00.420 --> 00:00:01.720
+Ở clip bốn cuối cùng này,
 
 2
-00:00:02.415 --> 00:00:06.165
-chức năng gom các tài liệu rời thành một
-bản báo cáo hoặc cẩm nang tổng hợp
+00:00:02.080 --> 00:00:05.640
+chúng ta khám phá hai công cụ giúp đóng
+gói tài liệu để mang đi làm việc ngay.
 
 3
-00:00:06.525 --> 00:00:07.850
-được chia đề mục rõ ràng.
+00:00:06.540 --> 00:00:09.680
+Đó là ô Reports và ô Slide
+Deck trong hộp Studio.
 
 4
-00:00:09.200 --> 00:00:10.735
-Chỉ cần bấm vào ô Reports
+00:00:10.580 --> 00:00:11.970
+Đầu tiên là ô Reports,
 
 5
-00:00:11.385 --> 00:00:14.795
-là chúng ta có ngay bản tổng thuật đầy đủ
-để làm tài liệu tra cứu nhanh.
+00:00:12.330 --> 00:00:14.030
+giúp tổng hợp báo cáo và cẩm nang.
 
 6
-00:00:19.095 --> 00:00:20.775
-Và thứ sáu là Slide Deck,
+00:00:14.930 --> 00:00:18.130
+Hình dung quản lý nhắn bạn gửi gấp
+bản tóm tắt quy trình trong 10 phút,
 
 7
-00:00:21.425 --> 00:00:24.070
-chức năng chuyển tài liệu
-thành bộ trang chiếu
+00:00:18.490 --> 00:00:20.150
+thay vì gõ lại từ ba tệp rời,
 
 8
-00:00:24.320 --> 00:00:25.225
-có bố cục và biểu đồ tóm tắt,
+00:00:20.930 --> 00:00:22.250
+bạn bấm vào ô Reports.
 
 9
-00:00:25.745 --> 00:00:28.285
-dùng khi cần thuyết trình
-hoặc hướng dẫn lại cho người khác.
+00:00:23.150 --> 00:00:27.720
+Ngay lập tức NotebookLM gom thành một bản
+cẩm nang chia sẵn từng đề mục rất sáng sủa.
 
 10
-00:00:29.635 --> 00:00:31.065
-Khi bấm vào ô Slide Deck,
+00:00:28.620 --> 00:00:30.360
+Để lấy bản nháp này ra chỉnh sửa thêm,
 
 11
-00:00:32.015 --> 00:00:35.130
-máy tự dàn thành từng trang chiếu
-tóm tắt các mốc 7 ngày,
+00:00:30.720 --> 00:00:32.860
+bạn nhìn lên góc trên bên
+phải của bản báo cáo.
 
 12
-00:00:35.430 --> 00:00:37.925
-15 ngày và 24 giờ rất rõ ràng.
+00:00:33.760 --> 00:00:35.570
+Bạn bấm biểu tượng hai tờ giấy sao chép,
 
 13
-00:00:40.725 --> 00:00:41.725
-Trước khi mang đi dùng thật,
+00:00:35.930 --> 00:00:37.710
+rồi dán thẳng sang Google Docs là xong.
 
 14
-00:00:42.225 --> 00:00:46.040
-chúng ta nhớ dò lại các con số quan trọng
-với tài liệu gốc cho thật chuẩn nhé.
+00:00:38.660 --> 00:00:40.430
+Công cụ thứ sáu là ô Slide Deck,
 
 15
-00:00:47.690 --> 00:00:49.310
-Hãy học từ trường hợp của Mai,
+00:00:40.790 --> 00:00:42.740
+chuyển tài liệu thành bộ
+trang chiếu thuyết trình.
 
 16
-00:00:49.830 --> 00:00:52.170
-đọc thấy xuôi tai chưa phải đã hiểu,
+00:00:43.640 --> 00:00:47.800
+Nếu sáng mai phải hướng dẫn lại quy định mới
+cho cả nhóm mà tối nay chưa kịp dàn bài,
 
 17
-00:00:52.750 --> 00:00:54.910
-hỏi chỗ vướng, kiểm tận nguồn,
+00:00:48.160 --> 00:00:49.500
+bạn hãy bấm vào ô Slide Deck.
 
 18
-00:00:55.470 --> 00:00:57.450
-tự nói lại được mới là của mình.
+00:00:50.400 --> 00:00:53.290
+Lúc đó NotebookLM tự dàn
+thành từng trang chiếu,
 
 19
-00:00:58.300 --> 00:01:01.780
-Bạn hãy tự khám phá những chức năng
-tuyệt vời của NotebookLM nhé.
+00:00:53.650 --> 00:00:55.570
+có cả sơ đồ trục thời gian 7 ngày,
+
+20
+00:00:56.350 --> 00:00:58.900
+15 ngày và 24 giờ rất trực quan.
+
+21
+00:00:59.800 --> 00:01:02.040
+Bạn có thể bấm nút phát ở
+góc trên để chiếu ngay,
+
+22
+00:01:02.820 --> 00:01:06.460
+hoặc bấm dấu ba chấm chọn mục
+Download để tải tệp tài liệu về máy.
+
+23
+00:01:07.360 --> 00:01:10.830
+Chỉ cần nhớ một nguyên tắc vàng trước khi
+mang báo cáo hay trang chiếu đi dùng thật.
+
+24
+00:01:11.730 --> 00:01:15.550
+Bạn luôn dò lại các con số quan trọng với
+tài liệu gốc trong cuốn sổ NotebookLM,
+
+25
+00:01:16.330 --> 00:01:18.160
+để yên tâm không sót chi tiết nào nhé.
+
+26
+00:01:19.610 --> 00:01:21.540
+Khép lại bốn clip từ trường hợp của Mai,
+
+27
+00:01:21.900 --> 00:01:23.630
+bạn hãy nhớ ba điều cốt lõi này nhé.
+
+28
+00:01:24.530 --> 00:01:26.450
+Đọc thấy xuôi tai chưa phải đã hiểu,
+
+29
+00:01:26.900 --> 00:01:27.800
+hỏi chỗ vướng,
+
+30
+00:01:28.250 --> 00:01:29.100
+kiểm tận nguồn,
+
+31
+00:01:29.550 --> 00:01:31.220
+tự nói lại được mới là của mình.
+
+32
+00:01:32.070 --> 00:01:35.130
+Bạn hãy tự khám phá những chức
+năng tuyệt vời của NotebookLM nhé.

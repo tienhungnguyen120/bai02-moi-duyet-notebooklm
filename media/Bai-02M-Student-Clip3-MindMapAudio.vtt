@@ -1,68 +1,131 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.930
-Thứ ba là Mind Map,
+00:00:00.420 --> 00:00:01.390
+Sang clip ba này,
 
 2
-00:00:02.480 --> 00:00:06.055
-chức năng chuyển nhiều trang bài học
-thành cây sơ đồ tư duy trực quan,
+00:00:01.750 --> 00:00:06.710
+chúng ta khám phá hai công cụ giúp nhìn trọn cả chương
+trên một trang và nghe lại bài học lúc mỏi mắt.
 
 3
-00:00:06.705 --> 00:00:10.465
-giúp mình nhìn ngay bức tranh tổng thể
-của cả bài mà không bị rối chữ.
+00:00:07.610 --> 00:00:11.590
+Đó là ô Mind Map và ô Audio
+Overview trong hộp Studio.
 
 4
-00:00:11.865 --> 00:00:15.195
-Chúng ta bấm vào ô Mind Map
-rồi mở sơ đồ vừa tạo,
+00:00:12.490 --> 00:00:13.760
+Đầu tiên là ô Mind Map,
 
 5
-00:00:16.745 --> 00:00:22.235
-toàn bộ định luật, chỗ dễ nhầm và ví dụ
-xe buýt đã được gom gọn thành từng nhánh.
+00:00:14.120 --> 00:00:15.450
+tức là cây sơ đồ tư duy.
 
 6
-00:00:27.635 --> 00:00:30.015
-Thứ tư là Audio Overview,
+00:00:16.350 --> 00:00:19.450
+Khi ôn cả một chương dài nhiều
+định luật dễ bị rối chữ,
 
 7
-00:00:30.665 --> 00:00:34.815
-chức năng chuyển bài đọc chữ thành một cuộc
-trò chuyện âm thanh hai giọng đọc tự nhiên,
+00:00:19.810 --> 00:00:21.330
+bạn chỉ cần bấm vào ô Mind Map.
 
 8
-00:00:35.465 --> 00:00:39.135
-rất tiện để mở nghe ôn bài
-lúc ngồi trên xe buýt hoặc khi mỏi mắt.
+00:00:22.230 --> 00:00:26.850
+Lúc đó NotebookLM gom toàn bộ bài đọc
+và vở ghi trong cuốn sổ NotebookLM này,
 
 9
-00:00:40.485 --> 00:00:42.765
-Chúng ta bấm vào ô Audio Overview,
+00:00:27.630 --> 00:00:29.640
+thành một cây sơ đồ chia
+nhánh rất thoáng mắt.
 
 10
-00:00:43.665 --> 00:00:48.050
-chờ máy tạo xong là có ngay thanh phát
-tiếng Việt ở góc dưới để bấm nghe trực tiếp.
+00:00:30.540 --> 00:00:30.970
+Đặc biệt,
 
 11
-00:00:49.400 --> 00:00:53.480
+00:00:31.330 --> 00:00:33.360
+sơ đồ này tải về máy thành ảnh được ngay.
+
+12
+00:00:34.260 --> 00:00:36.250
+Bạn nhìn dãy nút tròn
+bên trái khung sơ đồ,
+
+13
+00:00:36.610 --> 00:00:39.320
+rồi bấm nút mũi tên tải
+xuống nằm ngay dưới dấu trừ.
+
+14
+00:00:40.220 --> 00:00:42.530
+Tấm ảnh sơ đồ rõ nét sẽ lưu thẳng về máy,
+
+15
+00:00:43.310 --> 00:00:46.960
+bạn có thể gửi cho nhóm bạn cùng ôn
+hoặc in một tờ dán ngay góc bàn học.
+
+16
+00:00:47.910 --> 00:00:50.330
+Công cụ thứ tư là ô Audio Overview,
+
+17
+00:00:51.110 --> 00:00:54.960
+chuyển bài học thành cuộc trò chuyện hai giọng
+đọc tự nhiên như một chương trình phát thanh.
+
+18
+00:00:55.860 --> 00:00:58.780
+Những tối ôn bài mỏi mắt hay lúc
+ngồi trên xe buýt tới trường,
+
+19
+00:00:59.140 --> 00:01:01.070
+bạn bấm vào ô Audio Overview,
+
+20
+00:01:01.850 --> 00:01:04.890
+chờ tạo xong rồi bấm nút phát
+ở góc dưới nghe thử nhé.
+
+21
+00:01:05.790 --> 00:01:09.870
 Giọng Nữ AI: Khi chúng ta ngồi trên xe buýt,
 và bác tài đột ngột dẫm mạnh chân phanh.
 
-12
-00:00:53.700 --> 00:00:57.890
+22
+00:01:10.090 --> 00:01:14.280
 Giọng Nam AI: Ừ, là cơ thể mình lập tức
 chồm hết về phía trước đúng không?
 
-13
-00:00:58.110 --> 00:01:03.690
+23
+00:01:14.500 --> 00:01:20.080
 Giọng Nữ AI: Đúng rồi, phản xạ vô điều kiện,
 cảm giác chân thực không thể chối cãi được,
 
-14
-00:01:03.870 --> 00:01:08.240
+24
+00:01:20.260 --> 00:01:24.630
 kiểu như có một bàn tay khổng lồ vô hình
 vừa xô cực mạnh vào lưng mình vậy.
+
+25
+00:01:25.480 --> 00:01:27.870
+Nghe hai giọng trao đổi bài học
+rất sinh động phải không bạn?
+
+26
+00:01:28.770 --> 00:01:30.910
+Muốn lưu về điện thoại để
+nghe lại bất cứ lúc nào,
+
+27
+00:01:31.270 --> 00:01:32.950
+bạn bấm dấu ba chấm trên thanh phát,
+
+28
+00:01:33.730 --> 00:01:36.450
+rồi chọn mục Download để tải
+tệp âm thanh về máy nhé.

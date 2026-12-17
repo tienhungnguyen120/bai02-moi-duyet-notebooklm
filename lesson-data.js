@@ -62,42 +62,42 @@ window.LESSON_DATA = {
 
   /* ==================== VIDEO CLIP 1 (NGƯỜI LỚN & HỌC SINH) ==================== */
   videoAdult: {
-    src: "media/Bai-02M-Adult-Clip1-720p.mp4?v=25",
-    poster: "media/poster-clip1-adult.jpg?v=25",
-    vtt: "media/Bai-02M-Adult-Clip1.vtt?v=25",
-    durationLabel: "2:18",
-    eyebrow: "Chặng 1 / 6 · Clip 1/4: Tình huống thực chiến & Kiểm tận nguồn (2:18)",
+    src: "media/Bai-02M-Adult-Clip1-720p.mp4?v=26",
+    poster: "media/poster-clip1-adult.jpg?v=26",
+    vtt: "media/Bai-02M-Adult-Clip1.vtt?v=26",
+    durationLabel: "2:35",
+    eyebrow: "Chặng 1 / 6 · Clip 1/4: Tình huống thực chiến & Kiểm tận nguồn (2:35)",
     headline: "Đọc lướt quy định thấy xuôi tai — gặp hộp tai nghe bóc tem Mai kiểm lại trên NotebookLM ra sao?",
     bridgeTip:
       "💡 Lưu ý từ vựng cho người mới: Trên giao diện tiếng Anh của Google, nút + New notebook nghĩa là tạo một cuốn sổ NotebookLM mới để chứa riêng tài liệu của một chủ đề.",
     chapters: [
       { label: "0:00 · Ca hộp tai nghe bóc tem", sec: 0 },
       { label: "0:23 · Mở Gemini Notebook & + New notebook", sec: 22.7 },
-      { label: "0:47 · Dán 3 quy định vào cuốn sổ NotebookLM", sec: 47.0 },
-      { label: "0:53 · Gõ câu hỏi nhờ NotebookLM đối chiếu", sec: 53.1 },
-      { label: "1:17 · NotebookLM trả lời chi tiết 2 nhánh", sec: 76.7 },
-      { label: "1:36 · Bấm con số nhỏ [2] kiểm đoạn gốc", sec: 96.0 },
-      { label: "1:53 · Tự viết ghi chú & Xử lý tại quầy", sec: 113.4 }
+      { label: "0:51 · Dán 3 quy định vào cuốn sổ NotebookLM", sec: 51.2 },
+      { label: "1:08 · Gõ câu hỏi nhờ NotebookLM đối chiếu", sec: 68.3 },
+      { label: "1:32 · NotebookLM trả lời chi tiết 2 nhánh", sec: 91.6 },
+      { label: "1:52 · Bấm con số nhỏ [2] kiểm đoạn gốc", sec: 112.3 },
+      { label: "2:11 · Tự viết ghi chú & Xử lý tại quầy", sec: 130.9 }
     ]
   },
 
   videoStudent: {
-    src: "media/Bai-02M-Student-Clip1-720p.mp4?v=25",
-    poster: "media/poster-clip1-student.jpg?v=25",
-    vtt: "media/Bai-02M-Student-Clip1.vtt?v=25",
-    durationLabel: "2:40",
-    eyebrow: "Chặng 1 / 6 · Clip 1/4: Tình huống ôn bài & Kiểm tận vở ghi (2:40)",
+    src: "media/Bai-02M-Student-Clip1-720p.mp4?v=26",
+    poster: "media/poster-clip1-student.jpg?v=26",
+    vtt: "media/Bai-02M-Student-Clip1.vtt?v=26",
+    durationLabel: "2:50",
+    eyebrow: "Chặng 1 / 6 · Clip 1/4: Tình huống ôn bài & Kiểm tận vở ghi (2:50)",
     headline: "Đọc vở thấy xuôi tai — gặp câu hỏi xe buýt phanh gấp An kiểm lại trên NotebookLM ra sao?",
     bridgeTip:
       "💡 Lưu ý từ vựng cho người mới: Trên giao diện tiếng Anh của Google, nút + New notebook nghĩa là tạo một cuốn sổ NotebookLM mới để gom riêng bài học và vở ghi của một môn.",
     chapters: [
       { label: "0:00 · Đọc vở xuôi tai & Câu xe buýt", sec: 0 },
       { label: "0:31 · Mở Gemini Notebook & + New notebook", sec: 30.5 },
-      { label: "0:55 · Dán 3 bài học vào cuốn sổ NotebookLM", sec: 55.0 },
-      { label: "1:06 · Gõ cách đang đoán nhờ NotebookLM giải thích", sec: 66.3 },
-      { label: "1:35 · Lời giải & Tranh 2 nhịp Chân – Thân", sec: 94.9 },
-      { label: "2:00 · Bấm con số nhỏ kiểm dòng vở ghi gốc", sec: 119.6 },
-      { label: "2:16 · Tự viết lại quy tắc theo lời mình", sec: 136.1 }
+      { label: "1:02 · Dán 3 bài học vào cuốn sổ NotebookLM", sec: 61.8 },
+      { label: "1:17 · Gõ cách đang đoán nhờ NotebookLM giải thích", sec: 76.7 },
+      { label: "1:41 · Lời giải & Tranh 2 nhịp Chân – Thân", sec: 100.9 },
+      { label: "2:06 · Bấm con số nhỏ kiểm dòng vở ghi gốc", sec: 126.4 },
+      { label: "2:25 · Tự viết lại quy tắc theo lời mình", sec: 144.9 }
     ]
   },
 
@@ -105,60 +105,60 @@ window.LESSON_DATA = {
   studioClipsAdult: {
     clip2: {
       id: "b02m-adult-clip2-quizfc",
-      eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự khảo & Thuộc bài (2:09)",
-      durationLabel: "2:09",
+      eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự khảo & Thuộc bài (2:31)",
+      durationLabel: "2:31",
       title: "Clip 2 · Đặt Tiếng Việt ⚙️ + Khám phá 1. Quiz & 2. Flashcards",
       bridgeNote:
-        "Dựa vào cuốn sổ NotebookLM trong trường hợp của Mai, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: dùng Quiz để tự ra đề thử sức trước ca làm, và dùng Flashcards (thẻ lật 2 mặt) để thuộc nhanh bảng giá, quy tắc hay câu hỏi phỏng vấn trong vài phút rảnh.",
+        "Dựa vào cuốn sổ NotebookLM trong trường hợp của Mai, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: dùng Quiz để tự ra đề thử sức trước ca làm, và dùng Flashcards (thẻ lật 2 mặt) để nhớ chắc bảng giá, quy tắc hay câu hỏi phỏng vấn trong vài phút nghỉ trưa.",
       mobileHint: "📱 Bấm phóng ngang để đọc rõ từng câu hỏi Quiz, nút Explain và mặt thẻ Flashcards tiếng Việt.",
-      src: "media/Bai-02M-Adult-Clip2-QuizFC-720p.mp4?v=25",
-      poster: "media/poster-clip2-quizfc-adult.jpg?v=25",
-      vtt: "media/Bai-02M-Adult-Clip2-QuizFC.vtt?v=25",
+      src: "media/Bai-02M-Adult-Clip2-QuizFC-720p.mp4?v=26",
+      poster: "media/poster-clip2-quizfc-adult.jpg?v=26",
+      vtt: "media/Bai-02M-Adult-Clip2-QuizFC.vtt?v=26",
       chapters: [
         { label: "0:00 · Định vị hộp Studio bên phải", sec: 0 },
-        { label: "0:18 · Bấm bánh răng ⚙️ đặt Tiếng Việt", sec: 18.0 },
-        { label: "0:30 · 1. Quiz & Bấm cây bút tùy chỉnh đề", sec: 29.8 },
-        { label: "1:05 · Chọn thử câu bẫy & Bấm nút Explain", sec: 65.0 },
-        { label: "1:20 · Bấm con số nhỏ [2] kiểm đoạn gốc", sec: 80.5 },
-        { label: "1:36 · 2. Flashcards & Bấm See answer lật thẻ", sec: 95.8 }
+        { label: "0:14 · Bấm bánh răng ⚙️ đặt Tiếng Việt", sec: 14.5 },
+        { label: "0:23 · 1. Quiz & Bấm cây bút tùy chỉnh đề", sec: 22.8 },
+        { label: "1:10 · Chọn thử câu bẫy & Bấm nút Explain", sec: 69.6 },
+        { label: "1:31 · Bấm con số nhỏ [2] kiểm đoạn gốc", sec: 91.2 },
+        { label: "1:44 · 2. Flashcards & Bấm See answer lật thẻ", sec: 103.9 }
       ]
     },
     clip3: {
       id: "b02m-adult-clip3-mmaudio",
-      eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Nhìn toàn cảnh & Nghe mọi lúc (1:05)",
-      durationLabel: "1:05",
+      eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Nhìn toàn cảnh & Nghe mọi lúc (1:32)",
+      durationLabel: "1:32",
       title: "Clip 3 · Khám phá 3. Mind Map (Tải ảnh sơ đồ) & 4. Audio Overview (Nghe 2 giọng & Tải file)",
       bridgeNote:
         "Gặp hợp đồng hay quy trình chục trang đọc hoa mắt? Chúng ta dùng Mind Map gom thành 1 bức tranh sơ đồ và bấm nút mũi tên tải ảnh PNG về máy gửi nhóm Zalo; lúc bận nấu cơm hay mỏi mắt thì bật Audio Overview nghe 2 giọng trao đổi và tải file âm thanh về điện thoại.",
       mobileHint: "📱 Bấm phóng ngang để thấy rõ nút mũi tên Tải ảnh Mind Map (⬇) và menu Download của thanh phát âm thanh.",
-      src: "media/Bai-02M-Adult-Clip3-MindMapAudio-720p.mp4?v=25",
-      poster: "media/poster-clip3-mmaudio-adult.jpg?v=25",
-      vtt: "media/Bai-02M-Adult-Clip3-MindMapAudio.vtt?v=25",
+      src: "media/Bai-02M-Adult-Clip3-MindMapAudio-720p.mp4?v=26",
+      poster: "media/poster-clip3-mmaudio-adult.jpg?v=26",
+      vtt: "media/Bai-02M-Adult-Clip3-MindMapAudio.vtt?v=26",
       chapters: [
         { label: "0:00 · 3. Mind Map gom 3 văn bản thành sơ đồ", sec: 0 },
-        { label: "0:18 · Bấm nút mũi tên ⬇ tải ảnh PNG về máy", sec: 18.2 },
-        { label: "0:25 · 4. Audio Overview bản trò chuyện 2 giọng", sec: 24.8 },
-        { label: "0:43 · Nghe thử trực tiếp 2 giọng Nam – Nữ AI", sec: 42.6 },
-        { label: "0:59 · Bấm menu ⋮ chọn Download tải về máy", sec: 58.8 }
+        { label: "0:34 · Bấm nút mũi tên ⬇ tải ảnh PNG về máy", sec: 34.1 },
+        { label: "0:47 · 4. Audio Overview bản trò chuyện 2 giọng", sec: 47.0 },
+        { label: "1:04 · Nghe thử trực tiếp 2 giọng Nam – Nữ AI", sec: 64.4 },
+        { label: "1:25 · Bấm menu ⋮ chọn Download tải về máy", sec: 84.9 }
       ]
     },
     clip4: {
       id: "b02m-adult-clip4-repoutro",
-      eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đóng gói tài liệu & Đúc kết (1:04)",
-      durationLabel: "1:04",
+      eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đóng gói tài liệu & Đúc kết (1:37)",
+      durationLabel: "1:37",
       title: "Clip 4 · Khám phá 5. Reports (Sao chép cẩm nang), 6. Slide Deck (Trang chiếu) & Đúc kết",
       bridgeNote:
-        "Khi cần gửi bản tóm tắt quy trình 1 trang trong 10 phút hoặc trình bày cho cả nhóm vào sáng mai, chúng ta dùng Reports (kèm nút Sao chép sang Docs/Word) và Slide Deck (kèm menu Tải PDF), luôn nhớ dò lại các con số quan trọng với nguồn gốc trong cuốn sổ NotebookLM.",
-      mobileHint: "📱 Bấm phóng ngang để nhìn rõ nút Sao chép trên Reports, sơ đồ Trục Thời Gian trên Slide Deck và menu Download PDF.",
-      src: "media/Bai-02M-Adult-Clip4-ReportsOutro-720p.mp4?v=25",
-      poster: "media/poster-clip4-repoutro-adult.jpg?v=25",
-      vtt: "media/Bai-02M-Adult-Clip4-ReportsOutro.vtt?v=25",
+        "Khi cần gửi bản tóm tắt quy trình 1 trang trong 10 phút hoặc trình bày cho cả nhóm vào sáng mai, chúng ta dùng Reports (kèm nút Sao chép sang Google Docs) và Slide Deck (kèm menu Download), luôn nhớ dò lại các con số quan trọng với nguồn gốc trong cuốn sổ NotebookLM.",
+      mobileHint: "📱 Bấm phóng ngang để nhìn rõ nút Sao chép trên Reports, sơ đồ Trục Thời Gian trên Slide Deck và menu Download.",
+      src: "media/Bai-02M-Adult-Clip4-ReportsOutro-720p.mp4?v=26",
+      poster: "media/poster-clip4-repoutro-adult.jpg?v=26",
+      vtt: "media/Bai-02M-Adult-Clip4-ReportsOutro.vtt?v=26",
       chapters: [
         { label: "0:00 · 5. Reports gom tệp rời thành cẩm nang", sec: 0 },
-        { label: "0:14 · Bấm nút 2 tờ giấy Sao chép sang Docs/Word", sec: 14.0 },
-        { label: "0:19 · 6. Slide Deck tạo trang chiếu có biểu đồ", sec: 19.0 },
-        { label: "0:36 · Tải PDF trang chiếu & Nhắc dò nguồn gốc", sec: 35.8 },
-        { label: "0:47 · Đúc kết 3 bài học cốt lõi", sec: 47.0 }
+        { label: "0:31 · Bấm nút 2 tờ giấy Sao chép sang Google Docs", sec: 30.9 },
+        { label: "0:38 · 6. Slide Deck tạo trang chiếu có biểu đồ", sec: 38.2 },
+        { label: "1:02 · Tải tệp trang chiếu & Nhắc dò nguồn gốc", sec: 62.2 },
+        { label: "1:19 · Đúc kết 3 bài học cốt lõi", sec: 78.7 }
       ]
     }
   },
@@ -167,59 +167,59 @@ window.LESSON_DATA = {
   studioClipsStudent: {
     clip2: {
       id: "b02m-student-clip2-quizfc",
-      eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự đố trước giờ thi & Lật thẻ (2:14)",
-      durationLabel: "2:14",
+      eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự đố trước giờ thi & Lật thẻ (2:19)",
+      durationLabel: "2:19",
       title: "Clip 2 · Đặt Tiếng Việt ⚙️ + Khám phá 1. Quiz & 2. Flashcards",
       bridgeNote:
-        "Dựa vào cuốn sổ NotebookLM môn Vật lý 10 của An, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: để NotebookLM ra đề Quiz đố thử trước khi thầy cô đố trên lớp, và dùng Flashcards tạo xấp thẻ công thức / từ vựng lật ôn cực nhanh trong giờ ra chơi.",
+        "Dựa vào cuốn sổ NotebookLM môn Vật lý 10 của An, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: để NotebookLM ra đề Quiz đố thử trước khi thầy cô đố trên lớp, và dùng Flashcards tạo xấp thẻ công thức / từ vựng lật ôn nhanh trong giờ ra chơi.",
       mobileHint: "📱 Bấm phóng ngang để đọc rõ câu đố đồng xu trong Quiz, nút Explain và mặt thẻ Flashcards Vật lý 10.",
-      src: "media/Bai-02M-Student-Clip2-QuizFC-720p.mp4?v=25",
-      poster: "media/poster-clip2-quizfc-student.jpg?v=25",
-      vtt: "media/Bai-02M-Student-Clip2-QuizFC.vtt?v=25",
+      src: "media/Bai-02M-Student-Clip2-QuizFC-720p.mp4?v=26",
+      poster: "media/poster-clip2-quizfc-student.jpg?v=26",
+      vtt: "media/Bai-02M-Student-Clip2-QuizFC.vtt?v=26",
       chapters: [
         { label: "0:00 · Định vị hộp Studio tự ôn bài", sec: 0 },
-        { label: "0:19 · Bấm bánh răng ⚙️ đặt Tiếng Việt", sec: 19.2 },
-        { label: "0:32 · 1. Quiz & Gõ câu đố tung đồng xu", sec: 31.8 },
-        { label: "1:08 · Chọn thử câu bẫy & Bấm nút Explain", sec: 68.0 },
-        { label: "1:25 · Bấm con số nhỏ kiểm bài giảng gốc", sec: 85.0 },
-        { label: "1:41 · 2. Flashcards & Bấm See answer lật thẻ", sec: 101.2 }
+        { label: "0:15 · Bấm bánh răng ⚙️ đặt Tiếng Việt", sec: 14.8 },
+        { label: "0:24 · 1. Quiz & Gõ câu đố tung đồng xu", sec: 23.8 },
+        { label: "1:05 · Chọn thử câu bẫy & Bấm nút Explain", sec: 64.7 },
+        { label: "1:25 · Bấm con số nhỏ kiểm bài giảng gốc", sec: 85.2 },
+        { label: "1:36 · 2. Flashcards & Bấm See answer lật thẻ", sec: 95.9 }
       ]
     },
     clip3: {
       id: "b02m-student-clip3-mmaudio",
-      eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Sơ đồ toàn bài & Podcast 2 giọng (1:13)",
-      durationLabel: "1:13",
+      eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Sơ đồ toàn bài & Bản nghe 2 giọng (1:38)",
+      durationLabel: "1:38",
       title: "Clip 3 · Khám phá 3. Mind Map (Tải ảnh dán góc học tập) & 4. Audio Overview (Nghe 2 giọng & Tải về)",
       bridgeNote:
         "Ôn cả chương dài sợ rối chữ? Chúng ta bấm Mind Map gom toàn bộ định luật thành 1 cây sơ đồ rồi bấm nút mũi tên tải ảnh PNG về in dán góc bàn học; tối mỏi mắt hay lúc ngồi xe buýt tới trường thì mở Audio Overview nghe 2 giọng trao đổi và tải file về điện thoại.",
       mobileHint: "📱 Bấm phóng ngang để thấy rõ nút mũi tên Tải ảnh Mind Map (⬇) và menu Download của thanh phát âm thanh.",
-      src: "media/Bai-02M-Student-Clip3-MindMapAudio-720p.mp4?v=25",
-      poster: "media/poster-clip3-mmaudio-student.jpg?v=25",
-      vtt: "media/Bai-02M-Student-Clip3-MindMapAudio.vtt?v=25",
+      src: "media/Bai-02M-Student-Clip3-MindMapAudio-720p.mp4?v=26",
+      poster: "media/poster-clip3-mmaudio-student.jpg?v=26",
+      vtt: "media/Bai-02M-Student-Clip3-MindMapAudio.vtt?v=26",
       chapters: [
         { label: "0:00 · 3. Mind Map gom cả bài thành cây sơ đồ", sec: 0 },
-        { label: "0:20 · Bấm nút mũi tên ⬇ tải ảnh PNG về máy", sec: 20.0 },
-        { label: "0:27 · 4. Audio Overview podcast 2 giọng ôn bài", sec: 26.8 },
-        { label: "0:46 · Nghe thử 2 giọng AI bàn bài xe buýt", sec: 46.2 },
-        { label: "1:06 · Bấm menu ⋮ chọn Download tải về máy", sec: 66.5 }
+        { label: "0:34 · Bấm nút mũi tên ⬇ tải ảnh PNG về máy", sec: 34.3 },
+        { label: "0:47 · 4. Audio Overview bản nghe 2 giọng ôn bài", sec: 47.4 },
+        { label: "1:06 · Nghe thử 2 giọng AI bàn bài xe buýt", sec: 65.5 },
+        { label: "1:31 · Bấm menu ⋮ chọn Download tải về máy", sec: 91.1 }
       ]
     },
     clip4: {
       id: "b02m-student-clip4-repoutro",
-      eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đề cương & Tờ bí kíp 1 trang (0:52)",
-      durationLabel: "0:52",
+      eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đề cương & Tờ bí kíp 1 trang (1:36)",
+      durationLabel: "1:36",
       title: "Clip 4 · Khám phá 5. Reports (Sao chép đề cương) + Mẹo Tờ Bí Kíp 1 Trang (+ Note) & Đúc kết",
       bridgeNote:
-        "Công cụ thứ 5 trong hộp Studio của học sinh là Reports giúp gom bài đọc và vở ghi thành tờ đề cương chia sẵn đề mục (kèm nút Sao chép ra Docs/Word). Sau đó, bạn kết hợp mẹo bấm + Note tự viết lại 3 gạch đầu dòng thành Tờ Bí Kíp 1 Trang xem nhanh trước giờ kiểm tra!",
+        "Công cụ thứ 5 trong hộp Studio của học sinh là Reports giúp gom bài đọc và vở ghi thành tờ đề cương chia sẵn đề mục (kèm nút Sao chép sang Google Docs). Sau đó, bạn kết hợp mẹo bấm + Note tự viết lại 3 gạch đầu dòng thành Tờ Bí Kíp 1 Trang xem nhanh trước giờ kiểm tra!",
       mobileHint: "📱 Bấm phóng ngang để nhìn rõ nút Sao chép đề cương Reports và Tờ Bí Kíp 1 Trang trong mục + Note.",
-      src: "media/Bai-02M-Student-Clip4-ReportsOutro-720p.mp4?v=25",
-      poster: "media/poster-clip4-repoutro-student.jpg?v=25",
-      vtt: "media/Bai-02M-Student-Clip4-ReportsOutro.vtt?v=25",
+      src: "media/Bai-02M-Student-Clip4-ReportsOutro-720p.mp4?v=26",
+      poster: "media/poster-clip4-repoutro-student.jpg?v=26",
+      vtt: "media/Bai-02M-Student-Clip4-ReportsOutro.vtt?v=26",
       chapters: [
         { label: "0:00 · 5. Reports tạo tờ đề cương tổng hợp", sec: 0 },
-        { label: "0:15 · Bấm nút 2 tờ giấy Sao chép ra Docs/Word", sec: 15.0 },
-        { label: "0:20 · Mẹo bấm + Note tạo Tờ Bí Kíp 1 Trang", sec: 20.2 },
-        { label: "0:34 · Ba điều nhớ từ bài ôn Vật lý của An", sec: 33.8 }
+        { label: "0:28 · Bấm nút 2 tờ giấy Sao chép sang Google Docs", sec: 28.3 },
+        { label: "0:41 · Mẹo bấm + Note tạo Tờ Bí Kíp 1 Trang", sec: 40.9 },
+        { label: "1:18 · Ba điều nhớ từ bài ôn Vật lý của An", sec: 78.4 }
       ]
     }
   },

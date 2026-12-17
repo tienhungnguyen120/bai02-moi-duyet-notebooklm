@@ -1,130 +1,217 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:04.070
-Dựa vào trường hợp của Mai, chúng ta sẽ
-cùng khám phá các chức năng
+00:00:00.420 --> 00:00:01.280
+Ở clip hai này,
 
 2
-00:00:04.520 --> 00:00:06.795
-trong hộp Studio ở khung bên phải
-của NotebookLM.
+00:00:01.630 --> 00:00:03.970
+dựa vào cuốn sổ NotebookLM
+trong trường hợp của Mai,
 
 3
-00:00:07.745 --> 00:00:11.555
-Đây là bộ đồ nghề giúp chuyển đổi các
-tài liệu đã nạp thành câu hỏi trắc nghiệm,
+00:00:04.320 --> 00:00:06.160
+chúng ta khám phá hai công cụ đầu tiên.
 
 4
-00:00:12.235 --> 00:00:16.950
-thẻ ghi nhớ, sơ đồ tư duy,
-bản âm thanh, báo cáo hoặc trang chiếu.
+00:00:07.010 --> 00:00:11.200
+Đó là ô Quiz và ô Flashcards
+nằm trong hộp Studio bên phải.
 
 5
-00:00:18.200 --> 00:00:21.180
-Trước tiên, chúng ta bấm vào
-hình bánh răng cài đặt ở góc trên,
+00:00:12.050 --> 00:00:12.770
+Trước khi bắt đầu,
 
 6
-00:00:22.230 --> 00:00:24.760
-chọn ngôn ngữ đầu ra là Tiếng Việt
-rồi bấm lưu,
+00:00:13.120 --> 00:00:14.580
+bạn nhìn lên góc trên bên phải,
 
 7
-00:00:25.710 --> 00:00:28.050
-để mọi nội dung tạo ra
-đều hiển thị bằng tiếng Việt.
+00:00:14.930 --> 00:00:16.100
+bấm vào hình bánh răng cài đặt.
 
 8
-00:00:29.500 --> 00:00:33.600
-Đầu tiên là Quiz, chức năng biến tài liệu
-chữ thành bộ câu hỏi trắc nghiệm,
+00:00:16.950 --> 00:00:18.620
+Bạn chọn ngôn ngữ đầu ra là Tiếng Việt,
 
 9
-00:00:34.750 --> 00:00:38.090
-giúp mình tự kiểm tra xem đã hiểu đúng
-nội dung chưa trước khi làm thật.
+00:00:18.970 --> 00:00:22.230
+rồi bấm lưu để mọi câu hỏi và thẻ
+bài đều hiện tiếng Việt dễ đọc.
 
 10
-00:00:39.540 --> 00:00:41.455
-Nếu muốn ôn riêng một tình huống cụ thể,
+00:00:23.180 --> 00:00:24.760
+Công cụ đầu tiên là ô Quiz,
 
 11
-00:00:42.575 --> 00:00:46.195
-chúng ta bấm biểu tượng cây bút trên ô Quiz
-rồi gõ yêu cầu vào khung,
+00:00:25.140 --> 00:00:27.490
+giúp biến tài liệu chữ thành
+bộ câu hỏi trắc nghiệm.
 
 12
-00:00:47.545 --> 00:00:51.045
-Tạo câu hỏi tình huống khách mua tai nghe
-10 ngày trước đã mở hộp,
+00:00:29.040 --> 00:00:32.060
+Hình dung bạn vừa đọc xong tài liệu
+họp hay quy trình bàn giao mới,
 
 13
-00:00:52.165 --> 00:00:56.835
-báo lỗi sạc không vào nhưng giục nhân viên
-đổi luôn hộp mới ngay tại quầy vì đang vội.
+00:00:34.360 --> 00:00:36.920
+chỉ 5 phút sau làm sao biết
+mình đã nắm chắc chưa?
 
 14
-00:00:58.185 --> 00:01:00.530
-Gõ xong, chúng ta bấm Generate now.
+00:00:38.620 --> 00:00:42.110
+Bạn hãy để NotebookLM tự ra đề đố
+thử mình trước khi vào việc thật.
 
 15
-00:01:02.080 --> 00:01:04.480
-Bộ câu hỏi trắc nghiệm
-hiện ra ngay ở khung bên phải.
+00:00:45.000 --> 00:00:46.810
+Muốn đố sát tình huống hay gặp ở quầy,
 
 16
-00:01:06.030 --> 00:01:07.835
-Khi mình chọn thử một phương án chưa đúng,
+00:00:47.190 --> 00:00:49.150
+chúng ta bấm hình cây
+bút nhỏ trên ô Quiz,
 
 17
-00:01:08.955 --> 00:01:11.490
-ô đó sẽ báo màu đỏ kèm nút Explain.
+00:00:50.740 --> 00:00:51.970
+rồi gõ yêu cầu như sau.
 
 18
-00:01:13.040 --> 00:01:14.000
-Bấm vào Explain,
+00:00:53.120 --> 00:00:56.120
+Tạo câu hỏi tình huống khách mua
+tai nghe 10 ngày trước đã mở hộp,
 
 19
-00:01:15.120 --> 00:01:18.800
-NotebookLM giải thích chi tiết ở khung giữa
-vì sao phương án đó sai,
+00:00:56.500 --> 00:00:57.670
+báo lỗi sạc không vào,
 
 20
-00:01:19.950 --> 00:01:24.470
-đồng thời đối chiếu với đáp án đúng là phải
-lập phiếu hẹn tối đa 24 giờ làm việc.
+00:00:58.750 --> 00:01:00.430
+nhưng giục nhân viên đổi luôn hộp mới,
 
 21
-00:01:25.970 --> 00:01:28.070
-Ở cuối câu giải thích vẫn có con số nhỏ,
+00:01:00.810 --> 00:01:02.140
+ngay tại quầy vì đang vội.
 
 22
-00:01:29.220 --> 00:01:32.945
-chúng ta bấm vào đó để kiểm tra lại xem
-tài liệu gốc có nói đúng như vậy không.
+00:01:03.290 --> 00:01:03.820
+Gõ xong,
 
 23
-00:01:39.495 --> 00:01:43.320
-Thứ hai là Flashcards, chức năng tạo
-bộ thẻ ghi nhớ hai mặt
+00:01:04.200 --> 00:01:05.800
+chúng ta bấm nút Generate now,
 
 24
-00:01:43.820 --> 00:01:46.900
-để mình ôn nhanh các mốc thời gian
-hoặc điều kiện ngắn dễ quên.
+00:01:06.180 --> 00:01:08.110
+bộ câu hỏi hiện ra ngay ở khung bên phải.
 
 25
-00:01:48.350 --> 00:01:52.895
-Khi bấm vào ô Flashcards, mặt trước sẽ hiện
-câu hỏi để mình tự nhẩm câu trả lời,
+00:01:09.730 --> 00:01:11.420
+Khi mình chọn thử một
+phương án chưa đúng,
 
 26
-00:01:54.545 --> 00:01:58.690
-bấm See answer thẻ sẽ lật ra mặt sau
-chứa đáp án chuẩn từ tài liệu,
+00:01:11.800 --> 00:01:14.160
+ô đó sẽ báo màu đỏ kèm nút Explain.
 
 27
-00:02:00.540 --> 00:02:03.495
-rồi mình bấm mũi tên
-để chuyển từ từ qua các thẻ tiếp theo.
+00:01:15.350 --> 00:01:16.250
+Bấm nút Explain,
+
+28
+00:01:16.630 --> 00:01:20.060
+NotebookLM giải thích rõ ở khung
+giữa vì sao cách làm đó sai.
+
+29
+00:01:22.300 --> 00:01:24.670
+Đồng thời NotebookLM đối
+chiếu với đáp án đúng,
+
+30
+00:01:26.560 --> 00:01:28.970
+là phải lập phiếu hẹn
+tối đa 24 giờ làm việc.
+
+31
+00:01:31.170 --> 00:01:33.130
+Ở cuối lời giải thích vẫn có con số nhỏ,
+
+32
+00:01:34.720 --> 00:01:37.560
+chúng ta bấm vào đó để kiểm lại
+đoạn gốc xem có đúng vậy không.
+
+33
+00:01:44.110 --> 00:01:45.880
+Công cụ thứ hai là ô Flashcards,
+
+34
+00:01:46.240 --> 00:01:48.160
+tức là xấp thẻ lật hai mặt.
+
+35
+00:01:49.060 --> 00:01:51.430
+Bạn có bao giờ cần nhớ
+bảng giá 30 món mới,
+
+36
+00:01:51.790 --> 00:01:52.820
+bộ câu hỏi phỏng vấn,
+
+37
+00:01:53.600 --> 00:01:56.340
+hay xấp từ vựng mà cứ đọc trang
+trước lại quên trang sau không?
+
+38
+00:01:57.240 --> 00:01:58.890
+Thay vì ngồi chép tay từng mảnh giấy,
+
+39
+00:01:59.250 --> 00:02:01.050
+bạn chỉ cần bấm vào ô Flashcards,
+
+40
+00:02:01.830 --> 00:02:04.570
+NotebookLM tự tạo ngay
+bộ thẻ hỏi đáp rất gọn.
+
+41
+00:02:05.470 --> 00:02:06.800
+Mặt trước hiện câu hỏi ngắn,
+
+42
+00:02:07.160 --> 00:02:08.850
+để bạn tự nhẩm câu trả lời trong đầu.
+
+43
+00:02:09.750 --> 00:02:10.280
+Nhẩm xong,
+
+44
+00:02:10.640 --> 00:02:12.740
+bạn bấm nút See answer ở giữa thẻ,
+
+45
+00:02:13.100 --> 00:02:15.970
+thẻ sẽ lật sang mặt sau hiện
+đáp án chuẩn lấy từ tài liệu.
+
+46
+00:02:16.870 --> 00:02:18.780
+Sau đó bạn bấm mũi tên bên phải,
+
+47
+00:02:19.140 --> 00:02:21.100
+để lật chậm rãi qua từng thẻ tiếp theo.
+
+48
+00:02:22.000 --> 00:02:24.950
+Tranh thủ vài phút nghỉ
+trưa mở ra tự đố một lượt,
+
+49
+00:02:25.730 --> 00:02:29.290
+bạn sẽ nhớ chắc từng điều kiện quan
+trọng mà không cần nhờ ai dò bài.
