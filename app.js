@@ -10,12 +10,12 @@
   const DATA = window.LESSON_DATA || {};
   const STEPS = DATA.steps || [];
   const STAGES = DATA.stages || [
-    { id: "chang-1", shortTitle: "1 · Hiểu nền tảng", firstStepIndex: 0 },
-    { id: "chang-2", shortTitle: "2 · Quiz & Thẻ nhớ", firstStepIndex: 2 },
-    { id: "chang-3", shortTitle: "3 · Sơ đồ & Bản nghe", firstStepIndex: 4 },
-    { id: "chang-4", shortTitle: "4 · Báo cáo & Đóng gói", firstStepIndex: 6 },
-    { id: "chang-5", shortTitle: "5 · Tự thực hành", firstStepIndex: 8 },
-    { id: "chang-6", shortTitle: "6 · Đúc kết & Sản phẩm", firstStepIndex: 10 }
+    { id: "chang-1", title: "Làm quen & Kiểm nguồn", titleStudent: "Làm quen & Kiểm vở", firstStepIndex: 0 },
+    { id: "chang-2", title: "Quiz & Flashcards", titleStudent: "Quiz & Flashcards", firstStepIndex: 2 },
+    { id: "chang-3", title: "Mind Map & Bản nghe", titleStudent: "Mind Map & Bản nghe", firstStepIndex: 4 },
+    { id: "chang-4", title: "Reports & Slide Deck", titleStudent: "Reports & Tờ bí kíp", firstStepIndex: 6 },
+    { id: "chang-5", title: "Tự thực hành", titleStudent: "Tự thực hành", firstStepIndex: 8 },
+    { id: "chang-6", title: "Đúc kết & Sản phẩm", titleStudent: "Đúc kết & Sản phẩm", firstStepIndex: 10 }
   ];
   const STORAGE_KEY_ADULT = DATA.storageKeyAdult || "hung_bai02m_adult_v1";
   const STORAGE_KEY_STUDENT = DATA.storageKeyStudent || "hung_bai02m_student_v1";
@@ -186,7 +186,7 @@
       toggleModeB: true,
       quizSubIndexByAct: {},
       quizAnswers: {},
-      sourceTab: "web-search",
+      sourceTab: "sample-docs",
       sourceTabUserPicked: false,
       scqS: "",
       scqC: "",
@@ -271,7 +271,7 @@
       if (typeof raw[k] === "boolean") clean[k] = raw[k];
     }
     if (!clean.sourceTabUserPicked || !VALID_SOURCE_TABS.has(clean.sourceTab)) {
-      clean.sourceTab = "web-search";
+      clean.sourceTab = "sample-docs";
     }
     if (Array.isArray(raw.productTools)) {
       clean.productTools = raw.productTools.filter((t) => typeof t === "string" && ALL_ALLOWED_TOOLS.has(t));
@@ -355,8 +355,7 @@
     if (!dockStatus) return;
     if (storageHealthy) {
       dockStatus.style.color = "";
-      const stgIdx = stageIndexForStep(state.stepIndex || 0);
-      dockStatus.textContent = `Chặng ${stgIdx + 1}/${STAGES.length} · Tự lưu trên trình duyệt`;
+      dockStatus.textContent = "✓ Tự lưu trên trình duyệt";
     } else {
       dockStatus.style.color = "var(--warn)";
       dockStatus.textContent = "⚠️ Chặn tự lưu — hãy bấm Sao lưu (.json)";
@@ -561,7 +560,16 @@
         state = loadStateForTrack(targetTr);
       }
       state.track = targetTr;
-      state.stepIndex = idx;
+      const maxUnlocked = getMaxUnlockedStepIndex(state);
+      const clampedIdx = Math.min(idx, maxUnlocked);
+      state.stepIndex = clampedIdx;
+      if (clampedIdx !== idx) {
+        const prefix = targetTr === "student" ? "hoc-sinh/" : "nguoi-lon/";
+        const expectedHash = "#/" + prefix + STEPS[clampedIdx].id;
+        if (location.hash !== expectedHash && history.replaceState) {
+          history.replaceState(null, "", expectedHash);
+        }
+      }
     }
   }
 
@@ -583,7 +591,8 @@
     closeTheaterIfOpen();
     state = loadStateForTrack(trackId);
     state.track = trackId;
-    const bounded = Math.max(0, Math.min(STEPS.length - 1, state.stepIndex || 0));
+    const maxUnlocked = getMaxUnlockedStepIndex(state);
+    const bounded = Math.max(0, Math.min(maxUnlocked, state.stepIndex || 0));
     state.stepIndex = bounded;
     saveState();
     const prefix = trackId === "student" ? "hoc-sinh/" : "nguoi-lon/";
@@ -599,6 +608,11 @@
       state = loadStateForTrack(tr);
     }
     const bounded = Math.max(0, Math.min(STEPS.length - 1, idx));
+    const maxUnlocked = getMaxUnlockedStepIndex(state);
+    if (bounded > maxUnlocked) {
+      showToast(getLockedStageMessage(stageIndexForStep(bounded), maxUnlocked));
+      return;
+    }
     state.track = tr;
     state.stepIndex = bounded;
     saveState();
@@ -608,24 +622,338 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const SIDEBAR_COLLAPSE_KEY = "bai02m_sb_collapsed";
+  let desktopSidebarCollapsed = false;
+  try {
+    desktopSidebarCollapsed = localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === "1";
+  } catch (e) {}
+  let mediumSidebarExpanded = false;
+  let mobileDrawerOpen = false;
+  let lastSidebarKey = "";
+
+  function isMobileViewport() {
+    return window.innerWidth < 860;
+  }
+
+  function isMediumViewport() {
+    return window.innerWidth >= 860 && window.innerWidth < 1100;
+  }
+
+  function stageTitleFor(stg) {
+    if (!stg) return "";
+    if (isStudentTrack()) return stg.titleStudent || stg.title || stg.shortTitle || "";
+    return stg.title || stg.shortTitle || "";
+  }
+
+  function stepDurationSuffix(stepDef) {
+    if (!stepDef) return "";
+    if (stepDef.kind === "video1") {
+      const vidCfg = (isStudentTrack() ? DATA.videoStudent : DATA.videoAdult) || {};
+      return vidCfg.durationLabel ? ` · ${vidCfg.durationLabel}` : "";
+    }
+    if (stepDef.kind === "studio-video" && stepDef.clipKey) {
+      const clipMap = isStudentTrack() ? DATA.studioClipsStudent : DATA.studioClipsAdult;
+      const stVid = (clipMap && clipMap[stepDef.clipKey]) || {};
+      return stVid.durationLabel ? ` · ${stVid.durationLabel}` : "";
+    }
+    return "";
+  }
+
+  function isPracticeReady(st) {
+    const target = st || state;
+    if (!target) return false;
+    return (
+      target.scqS.trim().length > 0 &&
+      target.scqC.trim().length > 0 &&
+      target.scqQ.trim().length > 0 &&
+      Boolean(target.unlockedPart2) &&
+      target.verifiedPoint.trim().length > 0 &&
+      target.finalExplanation.trim().length > 0
+    );
+  }
+
+  function isStepGatePassed(stepIdx, st) {
+    const target = st || state;
+    const stepDef = STEPS[stepIdx];
+    if (!stepDef || !target) return true;
+    if (stepDef.kind === "quiz" && stepDef.activityId) {
+      const qs = questionsForActivity(findActivityById(stepDef.activityId), target.track);
+      return qs.length > 0 && qs.every((item) => target.quizAnswers[item.id] === item.answer);
+    }
+    if (stepDef.kind === "practice") {
+      return isPracticeReady(target);
+    }
+    return true;
+  }
+
+  function getMaxUnlockedStepIndex(st) {
+    const target = st || state;
+    if (!target || !STEPS.length) return 0;
+    for (let i = 0; i < STEPS.length; i++) {
+      if (!isStepGatePassed(i, target)) {
+        return i;
+      }
+    }
+    return STEPS.length - 1;
+  }
+
+  function getLockedStageMessage(targetStageIdx, maxUnlockedStep) {
+    const gateStageIdx = stageIndexForStep(maxUnlockedStep);
+    const gateStep = STEPS[maxUnlockedStep];
+    if (gateStep && gateStep.kind === "quiz") {
+      return `🔒 Hãy trả lời đúng các câu hỏi ở Chặng ${gateStageIdx + 1} để mở Chặng ${targetStageIdx + 1} nhé!`;
+    }
+    if (gateStep && gateStep.kind === "practice") {
+      return "🔒 Hãy hoàn thành phần Thực hành (Hỏi chỗ vướng & Kiểm nguồn) ở Chặng 5 để mở Chặng 6 nhé!";
+    }
+    return `🔒 Hãy hoàn thành Chặng ${gateStageIdx + 1} trước để mở Chặng ${targetStageIdx + 1} nhé!`;
+  }
+
+  function isStageCompleted(stageIdx, curStageIdx) {
+    const stageSteps = STEPS.filter((s) => s.stageIndex === stageIdx);
+    const quizSteps = stageSteps.filter((s) => s.kind === "quiz" && s.activityId);
+    if (quizSteps.length > 0) {
+      return quizSteps.every((qsStep) => {
+        const qs = questionsForActivity(findActivityById(qsStep.activityId));
+        return qs.length > 0 && qs.every((item) => state.quizAnswers[item.id] === item.answer);
+      });
+    }
+    if (stageIdx === 4) {
+      return isStepGatePassed(9);
+    }
+    if (stageIdx === 5) {
+      const hasProduct =
+        state.productContent.trim().length > 0 ||
+        state.productImageData.trim().length > 0 ||
+        state.productTopicOrLink.trim().length > 0;
+      return hasProduct;
+    }
+    return curStageIdx > stageIdx;
+  }
+
+  function closeSidebarOverlays() {
+    mobileDrawerOpen = false;
+    mediumSidebarExpanded = false;
+    syncSidebarBodyClasses();
+    renderSidebar(false);
+  }
+
+  function toggleSidebarControl() {
+    if (isMobileViewport()) {
+      mobileDrawerOpen = !mobileDrawerOpen;
+    } else if (isMediumViewport()) {
+      mediumSidebarExpanded = !mediumSidebarExpanded;
+    } else {
+      desktopSidebarCollapsed = !desktopSidebarCollapsed;
+      try {
+        localStorage.setItem(SIDEBAR_COLLAPSE_KEY, desktopSidebarCollapsed ? "1" : "0");
+      } catch (e) {}
+    }
+    syncSidebarBodyClasses();
+    renderSidebar(true);
+  }
+
+  function syncSidebarBodyClasses() {
+    const sidebar = document.getElementById("lesson-sidebar");
+    const backdrop = document.getElementById("sidebar-backdrop");
+    const stagePill = document.getElementById("header-stage-indicator");
+    const hasTrack = Boolean(state && state.track);
+
+    if (!hasTrack) {
+      document.body.classList.remove("has-sidebar", "sidebar-collapsed", "sidebar-drawer-open", "sidebar-expanded-md");
+      document.body.style.overflow = "";
+      if (sidebar) sidebar.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      if (stagePill) stagePill.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    document.body.classList.add("has-sidebar");
+    document.body.classList.toggle("sidebar-collapsed", desktopSidebarCollapsed);
+    document.body.classList.toggle("sidebar-drawer-open", mobileDrawerOpen);
+    document.body.classList.toggle("sidebar-expanded-md", mediumSidebarExpanded);
+
+    const overlayActive = (isMobileViewport() && mobileDrawerOpen) || (isMediumViewport() && mediumSidebarExpanded);
+    document.body.style.overflow = isMobileViewport() && mobileDrawerOpen ? "hidden" : "";
+
+    if (sidebar) sidebar.hidden = false;
+    if (backdrop) backdrop.hidden = !overlayActive;
+    if (stagePill) {
+      const expanded = isMobileViewport()
+        ? mobileDrawerOpen
+        : isMediumViewport()
+          ? mediumSidebarExpanded
+          : !desktopSidebarCollapsed;
+      stagePill.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
+
+  function renderSidebar(force) {
+    const sidebar = document.getElementById("lesson-sidebar");
+    if (!sidebar) return;
+    if (!state || !state.track) {
+      lastSidebarKey = "";
+      return;
+    }
+
+    const curStageIdx = stageIndexForStep(state.stepIndex);
+    const maxUnlockedStep = getMaxUnlockedStepIndex(state);
+    const completedFlags = STAGES.map((_, sIdx) => isStageCompleted(sIdx, curStageIdx));
+    const completedCount = completedFlags.filter(Boolean).length;
+    const isCompactRail =
+      (isMediumViewport() && !mediumSidebarExpanded) || (!isMobileViewport() && !isMediumViewport() && desktopSidebarCollapsed);
+    const nextKey = [
+      state.track,
+      state.stepIndex,
+      maxUnlockedStep,
+      completedFlags.map((f) => (f ? "1" : "0")).join(""),
+      isCompactRail ? "c" : "e",
+      isMobileViewport() ? "m" : isMediumViewport() ? "md" : "d"
+    ].join("|");
+
+    if (!force && nextKey === lastSidebarKey) return;
+    lastSidebarKey = nextKey;
+
+    const toggleLabel = isMobileViewport() ? "✕" : isCompactRail ? "»" : "«";
+    const toggleTitle = isMobileViewport()
+      ? "Đóng mục lục"
+      : isCompactRail
+        ? "Mở rộng mục lục 6 chặng"
+        : "Thu gọn mục lục";
+
+    const listEl = h(
+      "ol",
+      { className: "sb-stage-list" },
+      ...STAGES.map((stg, sIdx) => {
+        const isCurrent = sIdx === curStageIdx;
+        const isDone = completedFlags[sIdx];
+        const isLocked = stg.firstStepIndex > maxUnlockedStep;
+        const title = stageTitleFor(stg);
+        const stageSteps = STEPS.map((st, idx) => ({ st, idx })).filter((item) => item.st.stageIndex === sIdx);
+        const badgeText = isCompactRail && isLocked ? "🔒" : isDone && !isCurrent ? "✓" : String(sIdx + 1);
+
+        return h(
+          "li",
+          {
+            className:
+              "sb-stage-item" +
+              (isCurrent ? " is-current" : "") +
+              (isDone ? " is-done" : "") +
+              (isLocked ? " is-locked" : "")
+          },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "sb-stage-btn",
+              title: isLocked ? `🔒 Chặng ${sIdx + 1}: ${title} (Hoàn thành chặng trước để mở)` : `Chặng ${sIdx + 1}: ${title}`,
+              "aria-current": isCurrent ? "step" : false,
+              "aria-disabled": isLocked ? "true" : false,
+              onClick: () => {
+                if (isLocked) {
+                  showToast(getLockedStageMessage(sIdx, maxUnlockedStep));
+                  return;
+                }
+                closeSidebarOverlays();
+                goStep(stg.firstStepIndex);
+              }
+            },
+            h("span", { className: "sb-stage-badge", "aria-hidden": "true" }, badgeText),
+            h("span", { className: "sb-stage-title" }, title),
+            isLocked ? h("span", { className: "sb-lock-icon", "aria-hidden": "true" }, "🔒") : null
+          ),
+          isCurrent && stageSteps.length > 0
+            ? h(
+                "div",
+                { className: "sb-substeps", role: "group", "aria-label": `Các bước trong chặng ${sIdx + 1}` },
+                ...stageSteps.map(({ st, idx }) => {
+                  const isStepActive = idx === state.stepIndex;
+                  const isSubLocked = idx > maxUnlockedStep;
+                  const subLabel = (st.navLabel || st.shortTitle || "") + stepDurationSuffix(st);
+                  return h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "sb-substep-btn" + (isStepActive ? " is-active" : "") + (isSubLocked ? " is-locked" : ""),
+                      "aria-current": isStepActive ? "page" : false,
+                      "aria-disabled": isSubLocked ? "true" : false,
+                      onClick: () => {
+                        if (isSubLocked) {
+                          showToast(getLockedStageMessage(sIdx, maxUnlockedStep));
+                          return;
+                        }
+                        closeSidebarOverlays();
+                        goStep(idx);
+                      }
+                    },
+                    h("span", { className: "sb-substep-dot", "aria-hidden": "true" }, isStepActive ? "▸" : "•"),
+                    h("span", { className: "sb-substep-text" }, subLabel)
+                  );
+                })
+              )
+            : null
+        );
+      })
+    );
+
+    const pct = Math.round((completedCount / Math.max(1, STAGES.length)) * 100);
+
+    sidebar.replaceChildren(
+      h(
+        "div",
+        { className: "sb-head" },
+        h("span", { className: "sb-head-title" }, "Mục lục bài học"),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "sb-toggle-btn",
+            title: toggleTitle,
+            "aria-label": toggleTitle,
+            onClick: toggleSidebarControl
+          },
+          toggleLabel
+        )
+      ),
+      h("nav", { className: "sb-nav", "aria-label": "6 chặng trong bài" }, listEl),
+      h(
+        "div",
+        { className: "sb-footer" },
+        h(
+          "div",
+          { className: "sb-footer-text" },
+          h("span", null, "Hoàn thành"),
+          h("strong", null, `${completedCount} / ${STAGES.length} chặng`)
+        ),
+        h(
+          "div",
+          { className: "sb-progress-track", "aria-hidden": "true" },
+          h("div", { className: "sb-progress-fill", style: `width:${pct}%` })
+        )
+      )
+    );
+  }
+
   function updateChrome() {
-    const progressWrap = document.getElementById("header-progress-wrap");
+    const stagePill = document.getElementById("header-stage-indicator");
+    const stageNumEl = document.getElementById("header-stage-num");
+    const stageNameEl = document.getElementById("header-stage-name");
     const dock = document.getElementById("step-dock");
     const badge = document.getElementById("track-badge");
-    const segWrap = document.getElementById("step-segments");
     const exportBtn = document.getElementById("export-btn");
     const resetBtn = document.getElementById("reset-btn");
     if (exportBtn) exportBtn.hidden = !state.track;
     if (resetBtn) resetBtn.hidden = !state.track;
 
     if (!state.track) {
-      if (progressWrap) progressWrap.hidden = true;
+      if (stagePill) stagePill.hidden = true;
       if (dock) dock.hidden = true;
       if (badge) badge.hidden = true;
+      syncSidebarBodyClasses();
       return;
     }
 
-    if (progressWrap) progressWrap.hidden = false;
+    if (stagePill) stagePill.hidden = false;
     if (dock) dock.hidden = false;
     if (badge) {
       badge.hidden = false;
@@ -634,29 +962,13 @@
 
     const curStep = currentStepDef();
     const curStageIdx = stageIndexForStep(state.stepIndex);
+    const curStageObj = STAGES[curStageIdx] || {};
 
-    /* Thanh tiến trình 6 Chặng gọn gàng */
-    if (segWrap) {
-      segWrap.replaceChildren(
-        ...STAGES.map((stg, sIdx) =>
-          h("button", {
-            type: "button",
-            className:
-              "step-seg-btn" +
-              (sIdx === curStageIdx ? " current" : sIdx < curStageIdx ? " done" : ""),
-            title: `Chặng ${sIdx + 1}: ${stg.shortTitle}`,
-            "aria-label": `Chuyển tới Chặng ${sIdx + 1}: ${stg.shortTitle}`,
-            "aria-current": sIdx === curStageIdx ? "step" : false,
-            onClick: () => goStep(stg.firstStepIndex)
-          })
-        )
-      );
-    }
+    if (stageNumEl) stageNumEl.textContent = `Chặng ${curStageIdx + 1}/${STAGES.length}`;
+    if (stageNameEl) stageNameEl.textContent = stageTitleFor(curStageObj);
 
-    const capLeft = document.getElementById("step-caption-left");
-    const capRight = document.getElementById("step-caption-right");
-    if (capLeft) capLeft.textContent = `Chặng ${curStageIdx + 1} / ${STAGES.length}`;
-    if (capRight) capRight.textContent = curStep.shortTitle || "";
+    syncSidebarBodyClasses();
+    renderSidebar(false);
 
     const prevBtn = document.getElementById("dock-prev-btn");
     const nextBtn = document.getElementById("dock-next-btn");
@@ -695,14 +1007,7 @@
       const curPassed = curQ ? curAnsVal === curQ.answer : true;
       const allQuizPassed = isQuizStep ? qs.every((item) => state.quizAnswers[item.id] === item.answer) : true;
       const isPracticeStep = curStep.kind === "practice";
-      const practiceReady = isPracticeStep
-        ? state.scqS.trim().length > 0 &&
-          state.scqC.trim().length > 0 &&
-          state.scqQ.trim().length > 0 &&
-          state.unlockedPart2 &&
-          state.verifiedPoint.trim().length > 0 &&
-          state.finalExplanation.trim().length > 0
-        : true;
+      const practiceReady = isPracticeStep ? isPracticeReady(state) : true;
 
       const canAdvance = isQuizStep
         ? qIdx < qs.length - 1
@@ -737,27 +1042,57 @@
       } else if (isPracticeStep && !canAdvance) {
         nextBtn.textContent = "Tiếp tục →";
         nextBtn.onclick = () => {
-          const tas = document.querySelectorAll("textarea.b02-textarea");
-          const inp = document.querySelector("input.b02-input");
           if (!state.scqS.trim()) {
-            showToast("👆 Hãy điền Tình huống / câu hỏi đang vướng trước khi đi tiếp.");
-            inp?.focus();
-            inp?.scrollIntoView({ block: "center", behavior: "smooth" });
+            if (state.unlockedPart2 && !labEditingPhaseA) {
+              labEditingPhaseA = true;
+              render();
+            }
+            showToast("👆 Điền tình huống / câu hỏi ở ô 1 trước nhé.");
+            setTimeout(() => {
+              const el = document.getElementById("lab-scq-s");
+              el?.focus();
+              el?.scrollIntoView({ block: "center", behavior: "smooth" });
+            }, 40);
           } else if (!state.scqC.trim()) {
-            showToast("👆 Hãy ghi ngắn gọn Cách bạn đang tự hiểu trước khi hỏi NotebookLM.");
-            tas[0]?.focus();
-            tas[0]?.scrollIntoView({ block: "center", behavior: "smooth" });
+            if (state.unlockedPart2 && !labEditingPhaseA) {
+              labEditingPhaseA = true;
+              render();
+            }
+            showToast("👆 Ghi cách bạn đang hiểu / đoán ở ô 2 nhé.");
+            setTimeout(() => {
+              const el = document.getElementById("lab-scq-c");
+              el?.focus();
+              el?.scrollIntoView({ block: "center", behavior: "smooth" });
+            }, 40);
+          } else if (!state.scqQ.trim()) {
+            if (state.unlockedPart2 && !labEditingPhaseA) {
+              labEditingPhaseA = true;
+              render();
+            }
+            showToast("👆 Câu hỏi gửi đi đang trống — hãy điền hoặc khôi phục mẫu.");
+            setTimeout(() => {
+              const det = document.getElementById("lab-prompt-details");
+              if (det) det.open = true;
+              const qEl = document.getElementById("lab-scq-q");
+              fitTextareaHeight(qEl);
+              qEl?.focus();
+              qEl?.scrollIntoView({ block: "center", behavior: "smooth" });
+            }, 40);
           } else if (!state.unlockedPart2) {
-            showToast("👆 Hãy bấm Sao chép câu hỏi để gửi cho NotebookLM và mở Phần 2 kiểm nguồn.");
-            document.querySelector(".btn-tactile")?.scrollIntoView({ block: "center", behavior: "smooth" });
+            showToast("👆 Bấm Sao chép câu hỏi để gửi NotebookLM trước nhé.");
+            const cBtn = document.getElementById("lab-copy");
+            cBtn?.focus();
+            cBtn?.scrollIntoView({ block: "center", behavior: "smooth" });
           } else if (!state.verifiedPoint.trim()) {
-            showToast("👆 Hãy ghi 1 câu nguyên văn bạn vừa bấm con số nhỏ kiểm chứng ở Ô Kiểm Nguồn.");
-            tas[2]?.focus();
-            tas[2]?.scrollIntoView({ block: "center", behavior: "smooth" });
+            showToast("👆 Bấm 1 số nhỏ rồi chép câu gốc bạn thấy vào ô 3 nhé.");
+            const vEl = document.getElementById("lab-verified");
+            vEl?.focus();
+            vEl?.scrollIntoView({ block: "center", behavior: "smooth" });
           } else {
-            showToast("👆 Hãy tự viết lại quy tắc bằng lời của bạn ở Ô Tự Nói Lại trước khi sang Chặng 6.");
-            tas[3]?.focus();
-            tas[3]?.scrollIntoView({ block: "center", behavior: "smooth" });
+            showToast("👆 Tự nói lại 1–2 câu bằng lời bạn ở ô 4 nhé.");
+            const fEl = document.getElementById("lab-final");
+            fEl?.focus();
+            fEl?.scrollIntoView({ block: "center", behavior: "smooth" });
           }
         };
       } else if (isQuizStep && qIdx < qs.length - 1) {
@@ -1144,7 +1479,6 @@
     const isAnswered = typeof picked === "number";
     const isCorrect = isAnswered && picked === q.answer;
     const letters = ["A", "B", "C", "D"];
-    const stationLabel = (act && act.stationTitle) || stepDef.shortTitle || "Kiểm tra hiểu bài";
 
     return h(
       "div",
@@ -1156,7 +1490,7 @@
         h(
           "div",
           { className: "b02-quiz-progress" },
-          h("span", { className: "b02-eyebrow", style: "margin-bottom:0;" }, `${stationLabel} · Câu ${qIdx + 1} / ${qs.length}`),
+          h("span", { className: "b02-eyebrow", style: "margin-bottom:0;" }, `Câu ${qIdx + 1} / ${qs.length}`),
           h(
             "div",
             { className: "b02-q-dots", "aria-label": `Tiến độ ${qs.length} câu hỏi hiểu bài` },
@@ -1288,132 +1622,172 @@
     );
   }
 
-  /* -------------------- CHẶNG 5A: TỰ CHỌN NGUỒN BẤT KỲ & THỬ CÁC CHỨC NĂNG (CHUẨN CÁCH B) -------------------- */
+  /* -------------------- CHẶNG 5A & 5B: M-29 STICKER BÓNG THOẠI + PHÂN PHA THU GỌN -------------------- */
+  let labEditingPhaseA = false;
+  let labJustUsedSample = false;
+  let labShowPaneImg = false;
+  let labLastCoachKey = "";
+
+  function buildCoachRow(initialCoach) {
+    const img = h("img", {
+      className: "b02-coach-sticker",
+      src: stickerPath(initialCoach.sticker),
+      alt: ""
+    });
+    const bubble = h("div", {
+      className: "b02-coach-bubble",
+      "aria-live": "polite"
+    });
+    bubble.innerHTML = initialCoach.html;
+    labLastCoachKey = initialCoach.key;
+    return { row: h("div", { className: "b02-coach-row" }, img, bubble), img, bubble };
+  }
+
+  function getLabCoachState() {
+    const hasS = Boolean(state.scqS.trim());
+    const hasC = Boolean(state.scqC.trim());
+    const hasV = Boolean(state.verifiedPoint.trim());
+    const hasF = Boolean(state.finalExplanation.trim());
+
+    if (isPracticeReady(state)) {
+      return {
+        key: "all-done",
+        sticker: "Sticker-08-Hai-Tay-Gio-Like.png",
+        html: "Chuẩn rồi! Bấm <strong>Tiếp tục</strong> sang Chặng 6 nhé."
+      };
+    }
+    if (state.unlockedPart2) {
+      if (!state.copiedTutorPrompt && labEditingPhaseA) {
+        return {
+          key: "dirty-after-copy",
+          sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+          html: "Bạn vừa sửa, nhớ bấm chép lại bản mới nhé."
+        };
+      }
+      if (!hasV) {
+        return {
+          key: "phase-b-verify",
+          sticker: "Sticker-06-Cam-Kinh-Lup-Kiem-Cuoi.png",
+          html: "Bấm <strong>số nhỏ</strong> cuối câu để xem đoạn gốc nhé!"
+        };
+      }
+      if (!hasF) {
+        return {
+          key: "phase-b-explain",
+          sticker: "Sticker-01-Chi-Tay-Dan-Chuyen.png",
+          html: "Giờ tự nói lại 1–2 câu bằng lời của bạn nào!"
+        };
+      }
+    }
+    if (state.showManualPromptBox && !state.unlockedPart2) {
+      return {
+        key: "manual-copy",
+        sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+        html: "Bôi đen câu hỏi bên dưới để chép tay nhé."
+      };
+    }
+    if (hasS && hasC) {
+      return {
+        key: "ready-to-copy",
+        sticker: "Sticker-08-Hai-Tay-Gio-Like.png",
+        html: "Ổn rồi! Bấm <strong>Sao chép câu hỏi</strong> nhé."
+      };
+    }
+    if (labJustUsedSample && hasS && !hasC) {
+      return {
+        key: "used-sample",
+        sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+        html: "Giờ bạn đoán thử: kết quả sẽ thế nào?"
+      };
+    }
+    if (hasS && !hasC) {
+      return {
+        key: "has-s-no-c",
+        sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+        html: "Bạn cứ đoán trước, sai cũng không sao!"
+      };
+    }
+    if (!hasS && hasC) {
+      return {
+        key: "has-c-no-s",
+        sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+        html: "Ghi thêm tình huống của bạn ở ô 1 nhé."
+      };
+    }
+    return {
+      key: isStudentTrack() ? "empty-stu" : "empty-adult",
+      sticker: "Sticker-04-Ghi-Chep-Nghi-Truoc.png",
+      html: isStudentTrack()
+        ? "Thử ngay 1 câu bạn đang phân vân nhé!"
+        : "Thử ngay 1 tình huống bạn đang vướng nhé!"
+    };
+  }
+
+  function updateLabCoachInPlace(coachRefs) {
+    if (!coachRefs) return;
+    const next = getLabCoachState();
+    if (next.key === labLastCoachKey) return;
+    labLastCoachKey = next.key;
+
+    const nextSrc = stickerPath(next.sticker);
+    if (coachRefs.img.getAttribute("src") !== nextSrc) {
+      coachRefs.img.src = nextSrc;
+      coachRefs.img.classList.remove("is-entering");
+      void coachRefs.img.offsetWidth;
+      coachRefs.img.classList.add("is-entering");
+    }
+    coachRefs.bubble.innerHTML = next.html;
+    coachRefs.bubble.classList.remove("is-entering");
+    void coachRefs.bubble.offsetWidth;
+    coachRefs.bubble.classList.add("is-entering");
+  }
+
+  function renderLabMiniSteps() {
+    const hasBothA = Boolean(state.scqS.trim() && state.scqC.trim());
+    const step2Done = Boolean(state.unlockedPart2 && state.copiedTutorPrompt);
+    const hasV = Boolean(state.verifiedPoint.trim());
+    const hasF = Boolean(state.finalExplanation.trim());
+    const items = [
+      { label: "① Ghi", cls: state.unlockedPart2 || hasBothA ? "done" : "active" },
+      { label: "② Chép & hỏi", cls: step2Done ? "done" : hasBothA || state.unlockedPart2 ? "active" : "pending" },
+      { label: "③ Kiểm số nhỏ", cls: hasV ? "done" : state.unlockedPart2 ? "active" : "pending" },
+      { label: "④ Tự nói lại", cls: hasF && hasV ? "done" : hasV ? "active" : "pending" }
+    ];
+    return h(
+      "div",
+      { className: "b02-mini-steps", role: "list", "aria-label": "4 nhịp thực hành" },
+      ...items.map((it) => h("div", { className: "b02-mini-step " + it.cls, role: "listitem" }, it.label))
+    );
+  }
+
   function renderStepSources() {
     const isStu = isStudentTrack();
     const docs = (isStu ? DATA.backupDocsStudent : DATA.backupDocs) || [];
-    const curTab = VALID_SOURCE_TABS.has(state.sourceTab) ? state.sourceTab : "web-search";
+    const curTab = VALID_SOURCE_TABS.has(state.sourceTab) ? state.sourceTab : "sample-docs";
+
+    const coach = buildCoachRow({
+      key: "step1-sources",
+      sticker: "Sticker-01-Chi-Tay-Dan-Chuyen.png",
+      html: "Tạo 1 cuốn sổ, nạp nguồn — khoảng 2 phút là xong."
+    });
 
     const tabDefs = [
-      { id: "web-search", label: isStu ? "🔍 Tìm môn học / chủ đề bất kỳ" : "🔍 Tìm chủ đề bất kỳ" },
-      { id: "own-files", label: isStu ? "📎 Bài học / vở ghi riêng" : "📎 Tệp / link riêng" },
-      { id: "sample-docs", label: "📄 3 tài liệu trong bài học" }
+      { id: "sample-docs", label: "📄 3 tài liệu mẫu", badge: "Dễ nhất" },
+      { id: "web-search", label: "🔍 Tìm trên web" },
+      { id: "own-files", label: isStu ? "📎 Bài / vở ghi của bạn" : "📎 Tài liệu của bạn" }
     ];
 
     let tabBody = null;
-    if (curTab === "web-search") {
+    if (curTab === "sample-docs") {
       tabBody = h(
         "div",
         { className: "b02-source-panel" },
         h(
           "p",
-          { style: "font-size:14.5px;color:var(--ink);line-height:1.56;margin:0 0 8px;" },
-          "Bạn có thể tìm ",
-          h("strong", null, "bất cứ nội dung hay chủ đề nào bạn đang học hoặc quan tâm"),
-          isStu
-            ? " (Vật lý, Hóa, Sinh, Sử, Địa, Tiếng Anh, lập trình, kỹ năng mới...) để thêm vào cuốn sổ NotebookLM của riêng bạn và tự tay bấm thử các chức năng: hỏi đáp kèm số nhỏ, "
-            : " (công việc, kỹ năng mới, sách hay, sức khỏe, du lịch...) để thêm vào cuốn sổ NotebookLM của riêng bạn và tự tay bấm thử các chức năng: hỏi đáp kèm số nhỏ, ",
-          h("strong", null, "Quiz"),
-          ", ",
-          h("strong", null, "Flashcards"),
-          ", ",
-          h("strong", null, "Mind Map"),
-          " (nhớ bấm tải ảnh sơ đồ về máy), ",
-          h("strong", null, "Audio Overview"),
-          isStu ? " và " : ", ",
-          h("strong", null, "Reports"),
-          isStu ? "." : " và ",
-          isStu ? null : h("strong", null, "Slide Deck"),
-          isStu ? null : "."
-        ),
-        h(
-          "p",
-          { style: "font-size:14px;color:var(--ink-secondary);line-height:1.5;margin:0 0 8px;" },
-          "👉 Cách làm từng bước cho người mới: Mở NotebookLM → bấm ",
-          h("strong", null, "+ New notebook"),
-          " (tạo một cuốn sổ NotebookLM mới) → gõ chủ đề bạn muốn học vào ô ",
-          h("strong", null, "Search the web for new sources"),
-          " → tích chọn 2–3 trang ưng ý để thêm vào cuốn sổ NotebookLM này."
-        ),
-        h(
-          "a",
-          {
-            href: "https://notebooklm.google.com/",
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "btn-tactile",
-            style: "margin-top:6px;text-decoration:none;justify-content:center;"
-          },
-          "🚀 Mở notebooklm.google.com để tạo cuốn sổ NotebookLM & thử ngay ↗"
-        )
-      );
-    } else if (curTab === "own-files") {
-      tabBody = h(
-        "div",
-        { className: "b02-source-panel" },
-        h(
-          "p",
-          { style: "font-size:14.5px;color:var(--ink);line-height:1.52;margin:0 0 6px;" },
-          "Nếu bạn đã có sẵn tài liệu, link web hoặc video YouTube yêu thích, hãy bấm ",
-          h("strong", null, "+ New notebook"),
-          " (tạo một cuốn sổ NotebookLM mới) rồi nạp nguồn theo 1 trong 3 cửa:"
-        ),
-        h(
-          "ul",
-          { style: "margin:0 0 8px 18px;padding:0;font-size:14px;color:var(--ink);line-height:1.52;display:grid;gap:4px;" },
-          h(
-            "li",
-            null,
-            h("strong", null, "Có tệp PDF / Word / Drive: "),
-            "chọn ",
-            h("strong", null, "Upload files"),
-            " hoặc ",
-            h("strong", null, "Drive"),
-            " để đưa tệp vào cuốn sổ NotebookLM."
-          ),
-          h(
-            "li",
-            null,
-            h("strong", null, "Có link bài viết hoặc YouTube: "),
-            "chọn ",
-            h("strong", null, "Websites"),
-            " rồi dán đường dẫn (video YouTube cần có phụ đề)."
-          ),
-          h(
-            "li",
-            null,
-            h("strong", null, "Có đoạn chữ có sẵn: "),
-            "chọn ",
-            h("strong", null, "Copied text"),
-            " rồi dán trực tiếp và bấm ",
-            h("strong", null, "Insert"),
-            "."
-          )
-        ),
-        h(
-          "a",
-          {
-            href: "https://notebooklm.google.com/",
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "btn-tactile",
-            style: "margin-top:4px;text-decoration:none;justify-content:center;"
-          },
-          "🚀 Mở notebooklm.google.com để nạp nguồn & thử ngay ↗"
-        )
-      );
-    } else {
-      tabBody = h(
-        "div",
-        { className: "b02-source-panel" },
-        h(
-          "p",
-          { style: "font-size:14.5px;color:var(--ink);line-height:1.56;margin:0 0 4px;" },
-          "Đây chính là ",
-          h("strong", null, "3 tài liệu đã được dùng trong phần bài học"),
-          isStu
-            ? " xuyên suốt 4 video vừa xem (tài liệu ôn tập Định luật I, vở ghi trên lớp và bản ghi bài giảng xe buýt của An). Nếu chưa sẵn tài liệu riêng, bạn có thể tải 3 tệp này về nạp vào một cuốn sổ NotebookLM mới để bấm thử lại từng chức năng y như trong bài:"
-            : " xuyên suốt 4 video vừa xem (chính sách đổi trả, quy trình 4 bước trực quầy và mẫu phiếu tiếp nhận của cửa hàng Minh Phát Audio). Nếu chưa sẵn tài liệu riêng, bạn có thể tải 3 tệp này về nạp vào một cuốn sổ NotebookLM mới để bấm thử lại từng chức năng y như trong bài:"
+          { style: "font-size:14px;color:var(--ink);line-height:1.48;margin:0;" },
+          "Tải 3 tệp bên dưới → chọn ",
+          h("strong", null, "Upload files"),
+          " để đưa vào cuốn sổ."
         ),
         ...docs.map((d) =>
           h(
@@ -1422,9 +1796,9 @@
               href: d.file,
               download: "",
               className: "btn-secondary",
-              style: "font-size:13.5px;padding:9px 12px;text-decoration:none;justify-content:center;",
+              style: "font-size:13.5px;padding:8px 12px;text-decoration:none;justify-content:flex-start;white-space:normal;text-align:left;",
               onClick: () => {
-                if (!state.scqS) {
+                if (!state.scqS.trim()) {
                   state.scqS = isStu
                     ? "Ngồi trên xe buýt đang chạy thẳng đều mà tung đồng xu thẳng đứng lên cao thì đồng xu sẽ rơi xuống đâu?"
                     : "Khách mua tai nghe 10 ngày trước, đã mở hộp, báo lỗi sạc không vào và giục đổi hộp mới ngay tại quầy vì đang vội.";
@@ -1434,17 +1808,30 @@
             },
             "⬇ " + d.title
           )
-        ),
+        )
+      );
+    } else if (curTab === "web-search") {
+      tabBody = h(
+        "div",
+        { className: "b02-source-panel" },
         h(
-          "a",
-          {
-            href: "https://notebooklm.google.com/",
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "btn-tactile",
-            style: "margin-top:4px;text-decoration:none;justify-content:center;"
-          },
-          "🚀 Mở notebooklm.google.com ↗"
+          "p",
+          { style: "font-size:14.5px;color:var(--ink);line-height:1.5;margin:0;" },
+          "Gõ chủ đề vào ô ",
+          h("strong", null, "Search the web for new sources"),
+          " → tích chọn 2–3 trang."
+        )
+      );
+    } else {
+      tabBody = h(
+        "div",
+        { className: "b02-source-panel" },
+        h(
+          "ul",
+          { style: "margin:0 0 0 18px;padding:0;font-size:14px;color:var(--ink);line-height:1.5;display:grid;gap:5px;" },
+          h("li", null, "PDF / Word / Drive → ", h("strong", null, "Upload files"), " hoặc ", h("strong", null, "Drive")),
+          h("li", null, "Link web / YouTube (có phụ đề) → ", h("strong", null, "Websites")),
+          h("li", null, "Đoạn chữ → ", h("strong", null, "Copied text"), " → ", h("strong", null, "Insert"))
         )
       );
     }
@@ -1456,12 +1843,21 @@
       h(
         "div",
         { className: "b02-card" },
-        h("span", { className: "b02-eyebrow" }, "Chặng 5 / 6 · Bước 1: Tạo Cuốn Sổ NotebookLM & Chọn Nguồn"),
-        h("h1", { style: "font-size:21px;font-weight:800;margin:4px 0 6px;" }, "Tìm bất cứ nội dung gì làm nguồn cho cuốn sổ NotebookLM & thử các chức năng"),
+        h("span", { className: "b02-eyebrow" }, "Bước 1 / 2 · Chọn nguồn"),
+        h("h1", { style: "font-size:21px;font-weight:800;margin:0;" }, "Tạo cuốn sổ & nạp nguồn"),
+        coach.row,
         h(
-          "p",
-          { style: "font-size:13.5px;color:var(--ink-secondary);margin-bottom:8px;" },
-          "🔑 Hộp đồ nghề 30 giây cho người mới: Mở notebooklm.google.com (giao diện hiện tên Gemini Notebook) → đăng nhập Gmail → bấm + New notebook (tạo một cuốn sổ NotebookLM mới) → bấm bánh răng ⚙️ góc trên phải chọn Tiếng Việt."
+          "ol",
+          { className: "b02-quick-steps" },
+          h("li", null, h("span", { className: "b02-step-num" }, "1"), h("span", null, "Mở ", h("strong", null, "notebooklm.google.com"), ", đăng nhập Gmail")),
+          h("li", null, h("span", { className: "b02-step-num" }, "2"), h("span", null, "Bấm ", h("strong", null, "+ New notebook"))),
+          h("li", null, h("span", { className: "b02-step-num" }, "3"), h("span", null, "Nạp nguồn theo 1 cách bên dưới"))
+        ),
+        h(
+          "div",
+          { className: "b02-lang-tip" },
+          h("span", null, "Giao diện tiếng Anh? Bấm ⚙️ góc phải → Tiếng Việt"),
+          h("span", { className: "b02-info-dot", title: "Giao diện có thể hiển thị tên Gemini Notebook" }, "i")
         ),
         h(
           "div",
@@ -1481,368 +1877,512 @@
                   render();
                 }
               },
-              tb.label
+              tb.label,
+              tb.badge ? h("span", { className: "b02-tab-easy-badge" }, tb.badge) : null
             )
           )
         ),
         tabBody,
         h(
+          "a",
+          {
+            href: "https://notebooklm.google.com/",
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "btn-tactile",
+            style: "width:100%;margin-top:12px;text-decoration:none;justify-content:center;"
+          },
+          "Mở NotebookLM ↗"
+        ),
+        h(
           "details",
-          { className: "b02-science-details" },
-          h("summary", null, "🌳 Xem mẫu cây Sơ đồ tư duy (Mind Map) tiếng Việt & vị trí nút Tải ảnh (⬇) ▾"),
-          h(
-            "ul",
-            null,
-            h("li", null, h("strong", null, "Nguồn YouTube: "), "NotebookLM đọc phần phụ đề (transcript) của video, vì vậy hãy chọn video có bật phụ đề."),
-            h(
-              "li",
-              null,
-              h("strong", null, "Ví dụ cây Mind Map 3 nhánh kèm nút tròn mũi tên tải ảnh (⬇) bên trái:"),
-              h("img", {
-                className: "b02-mindmap-preview-img",
-                src: isStu ? "assets/mindmap-vat-ly-that.png" : "assets/mindmap-doi-tra-that.png",
-                alt: "Sơ đồ tư duy tiếng Việt thật xuất từ NotebookLM kèm nút tải ảnh về máy"
-              })
-            )
-          )
+          { className: "b02-compact-details", style: "margin-bottom:0;margin-top:12px;" },
+          h("summary", null, "Mẫu Mind Map tiếng Việt ▸"),
+          h("img", {
+            className: "b02-mindmap-preview-img",
+            src: isStu ? "assets/mindmap-vat-ly-that.png" : "assets/mindmap-doi-tra-that.png",
+            alt: "Sơ đồ tư duy tiếng Việt xuất từ NotebookLM"
+          })
         )
       )
     );
   }
 
-  /* -------------------- CHẶNG 5B: HỎI CHỖ VƯỚNG & KIỂM CON SỐ NHỎ (CHUẨN CÁCH B) -------------------- */
+  /* -------------------- CHẶNG 5B: HỎI CHỖ VƯỚNG & KIỂM CON SỐ NHỎ (2 PHA + STICKER) -------------------- */
   function renderStepLab() {
     const isStu = isStudentTrack();
+    const showPhaseAForm = !state.unlockedPart2 || labEditingPhaseA;
+    let activeCoachRefs = null;
+    const miniStepsWrap = h("div", null, renderLabMiniSteps());
 
-    const promptPreviewEl = h(
-      "div",
-      { className: "b02-prompt-preview" },
-      buildPracticePrompt(state.scqS, state.scqC, state.scqQ)
-    );
+    function refreshLiveIndicators() {
+      miniStepsWrap.replaceChildren(renderLabMiniSteps());
+      updateLabCoachInPlace(activeCoachRefs);
+    }
 
-    const copyGuideLine = h(
-      "p",
-      {
-        id: "b02-copy-guide",
-        style:
-          "font-size:13.5px;font-weight:700;margin-top:8px;line-height:1.45;color:" +
-          (state.copiedTutorPrompt ? "var(--success)" : "var(--ink-secondary)") +
-          ";"
-      },
-      state.copiedTutorPrompt
-        ? "Đã chép ✓ → Mở lại tab cuốn sổ NotebookLM vừa nạp nguồn → Dán vào ô hỏi ở khung giữa → Bấm Gửi."
-        : "Bấm nút trên → Mở lại tab cuốn sổ NotebookLM vừa nạp nguồn → Dán vào ô hỏi ở khung giữa → Bấm Gửi."
-    );
+    const blocks = [renderStorageWarningBanner(), miniStepsWrap];
 
-    const manualPromptWrap = h("div", {
-      id: "b02-manual-prompt-wrap",
-      style: state.showManualPromptBox ? "margin-top:10px;" : "display:none;margin-top:10px;"
-    });
-
-    function refreshManualPromptBox(autoSelect) {
-      const ta = h("textarea", {
-        className: "b02-textarea",
-        rows: 5,
-        readonly: true,
-        value: buildPracticePrompt(state.scqS, state.scqC, state.scqQ),
-        onClick: (e) => selectAllInTextarea(e.target)
-      });
-      manualPromptWrap.replaceChildren(
-        h("p", { className: "b02-hint", style: "color:var(--ink);font-weight:600;" }, "Nhấn giữ chọn Sao chép (hoặc Ctrl+C / Cmd+C) câu hỏi dưới đây:"),
-        ta
+    if (state.unlockedPart2 && !labEditingPhaseA) {
+      const isDirty = !state.copiedTutorPrompt;
+      blocks.push(
+        h(
+          "div",
+          { className: "b02-phase-bar" + (isDirty ? " is-dirty" : "") },
+          h(
+            "span",
+            { className: "b02-phase-status" },
+            isDirty ? "✏️ Đã sửa nội dung · Cần chép lại" : "✓ Đã chép câu hỏi"
+          ),
+          h(
+            "div",
+            { className: "b02-phase-actions" },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "b02-mini-btn",
+                onClick: async () => {
+                  const txt = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+                  const practiceState = state;
+                  const ok = await copyTextWithFallback(txt);
+                  if (state !== practiceState) return;
+                  if (ok) {
+                    state.copiedTutorPrompt = true;
+                    state.showManualPromptBox = false;
+                    saveState();
+                    render();
+                    showToast("Đã chép lại câu hỏi! Dán vào khung giữa NotebookLM nhé.");
+                  } else {
+                    state.copiedTutorPrompt = false;
+                    state.showManualPromptBox = true;
+                    labEditingPhaseA = true;
+                    saveState();
+                    render();
+                    showToast("Hãy bôi đen sao chép thủ công trong hộp bên dưới.");
+                  }
+                }
+              },
+              "📋 Chép lại"
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "b02-mini-btn",
+                onClick: () => {
+                  labEditingPhaseA = true;
+                  render();
+                }
+              },
+              "Sửa ▾"
+            )
+          )
+        )
       );
-      if (autoSelect) setTimeout(() => selectAllInTextarea(ta), 30);
     }
 
-    function syncPreviewAndDirty() {
-      promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
-      if (state.copiedTutorPrompt) {
-        state.copiedTutorPrompt = false;
-        copyGuideLine.style.color = "var(--warn)";
-        copyGuideLine.textContent = "✏️ Bạn vừa sửa nội dung — hãy bấm Sao chép lại để lấy bản mới nhất.";
-      }
-      if (state.showManualPromptBox) refreshManualPromptBox(false);
-    }
+    if (showPhaseAForm) {
+      const promptPreviewEl = h(
+        "div",
+        { className: "b02-prompt-preview", style: "margin-top:10px;margin-bottom:0;" },
+        buildPracticePrompt(state.scqS, state.scqC, state.scqQ)
+      );
 
-    const inputS = h("input", {
-      type: "text",
-      className: "b02-input",
-      maxlength: MAX_TEXT_LEN,
-      placeholder: isStu
-        ? "VD: Ngồi trên xe buýt đang chạy thẳng đều mà tung đồng xu thẳng đứng lên cao thì đồng xu rơi xuống đâu?"
-        : "VD: Khách mua tai nghe 10 ngày trước, đã mở hộp, báo lỗi sạc không vào và giục đổi hộp mới ngay tại quầy.",
-      value: state.scqS,
-      onInput: (e) => {
-        state.scqS = e.target.value;
-        syncPreviewAndDirty();
-        saveState();
-        updateCopyButtonState();
-      }
-    });
-
-    const inputC = h("textarea", {
-      className: "b02-textarea",
-      rows: 2,
-      maxlength: MAX_TEXT_LEN,
-      placeholder: isStu
-        ? "VD: Mình đang đoán lúc đồng xu bay trên không trung thì xe buýt chạy tiếp về trước nên đồng xu sẽ rơi tụt ra phía sau tay."
-        : "VD: Mình đang hiểu khách báo lỗi trong 15 ngày đầu và đang vội thì có thể linh động đổi hộp mới ngay tại quầy.",
-      value: state.scqC,
-      onInput: (e) => {
-        state.scqC = e.target.value;
-        syncPreviewAndDirty();
-        saveState();
-        updateCopyButtonState();
-      }
-    });
-
-    const resetQBtn = h(
-      "button",
-      {
-        type: "button",
-        hidden: isDefaultQuestionText(state.scqQ),
-        style: "background:none;border:none;color:var(--accent-text);font-size:12.5px;text-decoration:underline;cursor:pointer;",
-        onClick: () => {
-          const defQ = defaultQForTrack();
-          state.scqQ = defQ;
-          inputQ.value = defQ;
-          resetQBtn.hidden = true;
-          syncPreviewAndDirty();
-          saveState();
-          inputQ.focus();
+      let manualTa = null;
+      let manualBox = null;
+      function syncManualBoxContent() {
+        if (manualTa) {
+          manualTa.value = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
         }
-      },
-      "↺ Khôi phục câu hỏi mẫu"
-    );
-
-    const inputQ = h("textarea", {
-      className: "b02-textarea",
-      rows: 3,
-      maxlength: MAX_TEXT_LEN,
-      value: state.scqQ,
-      onInput: (e) => {
-        state.scqQ = e.target.value;
-        resetQBtn.hidden = isDefaultQuestionText(state.scqQ);
-        syncPreviewAndDirty();
-        saveState();
       }
-    });
 
-    function unlockPart2IfNeeded() {
-      const wasLocked = !state.unlockedPart2;
-      state.unlockedPart2 = true;
-      saveState();
-      if (wasLocked) render();
-    }
+      if (state.showManualPromptBox) {
+        manualTa = h("textarea", {
+          id: "lab-manual-prompt",
+          className: "b02-textarea",
+          rows: 5,
+          readonly: true,
+          value: buildPracticePrompt(state.scqS, state.scqC, state.scqQ),
+          onClick: (e) => selectAllInTextarea(e.target)
+        });
+        manualBox = h(
+          "div",
+          { className: "b02-manual-box" },
+          h(
+            "p",
+            { className: "b02-hint", style: "color:var(--ink);font-weight:700;margin-bottom:6px;" },
+            "Nhấn giữ chọn Sao chép (hoặc Ctrl+C / Cmd+C) câu hỏi dưới đây:"
+          ),
+          manualTa,
+          !state.unlockedPart2
+            ? h(
+                "button",
+                {
+                  type: "button",
+                  className: "btn-secondary",
+                  style: "width:100%;margin-top:10px;justify-content:center;",
+                  onClick: () => {
+                    state.unlockedPart2 = true;
+                    state.showManualPromptBox = false;
+                    labEditingPhaseA = false;
+                    saveState();
+                    render();
+                    setTimeout(() => document.getElementById("lab-verified")?.focus(), 40);
+                  }
+                },
+                "Đã chép tay xong → Mở bước Kiểm nguồn"
+              )
+            : null
+        );
+      }
 
-    const copyPromptBtn = h(
-      "button",
-      {
-        type: "button",
-        className: "btn-tactile",
-        style: "width:100%;justify-content:center;font-size:15px;",
-        onClick: async () => {
-          if (!state.scqS.trim() || !state.scqC.trim()) {
-            showToast("Hãy điền Tình huống đang gặp và Cách bạn đang hiểu trước khi chép câu hỏi nhé!");
-            if (!state.scqS.trim()) inputS.focus();
-            else inputC.focus();
-            return;
+      const copyPromptBtn = h(
+        "button",
+        {
+          type: "button",
+          id: "lab-copy",
+          className: "btn-tactile",
+          style: "width:100%;justify-content:center;font-size:15px;"
+        },
+        state.unlockedPart2 && !state.copiedTutorPrompt ? "📋 Chép lại câu hỏi" : "📋 Sao chép câu hỏi"
+      );
+
+      function updateCopyButtonState() {
+        const ready = Boolean(state.scqS.trim() && state.scqC.trim());
+        copyPromptBtn.style.opacity = ready ? "1" : "0.74";
+      }
+
+      const inputS = h("input", {
+        id: "lab-scq-s",
+        type: "text",
+        className: "b02-input",
+        maxlength: MAX_TEXT_LEN,
+        placeholder: isStu
+          ? "VD: Tung đồng xu trên xe buýt, rơi đâu?"
+          : "VD: Khách đòi đổi tai nghe ngay tại quầy",
+        value: state.scqS,
+        onInput: (e) => {
+          state.scqS = e.target.value;
+          if (!state.scqS.trim()) labJustUsedSample = false;
+          if (state.unlockedPart2) state.copiedTutorPrompt = false;
+          promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+          syncManualBoxContent();
+          updateCopyButtonState();
+          if (state.unlockedPart2 && !state.copiedTutorPrompt) copyPromptBtn.textContent = "📋 Chép lại câu hỏi";
+          saveState();
+          refreshLiveIndicators();
+        }
+      });
+
+      const inputC = h("textarea", {
+        id: "lab-scq-c",
+        className: "b02-textarea",
+        rows: 2,
+        maxlength: MAX_TEXT_LEN,
+        placeholder: isStu ? "Mình đoán là..." : "Mình nghĩ có thể...",
+        value: state.scqC,
+        onInput: (e) => {
+          state.scqC = e.target.value;
+          if (state.scqC.trim()) labJustUsedSample = false;
+          if (state.unlockedPart2) state.copiedTutorPrompt = false;
+          promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+          syncManualBoxContent();
+          updateCopyButtonState();
+          if (state.unlockedPart2 && !state.copiedTutorPrompt) copyPromptBtn.textContent = "📋 Chép lại câu hỏi";
+          saveState();
+          refreshLiveIndicators();
+        }
+      });
+
+      const editedBadge = h(
+        "span",
+        { className: "b02-inline-badge", hidden: isDefaultQuestionText(state.scqQ) },
+        "đã sửa"
+      );
+
+      const resetQBtn = h(
+        "button",
+        {
+          type: "button",
+          className: "b02-link-btn",
+          hidden: isDefaultQuestionText(state.scqQ),
+          onClick: () => {
+            const defQ = defaultQForTrack();
+            state.scqQ = defQ;
+            inputQ.value = defQ;
+            resetQBtn.hidden = true;
+            editedBadge.hidden = true;
+            if (state.unlockedPart2) state.copiedTutorPrompt = false;
+            fitTextareaHeight(inputQ);
+            promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+            syncManualBoxContent();
+            saveState();
+            refreshLiveIndicators();
+            inputQ.focus();
           }
-          const promptText = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
-          const practiceState = state;
-          const ok = await copyTextWithFallback(promptText);
-          if (state !== practiceState) return;
-          state.copiedTutorPrompt = Boolean(ok);
-          if (!ok) state.showManualPromptBox = true;
+        },
+        "↺ Khôi phục câu mẫu"
+      );
+
+      const inputQ = h("textarea", {
+        id: "lab-scq-q",
+        className: "b02-textarea",
+        rows: 3,
+        maxlength: MAX_TEXT_LEN,
+        value: state.scqQ,
+        onInput: (e) => {
+          state.scqQ = e.target.value;
+          const isDef = isDefaultQuestionText(state.scqQ);
+          resetQBtn.hidden = isDef;
+          editedBadge.hidden = isDef;
+          if (state.unlockedPart2) state.copiedTutorPrompt = false;
+          promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+          syncManualBoxContent();
+          saveState();
+          refreshLiveIndicators();
+        }
+      });
+
+      const promptDetails = h(
+        "details",
+        {
+          id: "lab-prompt-details",
+          className: "b02-compact-details",
+          onToggle: () => {
+            if (promptDetails.open) fitTextareaHeight(inputQ);
+          }
+        },
+        h("summary", null, h("span", null, "▸ Xem / sửa câu hỏi gửi đi (đã kèm lệnh dẫn số nhỏ)", editedBadge)),
+        h(
+          "div",
+          { style: "display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;" },
+          h("span", { style: "font-size:12.5px;font-weight:700;color:var(--ink-secondary);" }, "Lời dặn NotebookLM dẫn số nhỏ:"),
+          resetQBtn
+        ),
+        inputQ,
+        h("div", { style: "font-size:12px;font-weight:700;color:var(--ink-muted);margin-top:10px;" }, "Bản ghép hoàn chỉnh sẽ chép:"),
+        promptPreviewEl
+      );
+
+      copyPromptBtn.addEventListener("click", async () => {
+        if (!state.scqS.trim() || !state.scqC.trim()) {
+          showToast("Điền đủ 2 ô trên trước nhé.");
+          if (!state.scqS.trim()) inputS.focus();
+          else inputC.focus();
+          return;
+        }
+        const promptText = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+        const practiceState = state;
+        const ok = await copyTextWithFallback(promptText);
+        if (state !== practiceState) return;
+        if (ok) {
+          state.copiedTutorPrompt = true;
+          state.showManualPromptBox = false;
           state.unlockedPart2 = true;
+          labEditingPhaseA = false;
           saveState();
           render();
-          showToast(
-            ok
-              ? "Đã chép câu hỏi! Hãy dán vào khung giữa của cuốn sổ NotebookLM rồi xuống Phần 2 kiểm số nhỏ nhé."
-              : "Hãy sao chép thủ công câu hỏi trong hộp vừa hiện ra."
-          );
+          showToast("Đã chép! Dán vào khung giữa NotebookLM → Gửi rồi làm bước Kiểm nguồn bên dưới.");
+          setTimeout(() => {
+            const vEl = document.getElementById("lab-verified");
+            vEl?.scrollIntoView({ block: "center", behavior: "smooth" });
+            vEl?.focus();
+          }, 60);
+        } else {
+          state.copiedTutorPrompt = false;
+          state.showManualPromptBox = true;
+          saveState();
+          render();
+          showToast("Không tự chép được — hãy bôi đen sao chép thủ công bên dưới.");
+          setTimeout(() => selectAllInTextarea(document.getElementById("lab-manual-prompt")), 50);
         }
-      },
-      "📋 Sao chép câu hỏi tự thử cách hiểu (dán vào khung giữa NotebookLM)"
-    );
+      });
 
-    function updateCopyButtonState() {
-      const ready = state.scqS.trim().length >= 5 && state.scqC.trim().length >= 5;
-      copyPromptBtn.style.opacity = ready ? "1" : "0.74";
-    }
-    updateCopyButtonState();
+      updateCopyButtonState();
 
-    const verifiedArea = h("textarea", {
-      className: "b02-textarea",
-      rows: 2,
-      maxlength: MAX_TEXT_LEN,
-      placeholder: isStu
-        ? "VD: Bấm con số nhỏ mở Bản ghi bài giảng xe buýt: “Suốt lúc bay lên rồi rơi xuống, đồng xu vẫn giữ nguyên vận tốc ngang cùng chiếc xe.”"
-        : "VD: Bấm số nhỏ [2] mở Bước 1 Quy trình trực quầy: “Tuyệt đối không hứa đổi mới hay hoàn tiền ngay tại quầy khi kỹ thuật chưa kiểm máy.”",
-      value: state.verifiedPoint,
-      onInput: (e) => {
-        state.verifiedPoint = e.target.value;
-        saveState();
+      let coachBlockA = null;
+      if (!state.unlockedPart2) {
+        activeCoachRefs = buildCoachRow(getLabCoachState());
+        coachBlockA = activeCoachRefs.row;
       }
-    });
 
-    const finalArea = h("textarea", {
-      className: "b02-textarea",
-      rows: 4,
-      maxlength: MAX_FINAL_LEN,
-      placeholder: isStu
-        ? "- Quy tắc viết lại bằng lời mình: Khi xe chạy thẳng đều, đồng xu rời tay vẫn giữ nguyên vận tốc ngang bằng vận tốc xe theo quán tính nên rơi gọn lại vào tay.\n- Thử thêm Quiz / Flashcards hoặc tải ảnh Mind Map từ hộp Studio: ..."
-        : "- Quy tắc viết lại theo lời mình: Hộp đã bóc tem phải hỏi rõ đổi ý hay báo lỗi; báo lỗi trong 15 ngày thì lập phiếu BM-TN-01 hẹn kỹ thuật kiểm tối đa 24h làm việc, không đổi ngay tại quầy.\n- Thử thêm Quiz / Flashcards hoặc tải ảnh Mind Map từ hộp Studio: ...",
-      value: state.finalExplanation,
-      onInput: (e) => {
-        state.finalExplanation = e.target.value;
-        saveState();
-      }
-    });
-
-    const tuteeInput = h("input", {
-      type: "text",
-      className: "b02-input",
-      maxlength: MAX_TEXT_LEN,
-      placeholder: "Tùy chọn: Ghi nhận thêm công cụ Studio bạn thích nhất khi vừa bấm thử (Quiz, Flashcards, tải ảnh Mind Map, Audio Overview...)",
-      value: state.realTuteeNote,
-      onInput: (e) => {
-        state.realTuteeNote = e.target.value;
-        saveState();
-      }
-    });
-
-    const part2Block = state.unlockedPart2
-      ? h(
+      blocks.push(
+        h(
           "div",
           { className: "b02-card" },
           h(
             "div",
-            { style: "display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;" },
-            h(
-              "div",
-              null,
-              h("span", { className: "b02-eyebrow" }, "Phần 2 · Kiểm tận nguồn & Tự nói lại bằng lời mình"),
-              h("h2", { style: "font-size:19px;font-weight:800;" }, "Bấm con số nhỏ kiểm đoạn gốc & Tự viết Tờ Đúc Kết")
-            ),
-            h("img", {
-              className: "b02-sticker-inline",
-              src: stickerPath("Sticker-06-Cam-Kinh-Lup-Kiem-Cuoi.png"),
-              alt: "Tự bấm con số nhỏ kiểm nguồn"
-            })
+            { style: "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" },
+            h("span", { className: "b02-eyebrow", style: "margin-bottom:4px;" }, "Bước 2 / 2 · Hỏi chỗ vướng"),
+            state.unlockedPart2
+              ? h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "b02-mini-btn",
+                    onClick: () => {
+                      labEditingPhaseA = false;
+                      render();
+                    }
+                  },
+                  "Thu gọn ▴"
+                )
+              : null
           ),
-          h(
-            "div",
-            { className: "b02-warn-banner" },
-            "⚠️ ",
-            h("strong", null, "Kiểm tận nguồn: "),
-            "Hãy bấm vào con số nhỏ ở cuối câu trả lời của NotebookLM để kiểm tra xem tài liệu gốc có nói đúng như vậy không, rồi bấm thử thêm Quiz hoặc tải ảnh Mind Map trong hộp Studio trước khi chốt."
-          ),
+          h("h1", { style: "font-size:21px;font-weight:800;margin:2px 0 4px;" }, isStu ? "Thử một câu bạn chưa chắc" : "Thử một tình huống thật"),
+          coachBlockA,
           h(
             "div",
             { className: "b02-field-group" },
-            h("label", { className: "b02-label" }, "Ô Kiểm Nguồn · Câu nguyên văn hoặc điều kiện quan trọng bạn vừa bấm con số nhỏ kiểm chứng:"),
+            h(
+              "div",
+              { className: "b02-label-row" },
+              h("label", { className: "b02-label", for: "lab-scq-s" }, isStu ? "1. Câu hỏi bạn đang phân vân?" : "1. Tình huống bạn đang vướng?"),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "b02-sample-chip",
+                  onClick: () => {
+                    state.scqS = isStu
+                      ? "Ngồi trên xe buýt đang chạy thẳng đều mà tung đồng xu thẳng đứng lên cao thì đồng xu sẽ rơi xuống đâu?"
+                      : "Khách mua tai nghe 10 ngày trước, đã mở hộp, báo lỗi sạc không vào và giục đổi hộp mới ngay tại quầy vì đang vội.";
+                    labJustUsedSample = true;
+                    if (state.unlockedPart2) state.copiedTutorPrompt = false;
+                    inputS.value = state.scqS;
+                    promptPreviewEl.textContent = buildPracticePrompt(state.scqS, state.scqC, state.scqQ);
+                    syncManualBoxContent();
+                    updateCopyButtonState();
+                    saveState();
+                    refreshLiveIndicators();
+                    inputC.focus();
+                  }
+                },
+                "✨ Dùng ca mẫu (3 tài liệu mẫu)"
+              )
+            ),
+            inputS
+          ),
+          h(
+            "div",
+            { className: "b02-field-group", style: "margin-bottom:10px;" },
+            h("label", { className: "b02-label", for: "lab-scq-c" }, isStu ? "2. Bạn đang đoán thế nào? (sai không sao)" : "2. Bạn đang nghĩ sao? (sai không sao)"),
+            inputC
+          ),
+          promptDetails,
+          copyPromptBtn,
+          manualBox
+        )
+      );
+
+      if (manualTa) setTimeout(() => selectAllInTextarea(manualTa), 20);
+    }
+
+    if (state.unlockedPart2) {
+      activeCoachRefs = buildCoachRow(getLabCoachState());
+
+      const verifiedArea = h("textarea", {
+        id: "lab-verified",
+        className: "b02-textarea",
+        rows: 2,
+        maxlength: MAX_TEXT_LEN,
+        placeholder: isStu
+          ? "VD: “Đồng xu vẫn giữ vận tốc ngang cùng xe.”"
+          : "VD: [2] “Không hứa đổi mới khi kỹ thuật chưa kiểm.”",
+        value: state.verifiedPoint,
+        onInput: (e) => {
+          state.verifiedPoint = e.target.value;
+          saveState();
+          refreshLiveIndicators();
+        }
+      });
+
+      const finalArea = h("textarea", {
+        id: "lab-final",
+        className: "b02-textarea",
+        rows: 3,
+        maxlength: MAX_FINAL_LEN,
+        placeholder: "Khi... thì... vì...",
+        value: state.finalExplanation,
+        onInput: (e) => {
+          state.finalExplanation = e.target.value;
+          saveState();
+          refreshLiveIndicators();
+        }
+      });
+
+      const tuteeInput = h("input", {
+        id: "lab-tutee",
+        type: "text",
+        className: "b02-input",
+        maxlength: MAX_TEXT_LEN,
+        placeholder: "VD: Quiz, Flashcards, tải ảnh Mind Map, Audio Overview...",
+        value: state.realTuteeNote,
+        onInput: (e) => {
+          state.realTuteeNote = e.target.value;
+          saveState();
+        }
+      });
+
+      const panePreview = labShowPaneImg
+        ? h(
+            "div",
+            { className: "b02-pane-preview" },
+            h("img", {
+              src: isStu ? "assets/q2-ba-khung-student.png" : "assets/q2-ba-khung-notebooklm.png",
+              alt: "Vị trí ô hỏi ở khung giữa NotebookLM"
+            })
+          )
+        : null;
+
+      blocks.push(
+        h(
+          "div",
+          { className: "b02-card", id: "phase-b-card" },
+          h(
+            "div",
+            { className: "b02-paste-reminder" },
+            h("span", null, "👉 Đã dán vào ô hỏi ở ", h("strong", null, "khung giữa"), " NotebookLM → Bấm Gửi chưa?"),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "b02-link-btn",
+                onClick: () => {
+                  labShowPaneImg = !labShowPaneImg;
+                  render();
+                }
+              },
+              labShowPaneImg ? "Ẩn ảnh minh họa ▴" : "Xem vị trí khung giữa ▾"
+            )
+          ),
+          panePreview,
+          h("span", { className: "b02-eyebrow" }, "Phần 2 / 2 · Kiểm & chốt"),
+          h("h2", { style: "font-size:19px;font-weight:800;margin:0;" }, "Kiểm số nhỏ & tự nói lại"),
+          activeCoachRefs.row,
+          h(
+            "div",
+            { className: "b02-field-group" },
+            h("label", { className: "b02-label", for: "lab-verified" }, isStu ? "3. Bấm 1 số nhỏ, sách/vở gốc viết gì?" : "3. Bấm 1 số nhỏ, chép câu gốc bạn thấy"),
             verifiedArea
           ),
           h(
             "div",
             { className: "b02-field-group" },
-            h("label", { className: "b02-label" }, "Ô Tự Nói Lại · Quy tắc đúng viết gọn bằng lời của bạn (xuất thẳng sang trang Sản phẩm cuối bài):"),
+            h("label", { className: "b02-label", for: "lab-final" }, isStu ? "4. Giải thích lại cho bạn cùng lớp (1–2 câu)" : "4. Quy tắc chốt theo lời bạn (1–2 câu)"),
             finalArea
           ),
           h(
-            "div",
-            { className: "b02-field-group", style: "margin-bottom:0;" },
-            h("label", { className: "b02-label" }, "Ghi chú thêm khi thử hộp Studio (không bắt buộc):"),
+            "details",
+            { className: "b02-compact-details", style: "margin-bottom:0;" },
+            h("summary", null, "＋ Ghi thêm công cụ Studio bạn thích (tùy chọn)"),
             tuteeInput
           )
         )
-      : h(
-          "div",
-          {
-            className: "b02-card",
-            style: "padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"
-          },
-          h(
-            "span",
-            { style: "font-size:14px;color:var(--ink-secondary);" },
-            "🔒 Phần 2 (Kiểm con số nhỏ & Tự viết lại quy tắc) sẽ tự mở ngay khi bạn bấm Sao chép câu hỏi ở trên."
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "btn-secondary",
-              style: "font-size:13px;padding:7px 12px;",
-              onClick: () => unlockPart2IfNeeded()
-            },
-            "Mở Phần 2 ngay ▾"
-          )
-        );
+      );
+    }
 
-    return h(
-      "div",
-      { className: "b02-container" },
-      renderStorageWarningBanner(),
-      h(
-        "div",
-        { className: "b02-card" },
-        h(
-          "div",
-          { style: "display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;" },
-          h(
-            "div",
-            null,
-            h("span", { className: "b02-eyebrow" }, "Chặng 5 / 6 · Bước 2: Hỏi chỗ vướng (Gõ cách hiểu trước khi hỏi)"),
-            h("h1", { style: "font-size:21px;font-weight:800;" }, "Ghi cách bạn đang hiểu trước để nhờ NotebookLM chỉ đúng chỗ dễ nhầm")
-          ),
-          h("img", {
-            className: "b02-sticker-inline",
-            src: stickerPath("Sticker-04-Ghi-Chep-Nghi-Truoc.png"),
-            alt: "Ghi cách mình đang hiểu trước khi hỏi NotebookLM"
-          })
-        ),
-        h(
-          "p",
-          { style: "font-size:13.5px;color:var(--ink-secondary);margin-bottom:12px;" },
-          "💡 Đừng chỉ gõ “Tóm tắt cho tôi” — hãy nêu 1 tình huống bạn đang phân vân kèm cách bạn đang tự hiểu, NotebookLM sẽ đối chiếu các nguồn trong cuốn sổ NotebookLM của bạn và chỉ ngay mắt xích bạn nhớ thiếu."
-        ),
-        h(
-          "div",
-          { className: "b02-field-group" },
-          h("label", { className: "b02-label" }, "1. Tình huống / câu hỏi khó bạn đang gặp trong bộ tài liệu:"),
-          inputS
-        ),
-        h(
-          "div",
-          { className: "b02-field-group" },
-          h("label", { className: "b02-label" }, "2. Cách bạn đang tự hiểu / dự đoán câu trả lời hiện tại (cứ viết thật dù chưa chắc đúng):"),
-          inputC
-        ),
-        h(
-          "div",
-          { className: "b02-field-group", style: "margin-bottom:10px;" },
-          h(
-            "div",
-            { style: "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;" },
-            h("label", { className: "b02-label", style: "margin-bottom:4px;" }, "3. Yêu cầu nhờ NotebookLM đối chiếu kèm con số nhỏ dẫn đoạn gốc (điền sẵn, sửa tự do):"),
-            resetQBtn
-          ),
-          inputQ
-        ),
-        h(
-          "div",
-          { className: "b02-tutor-cta-box" },
-          h("div", { style: "font-size:12.5px;font-weight:700;color:var(--accent-text);margin-bottom:6px;" }, "Câu hỏi hoàn chỉnh sẽ được chép để dán vào khung giữa của cuốn sổ NotebookLM:"),
-          promptPreviewEl,
-          copyPromptBtn,
-          copyGuideLine,
-          manualPromptWrap
-        )
-      ),
-      part2Block
-    );
+    return h("div", { className: "b02-container" }, ...blocks);
   }
 
   /* -------------------- CHẶNG 6A: ĐÚC KẾT TỪ NOTEBOOKLM (4F) -------------------- */
@@ -1880,7 +2420,7 @@
       h(
         "div",
         { className: "b02-card" },
-        h("span", { className: "b02-eyebrow" }, "Chặng 6 / 6 · Bước 1: Đúc Kết Trải Nghiệm (4F)"),
+        h("span", { className: "b02-eyebrow" }, "Bước 1 / 2 · Đúc kết 4F"),
         h("h1", { style: "font-size:21px;font-weight:800;margin:4px 0 6px;" }, "Đúc kết những gì bạn học được từ NotebookLM"),
         h(
           "p",
@@ -2065,7 +2605,7 @@
         h(
           "div",
           { style: "flex:1;min-width:240px;" },
-          h("span", { className: "b02-eyebrow" }, "Chặng 6 / 6 · Bước 2: Sản Phẩm Thực Hành Của Bạn"),
+          h("span", { className: "b02-eyebrow" }, "Bước 2 / 2 · Sản phẩm cuối bài"),
           h("h1", { style: "font-size:22px;font-weight:800;margin:4px 0 6px;" }, "Dán sản phẩm bạn đã làm được trên NotebookLM vào đây"),
           h(
             "p",
@@ -2269,6 +2809,7 @@
         }
         const previousState = state;
         state = validatedNext;
+        state.stepIndex = Math.min(state.stepIndex, getMaxUnlockedStepIndex(state));
         if (!saveState()) {
           state = previousState;
           updateDockStorageStatus();
@@ -2359,6 +2900,27 @@
   document.addEventListener("DOMContentLoaded", () => {
     const homeBtn = document.getElementById("home-chip-btn");
     if (homeBtn) homeBtn.addEventListener("click", goWelcome);
+
+    const stagePillBtn = document.getElementById("header-stage-indicator");
+    if (stagePillBtn) stagePillBtn.addEventListener("click", toggleSidebarControl);
+
+    const backdrop = document.getElementById("sidebar-backdrop");
+    if (backdrop) backdrop.addEventListener("click", closeSidebarOverlays);
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && (mobileDrawerOpen || mediumSidebarExpanded)) {
+        closeSidebarOverlays();
+        stagePillBtn?.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!state || !state.track) return;
+      if (!isMobileViewport()) mobileDrawerOpen = false;
+      if (!isMediumViewport()) mediumSidebarExpanded = false;
+      syncSidebarBodyClasses();
+      renderSidebar(false);
+    });
 
     const expBtn = document.getElementById("export-btn");
     if (expBtn) expBtn.addEventListener("click", exportJsonBackup);

@@ -34,30 +34,30 @@ window.LESSON_DATA = {
     ]
   },
 
-  /* Thanh tiến trình trên cùng gom gọn 6 Chặng rõ ràng (0 rối mắt trên điện thoại 375px) */
+  /* Mục lục 6 Chặng dùng chung cho Sidebar trái & Pill báo chương trên Header */
   stages: [
-    { id: "chang-1", shortTitle: "1 · Hiểu nền tảng", firstStepIndex: 0 },
-    { id: "chang-2", shortTitle: "2 · Quiz & Thẻ nhớ", firstStepIndex: 2 },
-    { id: "chang-3", shortTitle: "3 · Sơ đồ & Bản nghe", firstStepIndex: 4 },
-    { id: "chang-4", shortTitle: "4 · Báo cáo & Đóng gói", firstStepIndex: 6 },
-    { id: "chang-5", shortTitle: "5 · Tự thực hành", firstStepIndex: 8 },
-    { id: "chang-6", shortTitle: "6 · Đúc kết & Sản phẩm", firstStepIndex: 10 }
+    { id: "chang-1", title: "Làm quen & Kiểm nguồn", titleStudent: "Làm quen & Kiểm vở", firstStepIndex: 0 },
+    { id: "chang-2", title: "Quiz & Flashcards", titleStudent: "Quiz & Flashcards", firstStepIndex: 2 },
+    { id: "chang-3", title: "Mind Map & Bản nghe", titleStudent: "Mind Map & Bản nghe", firstStepIndex: 4 },
+    { id: "chang-4", title: "Reports & Slide Deck", titleStudent: "Reports & Tờ bí kíp", firstStepIndex: 6 },
+    { id: "chang-5", title: "Tự thực hành", titleStudent: "Tự thực hành", firstStepIndex: 8 },
+    { id: "chang-6", title: "Đúc kết & Sản phẩm", titleStudent: "Đúc kết & Sản phẩm", firstStepIndex: 10 }
   ],
 
   /* 12 màn hình đơn nhiệm (4 cặp Clip -> Câu hỏi hiểu bài + 4 màn Thực hành & Sản phẩm) */
   steps: [
-    { id: "clip-1-nen-tang", stageIndex: 0, kind: "video1", shortTitle: "Clip 1 · Tình huống & Kiểm nguồn", nextLabel: "Câu hỏi (4 câu) →" },
-    { id: "tram-1-nen-tang", stageIndex: 0, kind: "quiz", activityId: "quiz-station-1-core", shortTitle: "Câu hỏi hiểu nền tảng NotebookLM", nextLabel: "Sang Clip 2 →" },
-    { id: "clip-2-quiz-flashcards", stageIndex: 1, kind: "studio-video", clipKey: "clip2", shortTitle: "Clip 2 · Đặt Tiếng Việt, Quiz & Flashcards", nextLabel: "Câu hỏi (2 câu) →" },
-    { id: "tram-2-quiz-flashcards", stageIndex: 1, kind: "quiz", activityId: "quiz-station-2-quiz-fc", shortTitle: "Câu hỏi hiểu bài · Quiz & Flashcards", nextLabel: "Sang Clip 3 →" },
-    { id: "clip-3-mindmap-audio", stageIndex: 2, kind: "studio-video", clipKey: "clip3", shortTitle: "Clip 3 · Mind Map & Audio Overview", nextLabel: "Câu hỏi (2 câu) →" },
-    { id: "tram-3-mindmap-audio", stageIndex: 2, kind: "quiz", activityId: "quiz-station-3-mm-ao", shortTitle: "Câu hỏi hiểu bài · Mind Map & Bản nghe", nextLabel: "Sang Clip 4 →" },
-    { id: "clip-4-reports-dong-goi", stageIndex: 3, kind: "studio-video", clipKey: "clip4", shortTitle: "Clip 4 · Báo cáo, Đóng gói & Đúc kết", nextLabel: "Câu hỏi (2 câu) →" },
-    { id: "tram-4-reports-dong-goi", stageIndex: 3, kind: "quiz", activityId: "quiz-station-4-rep-sd", shortTitle: "Câu hỏi hiểu bài · Báo cáo & Đóng gói", nextLabel: "Thực hành →" },
-    { id: "chon-nguon-thuc-hanh", stageIndex: 4, kind: "sources", shortTitle: "Tự chọn nguồn & Thử chức năng", nextLabel: "Tiếp tục →" },
-    { id: "hoi-cho-vuong-kiem-nguon", stageIndex: 4, kind: "practice", shortTitle: "Hỏi chỗ vướng & Kiểm con số nhỏ", nextLabel: "Tiếp tục →" },
-    { id: "duc-ket-4f", stageIndex: 5, kind: "reflection", shortTitle: "Đúc kết trải nghiệm từ NotebookLM", nextLabel: "Tiếp tục →" },
-    { id: "dan-san-pham", stageIndex: 5, kind: "capstone", shortTitle: "Dán sản phẩm hoàn thành", nextLabel: "Hoàn thành ✓" }
+    { id: "clip-1-nen-tang", stageIndex: 0, kind: "video1", navLabel: "Xem Clip 1", shortTitle: "Clip 1 · Tình huống & Kiểm nguồn", nextLabel: "Câu hỏi (4 câu) →" },
+    { id: "tram-1-nen-tang", stageIndex: 0, kind: "quiz", activityId: "quiz-station-1-core", navLabel: "Câu hỏi (4 câu)", shortTitle: "Câu hỏi hiểu nền tảng NotebookLM", nextLabel: "Sang Clip 2 →" },
+    { id: "clip-2-quiz-flashcards", stageIndex: 1, kind: "studio-video", clipKey: "clip2", navLabel: "Xem Clip 2", shortTitle: "Clip 2 · Đặt Tiếng Việt, Quiz & Flashcards", nextLabel: "Câu hỏi (2 câu) →" },
+    { id: "tram-2-quiz-flashcards", stageIndex: 1, kind: "quiz", activityId: "quiz-station-2-quiz-fc", navLabel: "Câu hỏi (2 câu)", shortTitle: "Câu hỏi hiểu bài · Quiz & Flashcards", nextLabel: "Sang Clip 3 →" },
+    { id: "clip-3-mindmap-audio", stageIndex: 2, kind: "studio-video", clipKey: "clip3", navLabel: "Xem Clip 3", shortTitle: "Clip 3 · Mind Map & Audio Overview", nextLabel: "Câu hỏi (2 câu) →" },
+    { id: "tram-3-mindmap-audio", stageIndex: 2, kind: "quiz", activityId: "quiz-station-3-mm-ao", navLabel: "Câu hỏi (2 câu)", shortTitle: "Câu hỏi hiểu bài · Mind Map & Bản nghe", nextLabel: "Sang Clip 4 →" },
+    { id: "clip-4-reports-dong-goi", stageIndex: 3, kind: "studio-video", clipKey: "clip4", navLabel: "Xem Clip 4", shortTitle: "Clip 4 · Báo cáo, Đóng gói & Đúc kết", nextLabel: "Câu hỏi (2 câu) →" },
+    { id: "tram-4-reports-dong-goi", stageIndex: 3, kind: "quiz", activityId: "quiz-station-4-rep-sd", navLabel: "Câu hỏi (2 câu)", shortTitle: "Câu hỏi hiểu bài · Báo cáo & Đóng gói", nextLabel: "Thực hành →" },
+    { id: "chon-nguon-thuc-hanh", stageIndex: 4, kind: "sources", navLabel: "Chọn nguồn", shortTitle: "Tự chọn nguồn & Thử chức năng", nextLabel: "Tiếp tục →" },
+    { id: "hoi-cho-vuong-kiem-nguon", stageIndex: 4, kind: "practice", navLabel: "Hỏi chỗ vướng", shortTitle: "Hỏi chỗ vướng & Kiểm con số nhỏ", nextLabel: "Tiếp tục →" },
+    { id: "duc-ket-4f", stageIndex: 5, kind: "reflection", navLabel: "Đúc kết 4F", shortTitle: "Đúc kết trải nghiệm từ NotebookLM", nextLabel: "Tiếp tục →" },
+    { id: "dan-san-pham", stageIndex: 5, kind: "capstone", navLabel: "Dán sản phẩm", shortTitle: "Dán sản phẩm hoàn thành", nextLabel: "Hoàn thành ✓" }
   ],
 
   /* ==================== VIDEO CLIP 1 (NGƯỜI LỚN & HỌC SINH) ==================== */
@@ -107,7 +107,7 @@ window.LESSON_DATA = {
       id: "b02m-adult-clip2-quizfc",
       eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự khảo & Thuộc bài (2:35)",
       durationLabel: "2:35",
-      title: "Clip 2 · Đặt Tiếng Việt ⚙️ + Khám phá 1. Quiz & 2. Flashcards",
+      title: "Clip 2 · Đặt Tiếng Việt ⚙️, Quiz & Flashcards",
       bridgeNote:
         "Dựa vào cuốn sổ NotebookLM trong trường hợp của Mai, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: dùng Quiz để tự ra đề thử sức trước ca làm, và dùng Flashcards (thẻ lật 2 mặt) để nhớ chắc bảng giá, quy tắc hay câu hỏi phỏng vấn trong vài phút nghỉ trưa.",
       mobileHint: "📱 Bấm phóng ngang để đọc rõ từng câu hỏi Quiz, nút Explain và mặt thẻ Flashcards tiếng Việt.",
@@ -129,7 +129,7 @@ window.LESSON_DATA = {
       id: "b02m-adult-clip3-mmaudio",
       eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Nhìn toàn cảnh & Nghe mọi lúc (1:42)",
       durationLabel: "1:42",
-      title: "Clip 3 · Khám phá 3. Mind Map (Tải ảnh sơ đồ) & 4. Audio Overview (Nghe 2 giọng & Tải file)",
+      title: "Clip 3 · Mind Map (tải ảnh) & Audio Overview (tải file)",
       bridgeNote:
         "Gặp hợp đồng hay quy trình chục trang đọc hoa mắt? Chúng ta dùng Mind Map gom thành 1 bức tranh sơ đồ và bấm nút mũi tên tải ảnh PNG về máy gửi nhóm Zalo; lúc bận nấu cơm hay mỏi mắt thì bật Audio Overview nghe 2 giọng trao đổi và tải file âm thanh về điện thoại.",
       mobileHint: "📱 Bấm phóng ngang để thấy rõ nút mũi tên Tải ảnh Mind Map (⬇) và menu Download của thanh phát âm thanh.",
@@ -149,7 +149,7 @@ window.LESSON_DATA = {
       id: "b02m-adult-clip4-repoutro",
       eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đóng gói tài liệu & Đúc kết (1:44)",
       durationLabel: "1:44",
-      title: "Clip 4 · Khám phá 5. Reports (Sao chép cẩm nang), 6. Slide Deck (Trang chiếu) & Đúc kết",
+      title: "Clip 4 · Reports, Slide Deck & Đúc kết",
       bridgeNote:
         "Khi cần gửi bản tóm tắt quy trình 1 trang trong 10 phút hoặc trình bày cho cả nhóm vào sáng mai, chúng ta dùng Reports (kèm nút Sao chép văn bản để dán sang Google Docs) và Slide Deck (kèm menu Download), luôn nhớ dò lại các con số quan trọng với nguồn gốc trong cuốn sổ NotebookLM.",
       mobileHint: "📱 Bấm phóng ngang để nhìn rõ nút Sao chép trên Reports, sơ đồ Trục Thời Gian trên Slide Deck và menu Download.",
@@ -173,7 +173,7 @@ window.LESSON_DATA = {
       id: "b02m-student-clip2-quizfc",
       eyebrow: "Chặng 2 / 6 · Clip 2/4: Hộp Studio Phần 1 — Tự đố trước giờ thi & Lật thẻ (2:22)",
       durationLabel: "2:22",
-      title: "Clip 2 · Đặt Tiếng Việt ⚙️ + Khám phá 1. Quiz & 2. Flashcards",
+      title: "Clip 2 · Đặt Tiếng Việt ⚙️, Quiz & Flashcards",
       bridgeNote:
         "Dựa vào cuốn sổ NotebookLM môn Vật lý 10 của An, chúng ta đi chậm từng bước với 2 công cụ đầu tiên: để NotebookLM ra đề Quiz đố thử trước khi thầy cô đố trên lớp, và dùng Flashcards tạo xấp thẻ công thức / từ vựng lật ôn nhanh trong giờ ra chơi.",
       mobileHint: "📱 Bấm phóng ngang để đọc rõ câu đố đồng xu trong Quiz, nút Explain và mặt thẻ Flashcards Vật lý 10.",
@@ -195,7 +195,7 @@ window.LESSON_DATA = {
       id: "b02m-student-clip3-mmaudio",
       eyebrow: "Chặng 3 / 6 · Clip 3/4: Hộp Studio Phần 2 — Sơ đồ toàn bài & Bản nghe 2 giọng (1:49)",
       durationLabel: "1:49",
-      title: "Clip 3 · Khám phá 3. Mind Map (Tải ảnh dán góc học tập) & 4. Audio Overview (Nghe 2 giọng & Tải về)",
+      title: "Clip 3 · Mind Map (tải ảnh) & Audio Overview (tải file)",
       bridgeNote:
         "Ôn cả chương dài sợ rối chữ? Chúng ta bấm Mind Map gom toàn bộ định luật thành 1 cây sơ đồ rồi bấm nút mũi tên tải ảnh PNG về in dán góc bàn học; tối mỏi mắt hay lúc ngồi xe buýt tới trường thì mở Audio Overview nghe 2 giọng trao đổi và tải file về điện thoại.",
       mobileHint: "📱 Bấm phóng ngang để thấy rõ nút mũi tên Tải ảnh Mind Map (⬇) và menu Download của thanh phát âm thanh.",
@@ -215,7 +215,7 @@ window.LESSON_DATA = {
       id: "b02m-student-clip4-repoutro",
       eyebrow: "Chặng 4 / 6 · Clip 4/4: Hộp Studio Phần 3 — Đề cương & Tờ bí kíp 1 trang (1:44)",
       durationLabel: "1:44",
-      title: "Clip 4 · Khám phá 5. Reports (Sao chép đề cương) + Mẹo Tờ Bí Kíp 1 Trang (+ Note) & Đúc kết",
+      title: "Clip 4 · Reports, Tờ bí kíp (+ Note) & Đúc kết",
       bridgeNote:
         "Công cụ thứ 5 trong hộp Studio của học sinh là Reports giúp gom bài đọc và vở ghi thành tờ đề cương chia sẵn đề mục (kèm nút Sao chép văn bản để dán sang Google Docs). Sau đó, bạn kết hợp mẹo bấm + Note tự viết lại 3 gạch đầu dòng thành Tờ Bí Kíp 1 Trang xem nhanh trước giờ kiểm tra!",
       mobileHint: "📱 Bấm phóng ngang để nhìn rõ nút Sao chép đề cương Reports và Tờ Bí Kíp 1 Trang trong mục + Note.",
@@ -308,7 +308,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q1",
           prompt:
-            "Bạn đã quen hỏi Gemini ở Bài 01. Khi bấm + New notebook tạo một cuốn sổ NotebookLM mới ở Bài 02, điểm khác biệt cốt lõi nhất là gì?",
+            "So với hỏi Gemini ở Bài 01, cuốn sổ NotebookLM mới ở Bài 02 khác cốt lõi ở điểm nào?",
           image: "assets/q1-gemini-vs-notebooklm.png",
           imageAlt: "So sánh khung trò chuyện Gemini ở Bài 01 và cuốn sổ NotebookLM ở Bài 02",
           imageCaption: "Đối chiếu vai trò của Gemini (Bài 01) và cuốn sổ NotebookLM / Gemini Notebook (Bài 02).",
@@ -329,7 +329,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q2",
           prompt:
-            "Nhìn giao diện 3 khung của cuốn sổ NotebookLM bên dưới, ba khung [1] Trái – [2] Giữa – [3] Phải lần lượt đảm nhiệm việc gì?",
+            "Giao diện 3 khung của cuốn sổ NotebookLM bên dưới lần lượt đảm nhiệm việc gì?",
           image: "assets/q2-ba-khung-notebooklm.png",
           imageAlt: "Giao diện cuốn sổ NotebookLM đánh dấu 3 khu vực: 1 Khung Trái, 2 Khung Giữa, 3 Khung Phải",
           imageCaption: "Giao diện mỗi cuốn sổ NotebookLM luôn chia thành 3 khung rõ ràng từ trái sang phải.",
@@ -350,7 +350,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q3",
           prompt:
-            "Khi đọc câu trả lời của NotebookLM ở khung giữa, con số nhỏ như [2] nằm ở cuối câu giúp bạn làm được việc gì?",
+            "Ở khung giữa, con số nhỏ (như số 2) cuối câu trả lời của NotebookLM dùng để làm gì?",
           image: "assets/q3-con-so-nho-cuoi-cau.png",
           imageAlt: "Ảnh chụp cận con số nhỏ [2] nằm ở cuối câu trả lời của NotebookLM",
           imageCaption: "Con số nhỏ nằm trong vòng tròn xám ở cuối từng ý trả lời của NotebookLM.",
@@ -371,7 +371,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q4",
           prompt:
-            "Ở 3 clip ngắn tiếp theo, hộp đồ nghề Studio bên phải của cuốn sổ NotebookLM sẽ giúp bạn chuyển đổi bộ tài liệu đã nạp thành những gì?",
+            "Qua 3 clip tiếp theo, hộp Studio bên phải giúp bạn biến bộ tài liệu đã nạp thành những gì?",
           image: "assets/q4-tat-ca-chuc-nang-notebooklm.png",
           imageAlt: "Toàn cảnh cuốn sổ NotebookLM kèm hình phóng to 6 công cụ chính trong hộp Studio bên phải",
           imageCaption: "Sáu công cụ chuyển đổi trong hộp Studio được chia gọn thành 3 clip ngắn tiếp theo (mỗi clip 2 công cụ).",
@@ -394,7 +394,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q1",
           prompt:
-            "Bạn đã quen hỏi Gemini ở Bài 01. Khi bấm + New notebook tạo một cuốn sổ NotebookLM mới để ôn bài ở Bài 02, điểm khác biệt cốt lõi nhất là gì?",
+            "So với hỏi Gemini ở Bài 01, cuốn sổ NotebookLM mới để ôn bài khác cốt lõi ở điểm nào?",
           image: "assets/q1-gemini-vs-notebooklm.png",
           imageAlt: "So sánh khung trò chuyện Gemini ở Bài 01 và cuốn sổ NotebookLM ở Bài 02",
           imageCaption: "Đối chiếu vai trò của Gemini (Bài 01) và cuốn sổ NotebookLM / Gemini Notebook (Bài 02).",
@@ -415,7 +415,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q2",
           prompt:
-            "Nhìn giao diện 3 khung của cuốn sổ NotebookLM bên dưới, ba khung [1] Trái – [2] Giữa – [3] Phải lần lượt đảm nhiệm việc gì?",
+            "Giao diện 3 khung của cuốn sổ NotebookLM bên dưới lần lượt đảm nhiệm việc gì?",
           image: "assets/q2-ba-khung-student.png",
           imageAlt: "Giao diện cuốn sổ NotebookLM môn Vật lý 10 đánh dấu 1 Khung Trái, 2 Khung Giữa, 3 Khung Phải",
           imageCaption: "Giao diện mỗi cuốn sổ NotebookLM luôn chia thành 3 khung rõ ràng từ trái sang phải.",
@@ -436,7 +436,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q3",
           prompt:
-            "Khi đọc lời giải thích của NotebookLM ở khung giữa, con số nhỏ nằm ở cuối câu giúp bạn làm việc gì khi ôn bài?",
+            "Ở khung giữa, con số nhỏ cuối lời giải thích của NotebookLM dùng để làm gì?",
           image: "assets/q3-con-so-nho-student.png",
           imageAlt: "Ảnh chụp cận con số nhỏ ở cuối câu giải thích bài Vật lý 10 của NotebookLM",
           imageCaption: "Con số nhỏ nằm trong vòng tròn xám ở cuối từng ý giải thích của NotebookLM.",
@@ -457,7 +457,7 @@ window.LESSON_DATA = {
         {
           id: "st1_q4",
           prompt:
-            "Trên tài khoản học sinh, qua 3 clip ngắn tiếp theo, hộp Studio bên phải của cuốn sổ NotebookLM sẽ chuyển bộ bài ghi của bạn thành những gì?",
+            "Qua 3 clip tiếp theo, hộp Studio bên phải giúp bạn biến bộ bài ghi đã nạp thành những gì?",
           image: "assets/q4-5-chuc-nang-studio-student.png",
           imageAlt: "Toàn cảnh cuốn sổ NotebookLM môn Vật lý 10 và 5 công cụ mở sẵn trong hộp Studio cho học sinh",
           imageCaption: "Năm công cụ tự ôn trong hộp Studio của học sinh cùng mẹo đóng gói bí kíp sẽ được chia gọn vào 3 clip tiếp theo.",
@@ -488,12 +488,12 @@ window.LESSON_DATA = {
         {
           id: "st2_q1",
           prompt:
-            "Khi tự thử sức bằng bộ câu hỏi Quiz trên NotebookLM mà lỡ chọn nhầm một phương án bẫy (báo màu đỏ), bạn bấm chuỗi nút nào để hiểu rõ lý do và kiểm tận nguồn gốc?",
+            "Khi làm thử Quiz mà chọn nhầm phương án bẫy (báo đỏ), bạn bấm gì để hiểu lý do và kiểm nguồn?",
           image: "assets/q_st2_quiz_explain.png",
           imageAlt: "Thẻ câu hỏi Quiz báo đỏ phương án sai kèm nút Explain khoanh nổi bật",
           imageCaption: "Ngay bên dưới phương án chọn sai trong Quiz luôn xuất hiện nút Explain.",
           options: [
-            " Xóa luôn bộ câu hỏi Quiz đó đi rồi tạo lại một cuốn sổ NotebookLM khác từ đầu.",
+            "Xóa luôn bộ câu hỏi Quiz đó đi rồi tạo lại một cuốn sổ NotebookLM khác từ đầu.",
             "Bấm nút Explain dưới câu đó để đọc lời giải ở khung giữa, rồi bấm con số nhỏ kiểm đoạn gốc.",
             "Bấm nút bánh răng cài đặt góc trên phải để đổi ngôn ngữ giao diện sang tiếng Anh.",
             "Chép nguyên câu hỏi đó sang tab tìm kiếm ngoài mạng để xem người lạ bình luận đúng sai."
@@ -532,7 +532,7 @@ window.LESSON_DATA = {
         {
           id: "st2_q1",
           prompt:
-            "Khi làm thử đề Quiz trên NotebookLM trước ngày kiểm tra mà chọn nhầm câu bẫy (báo màu đỏ), bạn bấm chuỗi nút nào để hiểu rõ bản chất và dò tận dòng vở ghi gốc?",
+            "Khi làm thử Quiz mà chọn nhầm câu bẫy (báo đỏ), bạn bấm gì để hiểu bản chất và dò vở ghi gốc?",
           image: "assets/q_st2_quiz_explain_student.png",
           imageAlt: "Thẻ câu hỏi Quiz báo đỏ phương án sai kèm nút Explain",
           imageCaption: "Ngay bên dưới phương án chọn sai trong đề Quiz luôn có nút Explain.",
@@ -680,7 +680,7 @@ window.LESSON_DATA = {
         {
           id: "st4_q1",
           prompt:
-            "Khi cần gửi gấp bản tóm tắt quy trình rõ ràng cho đồng nghiệp, sau khi mở bản tổng hợp trong Reports, bạn bấm nút nào để lấy toàn bộ văn bản sang Google Docs hoặc Word nhanh nhất?",
+            "Trong khung xem báo cáo Reports, bạn bấm nút nào để sao chép toàn bộ văn bản sang Google Docs hoặc Word?",
           image: "assets/q_st4_reports_copy.png",
           imageAlt: "Khung xem Reports khoanh rõ biểu tượng hai tờ giấy Sao chép ở góc trên bên phải",
           imageCaption: "Thanh công cụ góc trên bên phải của bản báo cáo Reports trong hộp Studio.",
@@ -724,7 +724,7 @@ window.LESSON_DATA = {
         {
           id: "st4_q1",
           prompt:
-            "Sau khi bấm Reports để NotebookLM gom bài đọc và vở ghi thành tờ đề cương chia sẵn đề mục, bạn bấm nút nào để đưa toàn bộ đề cương sang Google Docs hoặc Word in ra ôn tập?",
+            "Trong khung xem đề cương Reports, bạn bấm nút nào để sao chép toàn bộ đề cương sang Google Docs hoặc Word?",
           image: "assets/q_st4_reports_copy_student.png",
           imageAlt: "Khung xem đề cương Reports khoanh rõ biểu tượng hai tờ giấy Sao chép ở góc trên phải",
           imageCaption: "Thanh biểu tượng thao tác nhanh ở góc trên bên phải khung xem đề cương Reports.",

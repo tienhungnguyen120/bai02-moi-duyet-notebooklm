@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500;600;700&display=swap" />
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="styles.css?v=29-v28" />
-  <script defer src="lesson-data.js?v=29-v28"></script>
-  <script defer src="app.js?v=29-v28"></script>
+  <link rel="stylesheet" href="styles.css?v=32-coach" />
+  <script defer src="lesson-data.js?v=32-coach"></script>
+  <script defer src="app.js?v=32-coach"></script>
 </head>
 <body>
   <a class="skip-link" href="#stage-main">Chuyển tới nội dung chính</a>
@@ -32,13 +32,12 @@
         <span id="track-badge" class="track-pill-btn" hidden>Người lớn</span>
       </div>
 
-      <div id="header-progress-wrap" class="step-progress-wrap" hidden>
-        <div id="step-segments" class="step-segments" role="navigation" aria-label="Tiến độ các trang trong bài"></div>
-        <div class="step-progress-caption">
-          <span id="step-caption-left">Trang 1 / 7</span>
-          <span id="step-caption-right">Tình huống &amp; Công tắc</span>
-        </div>
-      </div>
+      <button type="button" id="header-stage-indicator" class="header-stage-pill" hidden aria-expanded="false" aria-controls="lesson-sidebar" title="Mở mục lục 6 chặng">
+        <span id="header-stage-num" class="header-stage-num">Chặng 1/6</span>
+        <span class="header-stage-sep" aria-hidden="true">·</span>
+        <span id="header-stage-name" class="header-stage-name">Làm quen &amp; Kiểm nguồn</span>
+        <span class="header-stage-caret" aria-hidden="true">▾</span>
+      </button>
 
       <div class="header-right">
         <button type="button" id="export-btn" class="icon-tool-btn" title="Tải tệp lưu bài làm (.json)">Sao lưu</button>
@@ -48,6 +47,9 @@
       </div>
     </div>
   </header>
+
+  <aside id="lesson-sidebar" class="lesson-sidebar" aria-label="Mục lục 6 chặng bài học" hidden></aside>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
 
   <main id="stage-main" class="stage-viewport" tabindex="-1"></main>
 
